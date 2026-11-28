@@ -1,24 +1,19 @@
-# Git × GitHub — Presentation Demo
+# Git × GitHub — Presentation
 
-Persian RTL presentation website. This demo contains the first five slides and establishes the visual system before the full 21-slide deck is completed.
+A complete Persian RTL university presentation website about Git and GitHub.
 
-## Demo slides
-1. Title and presenters
-2. Why version control matters
-3. Problems without version control
-4. Definition of Version Control
-5. Local, Centralized, and Distributed VCS
+## Slides
+- 20 instructional slides, plus a final references slide (22 slides total including the cover)
+- Two-speaker structure: slides 1–10 for presenter one; slides 11–21 for presenter two; slide 22 references.
+- Presenters: آرتین بموئی زوج and زهرا پرویزی
 
-## Features
-- 16:9 presentation layout
-- RTL Persian content with isolated LTR technical terms
-- CSS print layout for landscape PDF export
-- Vector Git-inspired mark and Octocat mark; no WebGL or rasterized slide backgrounds
+## Design
+- 16:9 desktop presentation layout, responsive mobile layout
+- Persian RTL typography with isolated left-to-right technical terms and code
+- Original vector diagrams for Git history, branching, GitHub collaboration, repository flow, pull requests, and project boards
+- Layered visual design with print-safe effects; no WebGL, external image dependency, or rasterized slide backgrounds
 - Keyboard navigation: Left / Right, Home / End
-- Browser print dialog for PDF export
+- PDF export: use the «خروجی PDF» button and select landscape orientation if the browser does not apply it automatically
 
-## Presenters
-- آرتین بموئی زوج
-- زهرا پرویزی
-
-Open index.html in a modern browser. The font loads from Google Fonts when online and falls back to system fonts offline.
+## Run
+Open `index.html` in a modern browser. Vazirmatn is loaded from Google Fonts when online; system font fallbacks are included.
