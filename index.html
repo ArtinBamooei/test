@@ -101,6 +101,44 @@ p{font-size:clamp(13px,1.28vw,17px);line-height:2;color:#435149}.en{direction:lt
 }
 
 
+/* PDF-safe grid sizing: prevent SVG intrinsic width from forcing narrow text columns */
+.split {
+  grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+  width: 100%;
+  min-width: 0;
+}
+.split > *,
+.body,
+.list,
+.diagram {
+  min-width: 0;
+}
+.diagram {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+.diagram svg {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: 300px;
+  overflow: hidden;
+}
+.diagram h3,
+.diagram p,
+.item,
+.item > div {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+@media print {
+  .split { grid-template-columns: minmax(0, 1fr) minmax(0, .95fr) !important; }
+  .split > *, .diagram { min-width: 0 !important; max-width: 100% !important; }
+  .diagram svg { width: 100% !important; max-width: 100% !important; height: auto !important; max-height: 300px !important; }
+}
+
 /* Persian heading typography: prevent negative tracking from crushing joined glyphs */
 h1, h2 {
   letter-spacing: 0 !important;
