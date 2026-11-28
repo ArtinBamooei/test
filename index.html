@@ -164,6 +164,121 @@ h1, h2 {
 
 /* Keep long CLI commands inside their compact cards on slide and PDF layouts */
 .cmd-grid.compact .cmd code{display:block;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.55;text-align:left}
+
+/* Presentation readability pass — larger type with layout-safe wrapping */
+.slide .top{font-size:clamp(12px,1.08vw,15px)}
+.slide .identity{font-size:inherit}
+.slide .eyebrow{font-size:clamp(12px,1.1vw,15px)}
+.slide h1{font-size:clamp(38px,5.2vw,72px);line-height:1.22}
+.slide h2{font-size:clamp(30px,3.45vw,46px);line-height:1.25}
+.slide h3{font-size:clamp(18px,1.9vw,25px);line-height:1.38}
+.slide p{font-size:clamp(15px,1.5vw,20px);line-height:1.78}
+.slide .desc{font-size:clamp(16px,1.55vw,21px);line-height:1.7}
+.slide .lead{max-width:1000px;margin-top:14px}
+.slide .footer{font-size:12.5px;padding-top:12px}
+.slide .cards{gap:16px;margin-top:24px}
+.slide .card{min-height:188px;padding:20px 21px}
+.slide .card .num{font-size:13.5px}
+.slide .card h3{font-size:clamp(18px,1.85vw,24px);margin:12px 0 8px}
+.slide .card p{font-size:clamp(14px,1.32vw,17px);line-height:1.72}
+.slide .split{gap:28px;margin-top:12px}
+.slide .list{gap:15px}
+.slide .item{grid-template-columns:34px minmax(0,1fr);gap:12px}
+.slide .bullet{width:30px;height:30px;font-size:14px}
+.slide .item h3{font-size:clamp(17px,1.7vw,23px)}
+.slide .item p{font-size:clamp(14px,1.32vw,17px);line-height:1.72;margin-top:4px}
+.slide .diagram{padding:20px}
+.slide .diagram h3{font-size:clamp(18px,1.8vw,24px);margin-bottom:12px}
+.slide .file{padding:12px 15px;font-size:clamp(13px,1.2vw,15.5px);gap:10px}
+.slide .callout,.slide .note{font-size:clamp(13.5px,1.25vw,16px);line-height:1.75;padding:11px 15px}
+.slide .type{padding:20px}
+.slide .type .tag{font-size:12.5px}
+.slide .type h3{font-size:clamp(18px,1.8vw,24px)}
+.slide .type p{font-size:clamp(14px,1.3vw,17px);line-height:1.72}
+.slide .history{gap:10px;margin-top:26px}
+.slide .milestone b{font-size:clamp(14px,1.25vw,16px)}
+.slide .milestone span{font-size:clamp(12px,1.05vw,14px);line-height:1.55}
+.slide .cmd-grid{gap:12px 16px;margin-top:20px}
+.slide .cmd{padding:12px 14px;gap:10px}
+.slide .cmd code{font-size:clamp(13px,1.12vw,15.5px);white-space:normal;overflow-wrap:anywhere;line-height:1.55}
+.slide .cmd span{font-size:clamp(12px,1.05vw,14.5px);line-height:1.55}
+.slide .cmd-grid.compact .cmd{gap:6px}
+.slide .cmd-grid.compact .cmd code{font-size:clamp(13px,1.08vw,15px)}
+.slide .cmd-grid.compact .cmd span{font-size:clamp(12px,1vw,14px)}
+.slide .conflict>div{padding:15px}
+.slide .conflict b{font-size:15px}
+.slide .conflict code{font-size:15px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.slide .conflict-markers{font-size:clamp(12px,1.05vw,14px);line-height:1.65;padding:12px 14px;overflow-wrap:anywhere}
+.slide .compare{gap:12px;margin-top:20px}
+.slide .compare-side{padding:19px 22px}
+.slide .compare-side h3{font-size:clamp(21px,2vw,27px)}
+.slide .compare-side li{font-size:clamp(13.5px,1.25vw,16px);line-height:1.85}
+.slide .compare-divider{font-size:14px}
+.slide .remote-visual{gap:13px;margin:18px 0}
+.slide .remote-node{padding:16px}
+.slide .remote-node b{font-size:16px}
+.slide .remote-node small{font-size:13px}
+.slide .node-icon{font-size:32px}
+.slide .flowline{gap:6px;margin-top:28px}
+.slide .flow-step{padding:14px 9px}
+.slide .flow-step b{width:32px;height:32px;font-size:14px}
+.slide .flow-step strong{font-size:clamp(13px,1.15vw,15.5px);line-height:1.4}
+.slide .flow-step span{font-size:clamp(11px,.98vw,13px);line-height:1.55;margin-top:7px;overflow-wrap:anywhere}
+.slide .flowline-six{gap:4px;margin-top:22px}
+.slide .flowline-six .flow-step{padding:12px 6px}
+.slide .flowline-six .flow-step strong{font-size:clamp(11.5px,1vw,13.5px)}
+.slide .flowline-six .flow-step span{font-size:clamp(10px,.85vw,12px);line-height:1.5}
+.slide .flowline-six>i{font-size:17px}
+.slide .pr-head{font-size:14px;padding:13px 0}
+.slide .pr-title{font-size:19px;line-height:1.5}
+.slide .pr-meta{font-size:14px;overflow-wrap:anywhere}
+.slide .pr-review{padding:14px}
+.slide .pr-review b,.slide .pr-review p{font-size:14px;line-height:1.65}
+.slide .pr-approve{font-size:14px;line-height:1.6}
+.slide .board{gap:12px;margin-top:18px}
+.slide .board-col{padding:13px;min-height:180px}
+.slide .board-col>b{font-size:16px}
+.slide .task{padding:12px}
+.slide .task small{font-size:11px}
+.slide .task strong{font-size:14px;line-height:1.5}
+.slide .task span{font-size:12px;line-height:1.5}
+.slide .terminal{margin-top:16px}
+.slide .terminal-bar{padding:10px 14px}
+.slide .terminal-bar span{font-size:13px}
+.slide .terminal-lines{padding:13px 16px;gap:10px}
+.slide .terminal-lines>div{grid-template-columns:20px minmax(0,1fr) 122px;gap:9px}
+.slide .terminal-lines em{font-size:13px}
+.slide .terminal-lines code{font-size:clamp(13px,1.12vw,16px);line-height:1.55;white-space:normal;overflow-wrap:anywhere}
+.slide .terminal-lines small{font-size:12px;line-height:1.5}
+.slide .refs{gap:12px 16px;margin-top:20px}
+.slide .ref{gap:6px;padding:13px 16px}
+.slide .ref b{font-size:15px}
+.slide .ref span{font-size:13px;line-height:1.6}
+.slide .ref a{font-size:13px;line-height:1.5}
+.slide .milestone{padding-top:44px}
+.slide .pageno{font-size:14px}
+
+/* Dense teaching slides: preserve breathing room after typography enlargement */
+.slide[data-title="مثال عملی ثبت تغییر"] .terminal-lines>div{grid-template-columns:18px minmax(0,1fr) 105px;gap:7px}
+.slide[data-title="مثال عملی ثبت تغییر"] .terminal-lines code{font-size:14px}
+.slide[data-title="ساخت و مدیریت Branch"] .cmd-grid.compact .cmd{padding:10px 12px}
+.slide[data-title="حل مرحله‌به‌مرحله تعارض"] .list{gap:12px}
+.slide[data-title="نوشتن Pull Request مناسب"] .list{gap:12px}
+.slide[data-title="سناریوی کامل از Issue تا Merge"] .flowline-six{margin-top:18px}
+.slide[data-title="اشتباه‌های رایج در Git"] .list{gap:11px}
+
+/* The PDF canvas is rendered at 1536 × 864; retain the same readable hierarchy. */
+@media print{
+  .slide .top{font-size:14px!important}
+  .slide h2{font-size:44px!important}
+  .slide p{font-size:19px!important;line-height:1.72!important}
+  .slide .item p,.slide .card p,.slide .type p{font-size:16px!important}
+  .slide .cmd code,.slide .terminal-lines code{font-size:15px!important}
+  .slide .cmd span,.slide .ref span{font-size:14px!important}
+  .slide .note,.slide .callout{font-size:15px!important}
+  .slide .flowline-six .flow-step strong{font-size:13px!important}
+  .slide .flowline-six .flow-step span{font-size:11.5px!important}
+}
 </style></head><body>
 <main class="deck" id="deck">
 <section class="slide cover active" data-title="عنوان"><div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="covergrid"><div><div class="eyebrow">ارائه دانشگاهی · مهندسی نرم‌افزار</div><h1>از تغییر تا<br><span class="red">همکاری</span><br><span class="en green">Git</span> × <span class="en green">GitHub</span></h1><p class="desc">آشنایی با مدیریت تغییرات و همکاری در ساخت نرم‌افزار</p><div class="names"><span class="name">آرتین بموئی زوج</span><span class="name">زهرا پرویزی</span></div></div>
