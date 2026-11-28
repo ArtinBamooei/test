@@ -161,6 +161,9 @@ h1, h2 {
 .flowline-six > i { font-size: 15px; }
 .conflict-markers { direction:ltr; text-align:left; white-space:pre-wrap; overflow-wrap:anywhere; background:#193c32; color:#fffdf7; padding:10px 12px; border-radius:8px; font:11px/1.5 ui-monospace,monospace; margin:12px 0; }
 
+
+/* Keep long CLI commands inside their compact cards on slide and PDF layouts */
+.cmd-grid.compact .cmd code{display:block;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.55;text-align:left}
 </style></head><body>
 <main class="deck" id="deck">
 <section class="slide cover active" data-title="عنوان"><div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="covergrid"><div><div class="eyebrow">ارائه دانشگاهی · مهندسی نرم‌افزار</div><h1>از تغییر تا<br><span class="red">همکاری</span><br><span class="en green">Git</span> × <span class="en green">GitHub</span></h1><p class="desc">آشنایی با مدیریت تغییرات و همکاری در ساخت نرم‌افزار</p><div class="names"><span class="name">آرتین بموئی زوج</span><span class="name">زهرا پرویزی</span></div></div>
@@ -377,6 +380,17 @@ h1, h2 {
 <div class="split" style="margin-top:24px"><div class="diagram"><h3>در هر مرحله چه چیزی روشن می‌شود؟</h3><p>Issue می‌گوید چه مشکلی داریم؛ Branch محل انجام کار را جدا می‌کند؛ Commit سابقه تغییر را نگه می‌دارد؛ Pull Request دلیل و نتیجه تغییر را برای تیم قابل بررسی می‌کند.</p></div><div class="diagram"><h3>خروجی نهایی</h3><p>تغییر پس از بازبینی وارد شاخه مقصد می‌شود و Issue مرتبط را می‌توان بست. تاریخچه کار نیز در مخزن باقی می‌ماند.</p></div></div>
 <div class="callout">این مسیر کمک می‌کند هر تغییر به یک مسئله مشخص وصل باشد و از گزارش اولیه تا تصمیم نهایی قابل پیگیری بماند.</div>
 </div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">26</span></div></section>
+<section class="slide" data-title="اشتباه‌های رایج در Git"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> استفاده مطمئن</div><span>بخش دوم · ارائه‌دهنده دوم</span></div><div class="rule"></div><div class="body">
+<h2>پنج اشتباه رایج و راه جلوگیری از آن‌ها</h2><div class="split"><div class="list">
+<div class="item"><span class="bullet">۱</span><div><h3>ثبت همه‌چیز بدون بازبینی</h3><p>پیش از <span class="en">git add .</span> وضعیت و تفاوت فایل‌ها را بررسی کنیم.</p></div></div>
+<div class="item"><span class="bullet">۲</span><div><h3>پیام Commit مبهم</h3><p>به‌جای «update»، دقیق بنویسیم چه تغییری ثبت شده است.</p></div></div>
+<div class="item"><span class="bullet">۳</span><div><h3>کار مستقیم روی شاخه اصلی</h3><p>برای قابلیت‌ها و اصلاح‌ها، شاخه کاری جدا بسازیم.</p></div></div>
+<div class="item"><span class="bullet">۴</span><div><h3>اشتباه گرفتن Push و Pull</h3><p><span class="en">Push</span> تغییر را می‌فرستد؛ <span class="en">Pull</span> تغییر راه دور را می‌گیرد و ادغام می‌کند.</p></div></div>
+<div class="item"><span class="bullet">۵</span><div><h3>ثبت رمز و کلید محرمانه</h3><p>فایل‌های حساس را وارد مخزن نکنیم و از <span class="en">.gitignore</span> استفاده کنیم.</p></div></div></div>
+<div class="diagram"><h3>سه عادت ساده و مؤثر</h3><div class="file-stack"><div class="file"><strong>پیش از Commit</strong><span><span class="en">git status</span> و <span class="en">git diff</span></span></div><div class="file"><strong>پیش از Push</strong><span>بازبینی تغییرها و آزمون‌ها</span></div><div class="file"><strong>در تمام پروژه</strong><span>پیام روشن و شاخه کاری مجزا</span></div></div>
+<div class="callout">اگر کلید یا رمز به مخزن ارسال شد، حذف فایل به‌تنهایی کافی نیست؛ باید آن اعتبارنامه را باطل یا تعویض کرد.</div></div></div>
+<div class="note">فایل <span class="en">.gitignore</span> مانع ردیابی فایل‌های جدید می‌شود، اما فایل‌هایی را که قبلاً در Git ثبت شده‌اند خودکار از تاریخچه خارج نمی‌کند.</div>
+</div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">27</span></div></section>
 <section class="slide" data-title="خلاصه مفاهیم">
 <div class="top"><div class="identity"><span class="en">GIT × GITHUB</span> <span>·</span> جمع‌بندی</div><span>بخش دوم · ارائه‌دهنده دوم</span></div><div class="rule"></div><div class="body">
 <div class="eyebrow">نکته‌هایی که باید به خاطر بمانند</div>
@@ -388,18 +402,8 @@ h1, h2 {
 <article class="card"><span class="num">03 / COLLABORATION</span><h3>همکاری روشن</h3><p>GitHub ابزارهایی برای گفت‌وگو، بررسی کد و پیگیری کارها دارد. به این ترتیب، اعضای تیم بهتر از تصمیم‌ها و تغییرات هم باخبر می‌شوند.</p></article>
 </div>
 <div class="note"><span class="en">Git</span> تغییرات را ثبت و مدیریت می‌کند؛ <span class="en">GitHub</span> همکاری اعضای تیم درباره این تغییرات را آسان‌تر می‌کند.</div>
-</div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">27</span></div></section>
-<section class="slide" data-title="اشتباه‌های رایج در Git"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> استفاده مطمئن</div><span>بخش دوم · ارائه‌دهنده دوم</span></div><div class="rule"></div><div class="body">
-<h2>پنج اشتباه رایج و راه جلوگیری از آن‌ها</h2><div class="split"><div class="list">
-<div class="item"><span class="bullet">۱</span><div><h3>ثبت همه‌چیز بدون بازبینی</h3><p>پیش از <span class="en">git add .</span> وضعیت و تفاوت فایل‌ها را بررسی کنیم.</p></div></div>
-<div class="item"><span class="bullet">۲</span><div><h3>پیام Commit مبهم</h3><p>به‌جای «update»، دقیق بنویسیم چه تغییری ثبت شده است.</p></div></div>
-<div class="item"><span class="bullet">۳</span><div><h3>کار مستقیم روی شاخه اصلی</h3><p>برای قابلیت‌ها و اصلاح‌ها، شاخه کاری جدا بسازیم.</p></div></div>
-<div class="item"><span class="bullet">۴</span><div><h3>اشتباه گرفتن Push و Pull</h3><p><span class="en">Push</span> تغییر را می‌فرستد؛ <span class="en">Pull</span> تغییر راه دور را می‌گیرد و ادغام می‌کند.</p></div></div>
-<div class="item"><span class="bullet">۵</span><div><h3>ثبت رمز و کلید محرمانه</h3><p>فایل‌های حساس را وارد مخزن نکنیم و از <span class="en">.gitignore</span> استفاده کنیم.</p></div></div></div>
-<div class="diagram"><h3>سه عادت ساده و مؤثر</h3><div class="file-stack"><div class="file"><strong>پیش از Commit</strong><span><span class="en">git status</span> و <span class="en">git diff</span></span></div><div class="file"><strong>پیش از Push</strong><span>بازبینی تغییرها و آزمون‌ها</span></div><div class="file"><strong>در تمام پروژه</strong><span>پیام روشن و شاخه کاری مجزا</span></div></div>
-<div class="callout">اگر کلید یا رمز به مخزن ارسال شد، حذف فایل به‌تنهایی کافی نیست؛ باید آن اعتبارنامه را باطل یا تعویض کرد.</div></div></div>
-<div class="note">فایل <span class="en">.gitignore</span> مانع ردیابی فایل‌های جدید می‌شود، اما فایل‌هایی را که قبلاً در Git ثبت شده‌اند خودکار از تاریخچه خارج نمی‌کند.</div>
 </div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">28</span></div></section>
+
 
 <section class="slide" data-title="نتیجه‌گیری">
 <div class="top"><div class="identity"><span class="en">GIT × GITHUB</span> <span>·</span> نتیجه‌گیری</div><span>بخش دوم · ارائه‌دهنده دوم</span></div><div class="rule"></div><div class="body">
