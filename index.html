@@ -152,6 +152,15 @@ h1, h2 {
   word-break: normal;
   text-align: right;
 }
+
+/* Compact six-step GitHub Flow */
+.flowline-six { gap: 4px; margin-top: 25px; }
+.flowline-six .flow-step { padding: 12px 6px; }
+.flowline-six .flow-step strong { font-size: clamp(10px,.88vw,12px); }
+.flowline-six .flow-step span { font-size: clamp(8px,.72vw,10px); line-height: 1.5; }
+.flowline-six > i { font-size: 15px; }
+.conflict-markers { direction:ltr; text-align:left; white-space:pre-wrap; overflow-wrap:anywhere; background:#193c32; color:#fffdf7; padding:10px 12px; border-radius:8px; font:11px/1.5 ui-monospace,monospace; margin:12px 0; }
+
 </style></head><body>
 <main class="deck" id="deck">
 <section class="slide cover active" data-title="عنوان"><div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="covergrid"><div><div class="eyebrow">ارائه دانشگاهی · مهندسی نرم‌افزار</div><h1>از تغییر تا<br><span class="red">همکاری</span><br><span class="en green">Git</span> × <span class="en green">GitHub</span></h1><p class="desc">آشنایی با مدیریت تغییرات و همکاری در ساخت نرم‌افزار</p><div class="names"><span class="name">آرتین بموئی زوج</span><span class="name">زهرا پرویزی</span></div></div>
@@ -179,7 +188,7 @@ h1, h2 {
 <h2><span class="en red">Repository</span> و <span class="en red">Commit</span> چه هستند؟</h2>
 <div class="split"><div class="list">
 <div class="item"><span class="bullet">۱</span><div><h3>مخزن یا Repository</h3><p>محل نگهداری فایل‌های پروژه و اطلاعات مربوط به تاریخچه آن‌هاست.</p></div></div>
-<div class="item"><span class="bullet">۲</span><div><h3>ثبت یا Commit</h3><p>یک ثبت مشخص در تاریخچه پروژه است که تغییرهای انتخاب‌شده را نگه می‌دارد.</p></div></div>
+<div class="item"><span class="bullet">۲</span><div><h3>ثبت یا Commit</h3><p>یک عکس فوری از وضعیت انتخاب‌شده در Staging Area است که در تاریخچه پروژه ذخیره می‌شود.</p></div></div>
 <div class="item"><span class="bullet">۳</span><div><h3>پیام Commit</h3><p>یک توضیح کوتاه درباره دلیل تغییر است؛ مثلاً «اصلاح فرم ورود».</p></div></div>
 </div>
 <div class="diagram"><h3>تاریخچه Commitها</h3><svg viewBox="0 0 520 180" role="img" aria-label="زنجیره کامیت‌ها" style="width:100%;height:auto"><path d="M55 80H455" stroke="#164b3d" stroke-width="5" stroke-linecap="round"/><g fill="#e4513d" stroke="#fffdf7" stroke-width="7"><circle cx="75" cy="80" r="17"/><circle cx="205" cy="80" r="17"/><circle cx="335" cy="80" r="17"/><circle cx="455" cy="80" r="17"/></g><g fill="#164b3d" font-size="17" font-weight="700" text-anchor="middle"><text x="75" y="130">شروع</text><text x="205" y="130">قابلیت</text><text x="335" y="130">اصلاح</text><text x="455" y="130">نسخه</text></g></svg><p style="font-size:12px">هر Commit یک مرحله تازه به تاریخچه پروژه اضافه می‌کند که بعداً می‌توان آن را دید و بررسی کرد.</p></div></div>
@@ -190,8 +199,9 @@ h1, h2 {
 <article class="card"><span class="num">UNTRACKED</span><h3>ردیابی‌نشده</h3><p>فایل تازه‌ای است که Git هنوز آن را دنبال نمی‌کند.</p></article>
 <article class="card"><span class="num">MODIFIED</span><h3>تغییریافته</h3><p>فایلی که Git می‌شناسد، اما از آخرین ثبت آن تغییر کرده است.</p></article>
 <article class="card"><span class="num">STAGED</span><h3>آماده ثبت</h3><p>تغییری است که با دستور <span class="en">git add</span> برای ثبت بعدی انتخاب شده است.</p></article>
+<article class="card"><span class="num">UNMODIFIED</span><h3>بدون تغییر</h3><p>فایلی که با آخرین Commit ثبت‌شده تفاوتی ندارد.</p></article>
 </div>
-<div class="note"><b class="en">Committed</b>: تغییر در تاریخچه مخزن روی رایانه ما ثبت شده است؛ اما هنوز لزوماً به GitHub فرستاده نشده است.</div>
+<div class="note"><b class="en">Committed</b>: تغییر در تاریخچه مخزن محلی ثبت شده است. پس از Commit، فایل‌های ثبت‌شده معمولاً در وضعیت بدون تغییر قرار می‌گیرند؛ ارسال آن‌ها به GitHub به دستور <span class="en">git push</span> نیاز دارد.</div>
 </div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">09</span></div></section>
 <section class="slide" data-title="دستورات اصلی Git"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> خط فرمان</div><span>بخش اول / 10</span></div><div class="rule"></div><div class="body">
 <h2>دستورهای پرکاربرد برای شروع کار</h2>
@@ -201,7 +211,7 @@ h1, h2 {
 <div class="cmd"><code>git status</code><span>دیدن وضعیت فایل‌ها</span></div>
 <div class="cmd"><code>git add FILE</code><span>آماده‌کردن تغییرها برای ثبت</span></div>
 <div class="cmd"><code>git commit -m "message"</code><span>ثبت تغییرها در تاریخچه روی رایانه</span></div>
-<div class="cmd"><code>git diff</code><span>دیدن تفاوت بین فایل‌ها و تغییرها</span></div>
+<div class="cmd"><code>git diff</code><span>نمایش تفاوت تغییرهای Working Directory با Staging Area</span></div>
 <div class="cmd"><code>git log</code><span>دیدن تاریخچه ثبت‌ها</span></div>
 <div class="cmd"><code>git branch</code><span>دیدن یا مدیریت شاخه‌ها</span></div>
 <div class="cmd"><code>git merge</code><span>ترکیب تغییرات یک شاخه با شاخه دیگر</span></div>
@@ -221,13 +231,17 @@ h1, h2 {
 <div class="item"><span class="bullet">۱</span><div><h3>Merge چیست؟</h3><p>یعنی تغییرات و تاریخچه یک شاخه را با شاخه دیگر ترکیب کنیم.</p></div></div>
 <div class="item"><span class="bullet">۲</span><div><h3>تعارض چه زمانی رخ می‌دهد؟</h3><p>وقتی دو تغییر با هم سازگار نباشند و Git نتواند خودش نتیجه نهایی را انتخاب کند. برای مثال، دو نفر یک خط از فایل را به دو شکل متفاوت تغییر داده باشند.</p></div></div>
 <div class="item"><span class="bullet">۳</span><div><h3>راه‌حل</h3><p>بخش مورد اختلاف را بررسی می‌کنیم، نسخه درست را انتخاب یا دو تغییر را ترکیب می‌کنیم و بعد نتیجه را ثبت می‌کنیم.</p></div></div>
-</div><div class="diagram"><h3>نمونه تعارض در یک خط</h3><div class="conflict"><div><b>نسخه شاخه A</b><code>color: green;</code></div><div><b>نسخه شاخه B</b><code>color: orange;</code></div></div><div class="callout">Git نمی‌تواند تشخیص دهد کدام رنگ درست است؛ توسعه‌دهنده باید فایل را بررسی و تصمیم‌گیری کند.</div></div></div>
+</div><div class="diagram"><h3>نمونه تعارض در یک خط</h3><div class="conflict"><div><b>نسخه شاخه A</b><code>color: green;</code></div><div><b>نسخه شاخه B</b><code>color: orange;</code></div></div><pre class="conflict-markers"><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+نسخه فعلی
+=======
+نسخه شاخه دیگر
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature</code></pre><div class="callout">Git نمی‌تواند تشخیص دهد کدام نسخه درست است؛ توسعه‌دهنده باید فایل را بررسی و تعارض را برطرف کند.</div></div></div>
 </div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">12</span></div></section>
 <section class="slide" data-title="Git در برابر GitHub"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> تفکیک مفاهیم</div><span>بخش دوم / 13</span></div><div class="rule"></div><div class="body">
-<h2><span class="en red">Git</span> با <span class="en green">GitHub</span> یکی نیست</h2><p class="lead">این دو ابزار با هم کار می‌کنند، اما یکی نیستند. Git تغییرات پروژه را مدیریت می‌کند و GitHub فضایی برای نگهداری مخزن و همکاری اعضای تیم فراهم می‌کند.</p>
+<h2><span class="en red">Git</span> و <span class="en green">GitHub</span> یکی نیستند</h2><p class="lead">این دو ابزار با هم کار می‌کنند، اما یکی نیستند. Git تغییرات پروژه را مدیریت می‌کند و GitHub فضایی برای نگهداری مخزن و همکاری اعضای تیم فراهم می‌کند.</p>
 <div class="compare">
 <div class="compare-side"><div class="compare-mark git-mark">◆</div><h3 class="en">Git</h3><ul><li>نرم‌افزار مدیریت تغییرات پروژه</li><li>ثبت Commit و ساخت Branch</li><li>مقایسه و ادغام تغییرات</li><li>قابل استفاده حتی بدون اتصال دائمی به اینترنت</li></ul></div>
-<div class="compare-divider">در برابر</div>
+<div class="compare-divider"><span class="en">Git</span><br/>در برابر<br/><span class="en">GitHub</span></div>
 <div class="compare-side"><div class="compare-mark hub-mark">●</div><h3 class="en">GitHub</h3><ul><li>سایت و سرویس میزبانی مخزن‌های Git</li><li>مدیریت Pull Request و Issues</li><li>ابزارهای بررسی کد و همکاری</li><li>امکان مشارکت در پروژه‌های عمومی</li></ul></div>
 </div>
 <div class="note">برای استفاده از Git لازم نیست حتماً GitHub داشته باشیم؛ اما GitHub برای نگهداری تاریخچه کد از Git استفاده می‌کند.</div>
@@ -249,20 +263,21 @@ h1, h2 {
 <div class="remote-visual">
 <div class="remote-node"><span class="node-icon">⌘</span><b>مخزن محلی</b><small>ویرایش و Commit</small></div>
 <div class="remote-arrows"><span>Push ←</span><span>→ Fetch / Pull</span></div>
-<div class="remote-node remote-main"><span class="node-icon">●</span><b>مخزن راه دور</b><small>میزبانی در GitHub</small></div>
+<div class="remote-node remote-main"><span class="node-icon">●</span><b>مخزن راه دور</b><small>میزبانی‌شده در GitHub</small></div>
 </div>
 <div class="cmd-grid compact">
-<div class="cmd"><code>git push</code><span>فرستادن ثبت‌های محلی به مخزن راه دور</span></div><div class="cmd"><code>git fetch</code><span>دریافت اطلاعات تازه از مخزن راه دور، بدون ترکیب آن با شاخه فعلی</span></div><div class="cmd"><code>git pull</code><span>دریافت تغییرات و ترکیب آن‌ها با شاخه فعلی؛ معمولاً با Merge یا Rebase</span></div><div class="cmd"><code>git remote -v</code><span>نمایش نشانی مخزن‌های راه دور</span></div>
+<div class="cmd"><code>git push</code><span>فرستادن ثبت‌های محلی به مخزن راه دور</span></div><div class="cmd"><code>git fetch</code><span>دریافت اطلاعات تازه از مخزن راه دور، بدون ترکیب آن با شاخه فعلی</span></div><div class="cmd"><code>git pull</code><span>دریافت تغییرات و ادغام آن‌ها با شاخه فعلی؛ با Merge یا Rebase، بسته به تنظیمات</span></div><div class="cmd"><code>git remote -v</code><span>نمایش نشانی مخزن‌های راه دور</span></div>
 </div>
 </div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">15</span></div></section>
 <section class="slide" data-title="GitHub Flow"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> گردش کار تیمی</div><span>بخش دوم / 16</span></div><div class="rule"></div><div class="body">
-<h2>یک گردش کار ساده برای همکاری تیمی</h2><p class="lead">GitHub Flow روشی ساده برای کار گروهی است. هر تغییر در یک شاخه جدا انجام می‌شود. سپس با Pull Request آن را برای بررسی می‌فرستیم و بعد از تأیید، به شاخه اصلی اضافه می‌کنیم.</p>
-<div class="flowline">
-<div class="flow-step"><b>۱</b><strong>ساخت Branch</strong><span>ساخت شاخه برای شروع یک کار تازه</span></div><i>←</i>
-<div class="flow-step"><b>۲</b><strong>Commit</strong><span>ثبت یک مرحله از تغییرات</span></div><i>←</i>
-<div class="flow-step"><b>۳</b><strong>Push</strong><span>فرستادن شاخه به GitHub</span></div><i>←</i>
-<div class="flow-step"><b>۴</b><strong>Pull Request</strong><span>فرستادن تغییرها برای بررسی</span></div><i>←</i>
-<div class="flow-step"><b>۵</b><strong>Merge</strong><span>اضافه کردن تغییرهای تأییدشده به شاخه اصلی</span></div>
+<h2>یک گردش کار ساده برای همکاری تیمی</h2><p class="lead">این یک گردش کار ساده برای همکاری تیمی است: تغییر را در شاخه‌ای جدا انجام می‌دهیم، آن را به GitHub می‌فرستیم، در Pull Request بازبینی می‌کنیم و پس از تأیید ادغام می‌کنیم.</p>
+<div class="flowline flowline-six">
+<div class="flow-step"><b>۱</b><strong>ساخت Branch</strong><span>شروع کار در شاخه جدا</span></div><i>←</i>
+<div class="flow-step"><b>۲</b><strong>Commit</strong><span>ثبت تغییرها</span></div><i>←</i>
+<div class="flow-step"><b>۳</b><strong>Push</strong><span>ارسال شاخه به GitHub</span></div><i>←</i>
+<div class="flow-step"><b>۴</b><strong>Pull Request</strong><span>درخواست بررسی و ادغام</span></div><i>←</i>
+<div class="flow-step"><b>۵</b><strong>Code Review</strong><span>بررسی و پیشنهاد اصلاح</span></div><i>←</i>
+<div class="flow-step"><b>۶</b><strong>Merge</strong><span>ادغام تغییرهای تأییدشده</span></div>
 </div>
 <div class="callout">با این روش، اعضای تیم می‌توانند تغییرها را قبل از اضافه شدن به شاخه اصلی ببینند و درباره آن‌ها نظر بدهند.</div>
 </div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">16</span></div></section>
