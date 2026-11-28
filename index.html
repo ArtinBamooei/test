@@ -43,190 +43,190 @@ p{font-size:clamp(13px,1.28vw,17px);line-height:2;color:#435149}.en{direction:lt
 @media print{.flow-step,.cmd,.ref,.task,.pipe,.compare-side,.remote-node{break-inside:avoid}.terminal{break-inside:avoid}}
 </style></head><body>
 <main class="deck" id="deck">
-<section class="slide cover active" data-title="عنوان"><div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="covergrid"><div><div class="eyebrow">ارائه دانشگاهی · مهندسی نرم‌افزار</div><h1>از تغییر تا<br><span class="red">همکاری</span><br><span class="en green">Git</span> × <span class="en green">GitHub</span></h1><p class="desc">شناخت کنترل نسخه، ثبت تاریخچه و همکاری تیمی در توسعه نرم‌افزار</p><div class="names"><span class="name">آرتین بموئی زوج</span><span class="name">زهرا پرویزی</span></div></div>
+<section class="slide cover active" data-title="عنوان"><div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="covergrid"><div><div class="eyebrow">ارائه دانشگاهی · مهندسی نرم‌افزار</div><h1>از تغییر تا<br><span class="red">همکاری</span><br><span class="en green">Git</span> × <span class="en green">GitHub</span></h1><p class="desc">آشنایی با مدیریت تغییرات و همکاری در ساخت نرم‌افزار</p><div class="names"><span class="name">آرتین بموئی زوج</span><span class="name">زهرا پرویزی</span></div></div>
 <div class="artboard"><div class="logo-scene"><div class="logo-tile git"><svg viewBox="0 0 100 100" aria-label="نشان الهام‌گرفته از Git"><g transform="translate(50 50) rotate(45)"><rect x="-29" y="-29" width="58" height="58" rx="7" fill="#fff"/><path d="M-15 -15V15H15" fill="none" stroke="#e4513d" stroke-width="6" stroke-linecap="round"/><circle cx="-15" cy="-15" r="7" fill="#e4513d"/><circle cx="-15" cy="15" r="7" fill="#e4513d"/><circle cx="15" cy="15" r="7" fill="#e4513d"/><path d="M-15 0H2" stroke="#e4513d" stroke-width="5" stroke-linecap="round"/></g></svg></div>
 <div class="logo-tile hub"><svg viewBox="0 0 24 24" aria-label="نشان Octocat"><path fill="#fff" d="M12 .8C5.8.8.8 5.9.8 12.2c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2.1c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.6-1.3-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 .1.7 2.1 3.1 1.6.1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.3.8 1 .8 2v3c0 .3.2.6.8.5a11.5 11.5 0 0 0 7.9-10.9C23.2 5.9 18.2.8 12 .8z"/></svg></div><div class="scene-label">از کنترل نسخه تا همکاری</div></div></div></div><div class="footer"><span>مبانی توسعه نرم‌افزار</span><span class="pageno">01</span></div></section>
-<section class="slide" data-title="چرا کنترل نسخه؟"><div class="top"><div class="identity"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 1 2 11l10 10 10-10L12 1zm0 5.2 4.8 4.8-4.8 4.8L7.2 11 12 6.2z"/></svg> مفاهیم پایه</div><span>بخش اول / مقدمه</span></div><div class="rule"></div><div class="body"><div class="eyebrow">مسئله‌ای که در هر پروژه رخ می‌دهد</div><h2>وقتی کد تغییر می‌کند،<br>تاریخچه چه می‌شود؟</h2><p class="lead">در یک پروژه نرم‌افزاری، کدها بارها تغییر می‌کنند. قابلیت‌های تازه اضافه می‌شوند، خطاها اصلاح می‌شوند و گاهی لازم است به نسخه‌ای قدیمی‌تر برگردیم. بدون یک روش مشخص، مدیریت این تغییرات دشوار و پرریسک است.</p><div class="cards"><article class="card"><span class="num">01 / TRACE</span><h3>ردیابی دقیق</h3><p>مشخص می‌شود چه چیزی، در چه زمانی و توسط چه کسی تغییر کرده است.</p></article><article class="card"><span class="num">02 / RESTORE</span><h3>بازگشت مطمئن</h3><p>در صورت بروز مشکل، می‌توان نسخه سالم قبلی را بازیابی کرد.</p></article><article class="card"><span class="num">03 / TEAM</span><h3>همکاری هماهنگ</h3><p>اعضای تیم می‌توانند هم‌زمان روی بخش‌های جداگانه پروژه کار کنند.</p></article></div></div><div class="footer"><span>Git × GitHub</span><span class="pageno">02</span></div></section>
-<section class="slide" data-title="نبود کنترل نسخه"><div class="top"><div class="identity"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 1 2 11l10 10 10-10L12 1zm0 5.2 4.8 4.8-4.8 4.8L7.2 11 12 6.2z"/></svg> مفاهیم پایه</div><span>بخش اول / مسئله</span></div><div class="rule"></div><div class="body"><h2>نبودِ کنترل نسخه،<br><span class="red">هزینه خطا را بالا می‌برد.</span></h2><div class="split"><div class="list"><div class="item"><span class="bullet">۱</span><div><h3>تاریخچه نامشخص</h3><p>تشخیص اینکه کدام تغییر باعث خطا شده و چه کسی آن را انجام داده، دشوار می‌شود.</p></div></div><div class="item"><span class="bullet">۲</span><div><h3>از دست رفتن اطلاعات</h3><p>بازنویسی یا حذف اشتباهی فایل‌ها ممکن است نسخه سالم پروژه را از بین ببرد.</p></div></div><div class="item"><span class="bullet">۳</span><div><h3>تداخل در کار گروهی</h3><p>تغییرات اعضای تیم ممکن است ناخواسته روی کار یکدیگر نوشته شود.</p></div></div></div><div class="diagram"><h3>مدیریت فایل به روش نام‌گذاری دستی</h3><div class="file-stack"><div class="file"><strong>پروژه نهایی</strong><span>کدام نسخه؟</span></div><div class="file"><strong>پروژه نهایی ۲</strong><span>جدیدتر است؟</span></div><div class="file"><strong>پروژه نهایی واقعی</strong><span>تغییرات کجاست؟</span></div></div><div class="callout">کنترل نسخه، تغییرات را در یک تاریخچه منظم و قابل پیگیری نگه می‌دارد.</div></div></div></div><div class="footer"><span>چرا Version Control؟</span><span class="pageno">03</span></div></section>
-<section class="slide" data-title="تعریف کنترل نسخه"><div class="top"><div class="identity"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 1 2 11l10 10 10-10L12 1zm0 5.2 4.8 4.8-4.8 4.8L7.2 11 12 6.2z"/></svg> مفاهیم پایه</div><span>بخش اول / تعریف</span></div><div class="rule"></div><div class="body"><div class="eyebrow">تعریف اصلی</div><h2><span class="en red">Version Control</span> چیست؟</h2><div class="split"><div><p class="lead">کنترل نسخه یا مدیریت نسخه، روشی برای ثبت و مدیریت تغییرات فایل‌ها در طول زمان است. این روش به توسعه‌دهندگان کمک می‌کند تاریخچه پروژه را بررسی کنند، تغییرات را با هم مقایسه کنند و در صورت نیاز به وضعیت قبلی بازگردند.</p><div class="callout">به زبان ساده: به‌جای نگهداری چندین پوشه با نام‌های مختلف، تاریخچه تغییرات پروژه به‌شکل منظم ثبت می‌شود.</div></div><div class="diagram"><h3>تاریخچه یک پروژه در سه مرحله</h3><div class="history"><div class="milestone"><b>نسخه ۰۱</b><span>ساختار اولیه</span></div><div class="milestone"><b>نسخه ۰۲</b><span>افزودن قابلیت</span></div><div class="milestone"><b>نسخه ۰۳</b><span>اصلاح و بهبود</span></div></div></div></div></div><div class="footer"><span>تعریف مفهومی</span><span class="pageno">04</span></div></section>
-<section class="slide" data-title="انواع سیستم کنترل نسخه"><div class="top"><div class="identity"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 1 2 11l10 10 10-10L12 1zm0 5.2 4.8 4.8-4.8 4.8L7.2 11 12 6.2z"/></svg> مفاهیم پایه</div><span>بخش اول / دسته‌بندی</span></div><div class="rule"></div><div class="body"><h2>سه رویکرد برای مدیریت نسخه‌ها</h2><p class="lead">تفاوت اصلی این سیستم‌ها در محل نگهداری تاریخچه و شیوه دسترسی اعضای تیم به آن است.</p><div class="typegrid"><article class="type"><span class="tag">01 · LOCAL</span><h3>محلی</h3><p>تاریخچه نسخه‌ها روی رایانه کاربر ذخیره می‌شود. برای کار انفرادی ساده است، اما همکاری تیمی محدودتر است.</p></article><article class="type"><span class="tag">02 · CENTRALIZED</span><h3>متمرکز</h3><p>یک سرور مرکزی مخزن اصلی را نگهداری می‌کند و اعضای تیم برای دریافت یا ثبت تغییرات به آن متصل می‌شوند.</p></article><article class="type"><span class="tag">03 · DISTRIBUTED</span><h3>توزیع‌شده</h3><p>هر کاربر یک نسخه کامل از تاریخچه مخزن را دارد و می‌تواند بسیاری از عملیات را به‌صورت محلی انجام دهد.</p></article></div><div class="note">نکته کلیدی: <span class="en">Git</span> یک سیستم کنترل نسخه توزیع‌شده است؛ بنابراین هر توسعه‌دهنده معمولاً تاریخچه کامل مخزن را در اختیار دارد.</div></div><div class="footer"><span>انواع Version Control</span><span class="pageno">05</span></div></section>
+<section class="slide" data-title="چرا کنترل نسخه؟"><div class="top"><div class="identity"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 1 2 11l10 10 10-10L12 1zm0 5.2 4.8 4.8-4.8 4.8L7.2 11 12 6.2z"/></svg> مفاهیم پایه</div><span>بخش اول / مقدمه</span></div><div class="rule"></div><div class="body"><div class="eyebrow">مسئله‌ای که در هر پروژه رخ می‌دهد</div><h2>وقتی کد تغییر می‌کند،<br>تاریخچه چه می‌شود؟</h2><p class="lead">در هر پروژه نرم‌افزاری، کدها بارها تغییر می‌کنند. گاهی قابلیت تازه‌ای اضافه می‌کنیم، گاهی خطایی را برطرف می‌کنیم و گاهی باید به نسخه قبلی برگردیم. اگر این تغییرات ثبت نشوند، پیدا کردن دلیل خطا یا بازگرداندن نسخه سالم سخت می‌شود.</p><div class="cards"><article class="card"><span class="num">01 / TRACE</span><h3>ردیابی دقیق</h3><p>می‌توانیم ببینیم چه چیزی، چه زمانی و توسط چه کسی تغییر کرده است.</p></article><article class="card"><span class="num">02 / RESTORE</span><h3>بازگشت مطمئن</h3><p>اگر مشکلی پیش بیاید، می‌توانیم نسخه سالم قبلی را برگردانیم.</p></article><article class="card"><span class="num">03 / TEAM</span><h3>همکاری هماهنگ</h3><p>اعضای تیم می‌توانند هم‌زمان روی بخش‌های مختلف پروژه کار کنند.</p></article></div></div><div class="footer"><span>Git × GitHub</span><span class="pageno">02</span></div></section>
+<section class="slide" data-title="نبود کنترل نسخه"><div class="top"><div class="identity"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 1 2 11l10 10 10-10L12 1zm0 5.2 4.8 4.8-4.8 4.8L7.2 11 12 6.2z"/></svg> مفاهیم پایه</div><span>بخش اول / مسئله</span></div><div class="rule"></div><div class="body"><h2>بدون کنترل نسخه،<br><span class="red">کار سخت‌تر می‌شود.</span></h2><div class="split"><div class="list"><div class="item"><span class="bullet">۱</span><div><h3>تاریخچه نامشخص</h3><p>پیدا کردن اینکه چه تغییری باعث خطا شده و چه کسی آن را انجام داده، سخت می‌شود.</p></div></div><div class="item"><span class="bullet">۲</span><div><h3>از دست رفتن اطلاعات</h3><p>ممکن است فایلی اشتباهی حذف یا جایگزین شود و نسخه سالم پروژه از دست برود.</p></div></div><div class="item"><span class="bullet">۳</span><div><h3>تداخل در کار گروهی</h3><p>ممکن است تغییرات یک نفر، ناخواسته جای تغییرات نفر دیگر را بگیرد.</p></div></div></div><div class="diagram"><h3>مدیریت فایل به روش نام‌گذاری دستی</h3><div class="file-stack"><div class="file"><strong>پروژه نهایی</strong><span>کدام نسخه؟</span></div><div class="file"><strong>پروژه نهایی ۲</strong><span>جدیدتر است؟</span></div><div class="file"><strong>پروژه نهایی واقعی</strong><span>تغییرات کجاست؟</span></div></div><div class="callout">کنترل نسخه، تغییرات پروژه را مرتب ثبت می‌کند تا بعداً بتوانیم آن‌ها را بررسی کنیم.</div></div></div></div><div class="footer"><span>چرا Version Control؟</span><span class="pageno">03</span></div></section>
+<section class="slide" data-title="تعریف کنترل نسخه"><div class="top"><div class="identity"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 1 2 11l10 10 10-10L12 1zm0 5.2 4.8 4.8-4.8 4.8L7.2 11 12 6.2z"/></svg> مفاهیم پایه</div><span>بخش اول / تعریف</span></div><div class="rule"></div><div class="body"><div class="eyebrow">تعریف اصلی</div><h2><span class="en red">Version Control</span> چیست؟</h2><div class="split"><div><p class="lead">کنترل نسخه روشی برای ثبت تغییرات فایل‌های پروژه در طول زمان است. با آن می‌توانیم ببینیم چه چیزی عوض شده، نسخه‌ها را با هم مقایسه کنیم و در صورت نیاز به نسخه قبلی برگردیم.</p><div class="callout">به زبان ساده: به‌جای ساختن پوشه‌های زیادی با نام‌هایی مثل «نسخه نهایی ۲»، تغییرات پروژه در یک تاریخچه منظم ثبت می‌شوند.</div></div><div class="diagram"><h3>تاریخچه یک پروژه در سه مرحله</h3><div class="history"><div class="milestone"><b>نسخه ۰۱</b><span>ساختار اولیه</span></div><div class="milestone"><b>نسخه ۰۲</b><span>افزودن قابلیت</span></div><div class="milestone"><b>نسخه ۰۳</b><span>اصلاح و بهبود</span></div></div></div></div></div><div class="footer"><span>تعریف مفهومی</span><span class="pageno">04</span></div></section>
+<section class="slide" data-title="انواع سیستم کنترل نسخه"><div class="top"><div class="identity"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 1 2 11l10 10 10-10L12 1zm0 5.2 4.8 4.8-4.8 4.8L7.2 11 12 6.2z"/></svg> مفاهیم پایه</div><span>بخش اول / دسته‌بندی</span></div><div class="rule"></div><div class="body"><h2>سه رویکرد برای مدیریت نسخه‌ها</h2><p class="lead">تفاوت این سه روش در این است که تاریخچه پروژه کجا نگهداری می‌شود و اعضای تیم چطور به آن دسترسی دارند.</p><div class="typegrid"><article class="type"><span class="tag">01 · LOCAL</span><h3>محلی</h3><p>تاریخچه روی رایانه خود کاربر ذخیره می‌شود. این روش برای کار انفرادی ساده است، اما کار گروهی را سخت‌تر می‌کند.</p></article><article class="type"><span class="tag">02 · CENTRALIZED</span><h3>متمرکز</h3><p>یک سرور مرکزی، نسخه اصلی پروژه را نگه می‌دارد. اعضای تیم برای دریافت یا فرستادن تغییرات به آن وصل می‌شوند.</p></article><article class="type"><span class="tag">03 · DISTRIBUTED</span><h3>توزیع‌شده</h3><p>هر عضو یک نسخه کامل از مخزن و تاریخچه آن را دارد و می‌تواند بسیاری از کارها را روی رایانه خودش انجام دهد.</p></article></div><div class="note">نکته مهم: <span class="en">Git</span> یک سیستم کنترل نسخه توزیع‌شده است. یعنی هر توسعه‌دهنده معمولاً یک نسخه کامل از تاریخچه پروژه را در اختیار دارد.</div></div><div class="footer"><span>انواع Version Control</span><span class="pageno">05</span></div></section>
 <section class="slide" data-title="تاریخچه Git"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> پیشینه</div><span>بخش اول / 06</span></div><div class="rule"></div><div class="body">
 <div class="eyebrow">از یک نیاز واقعی تا یک ابزار جهانی</div><h2>چرا <span class="en red">Git</span> ساخته شد؟</h2>
-<p class="lead">در سال ۲۰۰۵، توسعه‌دهندگان هسته لینوکس به ابزاری نیاز داشتند که تغییرات بزرگ پروژه را سریع، مطمئن و به‌شکل توزیع‌شده مدیریت کند. پس از پایان دسترسی رایگان به ابزار قبلی تیم، لینوس توروالدز نسخه اولیه Git را ایجاد کرد.</p>
+<p class="lead">در سال ۲۰۰۵، تیمی که روی هسته لینوکس کار می‌کرد به ابزار بهتری برای مدیریت تغییرات نیاز داشت. لینوس توروالدز در همان سال ساخت Git را آغاز کرد تا این کار سریع‌تر و منظم‌تر انجام شود.</p>
 <div class="history"><div class="milestone"><b>۲۰۰۵</b><span>آغاز توسعه Git</span></div><div class="milestone"><b>سرعت</b><span>ثبت و مقایسه سریع تغییرات</span></div><div class="milestone"><b>توزیع‌شده</b><span>تاریخچه کامل نزد هر توسعه‌دهنده</span></div></div>
-<div class="note">هدف اصلی Git، مدیریت توسعه هسته لینوکس بود؛ نه ساخت یک شبکه اجتماعی برای برنامه‌نویسان.</div></div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">06</span></div></section>
+<div class="note">Git در ابتدا برای مدیریت تغییرات کد هسته لینوکس ساخته شد.</div></div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">06</span></div></section>
 <section class="slide" data-title="نحوه کار Git"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> ساختار داخلی</div><span>بخش اول / 07</span></div><div class="rule"></div><div class="body">
-<h2>Git تغییرات را در سه ناحیه مدیریت می‌کند</h2><p class="lead">قبل از ثبت نهایی، تغییرات از مسیر مشخصی عبور می‌کنند. این جداسازی باعث می‌شود انتخاب کنیم دقیقاً کدام تغییر وارد یک ثبت شود.</p>
+<h2>Git تغییرات را در سه بخش مدیریت می‌کند</h2><p class="lead">پیش از ثبت تغییرات، آن‌ها از سه بخش عبور می‌کنند. به این ترتیب، خودمان انتخاب می‌کنیم کدام تغییرها ثبت شوند.</p>
 <div class="pipeline">
- <div class="pipe"><span class="pipe-no">۰۱</span><strong class="en">Working Directory</strong><p>محیطی که فایل‌ها را در آن ویرایش می‌کنیم.</p></div><div class="pipe-arrow">←</div>
- <div class="pipe"><span class="pipe-no">۰۲</span><strong class="en">Staging Area</strong><p>محل آماده‌سازی تغییراتی که قرار است ثبت شوند.</p></div><div class="pipe-arrow">←</div>
- <div class="pipe"><span class="pipe-no">۰۳</span><strong class="en">Repository</strong><p>جایی که Commitها و تاریخچه پروژه نگهداری می‌شوند.</p></div>
+ <div class="pipe"><span class="pipe-no">۰۱</span><strong class="en">Working Directory</strong><p>بخشی که فایل‌های پروژه را در آن ویرایش می‌کنیم.</p></div><div class="pipe-arrow">←</div>
+ <div class="pipe"><span class="pipe-no">۰۲</span><strong class="en">Staging Area</strong><p>بخشی برای انتخاب تغییرهایی که می‌خواهیم ثبت کنیم.</p></div><div class="pipe-arrow">←</div>
+ <div class="pipe"><span class="pipe-no">۰۳</span><strong class="en">Repository</strong><p>بخشی که ثبت‌ها و تاریخچه پروژه در آن نگهداری می‌شوند.</p></div>
 </div>
-<div class="callout">دستور <b class="en">git add</b> تغییرات را به ناحیه آماده‌سازی می‌برد و <b class="en">git commit</b> آن‌ها را در تاریخچه محلی ثبت می‌کند.</div>
+<div class="callout">با دستور <b class="en">git add</b> تغییرهای موردنظر را برای ثبت آماده می‌کنیم. سپس دستور <b class="en">git commit</b> آن‌ها را در تاریخچه محلی ذخیره می‌کند.</div>
 </div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">07</span></div></section>
 <section class="slide" data-title="مخزن و Commit"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> مفاهیم اصلی</div><span>بخش اول / 08</span></div><div class="rule"></div><div class="body">
 <h2><span class="en red">Repository</span> و <span class="en red">Commit</span> چه هستند؟</h2>
 <div class="split"><div class="list">
-<div class="item"><span class="bullet">۱</span><div><h3>مخزن یا Repository</h3><p>محل نگهداری فایل‌های پروژه و اطلاعات لازم برای ثبت تاریخچه تغییرات است.</p></div></div>
-<div class="item"><span class="bullet">۲</span><div><h3>ثبت یا Commit</h3><p>یک نقطه مشخص در تاریخچه پروژه است که مجموعه‌ای از تغییرات آماده‌شده را ثبت می‌کند.</p></div></div>
-<div class="item"><span class="bullet">۳</span><div><h3>پیام Commit</h3><p>توضیح کوتاهی است که هدف تغییر را روشن می‌کند؛ مانند «اصلاح اعتبارسنجی فرم ورود».</p></div></div>
+<div class="item"><span class="bullet">۱</span><div><h3>مخزن یا Repository</h3><p>محل نگهداری فایل‌های پروژه و اطلاعات مربوط به تاریخچه آن‌هاست.</p></div></div>
+<div class="item"><span class="bullet">۲</span><div><h3>ثبت یا Commit</h3><p>یک ثبت مشخص در تاریخچه پروژه است که تغییرهای انتخاب‌شده را نگه می‌دارد.</p></div></div>
+<div class="item"><span class="bullet">۳</span><div><h3>پیام Commit</h3><p>یک توضیح کوتاه درباره دلیل تغییر است؛ مثلاً «اصلاح فرم ورود».</p></div></div>
 </div>
-<div class="diagram"><h3>تاریخچه Commitها</h3><svg viewBox="0 0 520 180" role="img" aria-label="زنجیره کامیت‌ها" style="width:100%;height:auto"><path d="M55 80H455" stroke="#164b3d" stroke-width="5" stroke-linecap="round"/><g fill="#e4513d" stroke="#fffdf7" stroke-width="7"><circle cx="75" cy="80" r="17"/><circle cx="205" cy="80" r="17"/><circle cx="335" cy="80" r="17"/><circle cx="455" cy="80" r="17"/></g><g fill="#164b3d" font-size="17" font-weight="700" text-anchor="middle"><text x="75" y="130">شروع</text><text x="205" y="130">قابلیت</text><text x="335" y="130">اصلاح</text><text x="455" y="130">نسخه</text></g></svg><p style="font-size:12px">هر Commit به تاریخچه پروژه یک نقطه قابل بررسی اضافه می‌کند.</p></div></div>
+<div class="diagram"><h3>تاریخچه Commitها</h3><svg viewBox="0 0 520 180" role="img" aria-label="زنجیره کامیت‌ها" style="width:100%;height:auto"><path d="M55 80H455" stroke="#164b3d" stroke-width="5" stroke-linecap="round"/><g fill="#e4513d" stroke="#fffdf7" stroke-width="7"><circle cx="75" cy="80" r="17"/><circle cx="205" cy="80" r="17"/><circle cx="335" cy="80" r="17"/><circle cx="455" cy="80" r="17"/></g><g fill="#164b3d" font-size="17" font-weight="700" text-anchor="middle"><text x="75" y="130">شروع</text><text x="205" y="130">قابلیت</text><text x="335" y="130">اصلاح</text><text x="455" y="130">نسخه</text></g></svg><p style="font-size:12px">هر Commit یک مرحله تازه به تاریخچه پروژه اضافه می‌کند که بعداً می‌توان آن را دید و بررسی کرد.</p></div></div>
 </div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">08</span></div></section>
 <section class="slide" data-title="وضعیت فایل‌ها"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> چرخه تغییرات</div><span>بخش اول / 09</span></div><div class="rule"></div><div class="body">
-<h2>هر فایل در چه وضعیتی قرار دارد؟</h2><p class="lead">Git وضعیت فایل‌ها را تشخیص می‌دهد تا بدانیم کدام تغییر هنوز ثبت نشده و کدام تغییر برای Commit آماده است.</p>
+<h2>هر فایل در چه وضعیتی قرار دارد؟</h2><p class="lead">Git وضعیت فایل‌ها را نشان می‌دهد تا بفهمیم کدام تغییرها هنوز ثبت نشده‌اند و کدام‌ها برای Commit آماده‌اند.</p>
 <div class="cards">
-<article class="card"><span class="num">UNTRACKED</span><h3>ردیابی‌نشده</h3><p>فایل جدیدی است که Git هنوز آن را وارد فهرست پیگیری نکرده است.</p></article>
-<article class="card"><span class="num">MODIFIED</span><h3>تغییریافته</h3><p>فایلی که قبلاً پیگیری می‌شده، اما محتوای آن تغییر کرده است.</p></article>
-<article class="card"><span class="num">STAGED</span><h3>آماده ثبت</h3><p>تغییر با دستور <span class="en">git add</span> برای Commit بعدی انتخاب شده است.</p></article>
+<article class="card"><span class="num">UNTRACKED</span><h3>ردیابی‌نشده</h3><p>فایل تازه‌ای است که Git هنوز آن را دنبال نمی‌کند.</p></article>
+<article class="card"><span class="num">MODIFIED</span><h3>تغییریافته</h3><p>فایلی که Git می‌شناسد، اما از آخرین ثبت آن تغییر کرده است.</p></article>
+<article class="card"><span class="num">STAGED</span><h3>آماده ثبت</h3><p>تغییری است که با دستور <span class="en">git add</span> برای ثبت بعدی انتخاب شده است.</p></article>
 </div>
-<div class="note"><b class="en">Committed</b>: تغییر در تاریخچه مخزن محلی ثبت شده است. این وضعیت به‌معنای ارسال خودکار به GitHub نیست.</div>
+<div class="note"><b class="en">Committed</b>: تغییر در تاریخچه مخزن روی رایانه ما ثبت شده است؛ اما هنوز لزوماً به GitHub فرستاده نشده است.</div>
 </div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">09</span></div></section>
 <section class="slide" data-title="دستورات اصلی Git"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> خط فرمان</div><span>بخش اول / 10</span></div><div class="rule"></div><div class="body">
-<h2>دستورهایی که در شروع کار لازم داریم</h2>
+<h2>دستورهای پرکاربرد برای شروع کار</h2>
 <div class="cmd-grid">
-<div class="cmd"><code>git init</code><span>ساخت مخزن جدید در پوشه فعلی</span></div>
-<div class="cmd"><code>git clone URL</code><span>دریافت یک کپی از مخزن راه دور</span></div>
-<div class="cmd"><code>git status</code><span>نمایش وضعیت فایل‌ها</span></div>
-<div class="cmd"><code>git add FILE</code><span>آماده‌سازی تغییرات</span></div>
-<div class="cmd"><code>git commit -m "message"</code><span>ثبت تغییرات در تاریخچه محلی</span></div>
-<div class="cmd"><code>git diff</code><span>مشاهده تفاوت تغییرات</span></div>
-<div class="cmd"><code>git log</code><span>مشاهده تاریخچه Commitها</span></div>
-<div class="cmd"><code>git branch</code><span>نمایش یا مدیریت شاخه‌ها</span></div>
-<div class="cmd"><code>git merge</code><span>ادغام تغییرات یک شاخه</span></div>
-<div class="cmd"><code>git push</code><span>ارسال Commitها به مخزن راه دور</span></div>
-</div><div class="note">این دستورها در محیط ترمینال اجرا می‌شوند؛ نام فایل و پیام Commit باید متناسب با پروژه انتخاب شود.</div>
+<div class="cmd"><code>git init</code><span>ساخت یک مخزن جدید در پوشه فعلی</span></div>
+<div class="cmd"><code>git clone URL</code><span>گرفتن یک کپی از مخزن راه دور</span></div>
+<div class="cmd"><code>git status</code><span>دیدن وضعیت فایل‌ها</span></div>
+<div class="cmd"><code>git add FILE</code><span>آماده‌کردن تغییرها برای ثبت</span></div>
+<div class="cmd"><code>git commit -m "message"</code><span>ثبت تغییرها در تاریخچه روی رایانه</span></div>
+<div class="cmd"><code>git diff</code><span>دیدن تفاوت بین فایل‌ها و تغییرها</span></div>
+<div class="cmd"><code>git log</code><span>دیدن تاریخچه ثبت‌ها</span></div>
+<div class="cmd"><code>git branch</code><span>دیدن یا مدیریت شاخه‌ها</span></div>
+<div class="cmd"><code>git merge</code><span>ترکیب تغییرات یک شاخه با شاخه دیگر</span></div>
+<div class="cmd"><code>git push</code><span>فرستادن ثبت‌ها به مخزن راه دور</span></div>
+</div><div class="note">این دستورها را در ترمینال اجرا می‌کنیم. نام فایل و پیام Commit را متناسب با کاری که انجام داده‌ایم انتخاب می‌کنیم.</div>
 </div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">10</span></div></section>
 <section class="slide" data-title="Branching"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> کار موازی</div><span>بخش دوم / 11</span></div><div class="rule"></div><div class="body">
-<h2><span class="en red">Branch</span>؛ توسعه بدون دست‌کاری نسخه اصلی</h2>
-<div class="split"><div><p class="lead">شاخه یا Branch یک مسیر مستقل برای ادامه توسعه است. با ساخت شاخه جدید می‌توان قابلیتی را پیاده‌سازی یا خطایی را اصلاح کرد، بدون اینکه کار ناتمام مستقیماً وارد شاخه اصلی شود.</p>
-<div class="list" style="margin-top:18px"><div class="item"><span class="bullet">۱</span><div><h3>شاخه اصلی</h3><p>معمولاً نسخه پایدار یا مسیر اصلی توسعه را نگه می‌دارد.</p></div></div><div class="item"><span class="bullet">۲</span><div><h3>شاخه کاری</h3><p>برای یک قابلیت یا اصلاح مشخص ساخته می‌شود.</p></div></div></div></div>
+<h2><span class="en red">Branch</span>؛ کار روی تغییرات بدون دست‌کاری شاخه اصلی</h2>
+<div class="split"><div><p class="lead">شاخه یا Branch یک مسیر جدا برای انجام تغییرات است. با ساختن شاخه جدید می‌توانیم قابلیتی اضافه کنیم یا خطایی را برطرف کنیم، بدون اینکه کار ناتمام وارد شاخه اصلی شود.</p>
+<div class="list" style="margin-top:18px"><div class="item"><span class="bullet">۱</span><div><h3>شاخه اصلی</h3><p>معمولاً مسیر اصلی پروژه را نگه می‌دارد.</p></div></div><div class="item"><span class="bullet">۲</span><div><h3>شاخه کاری</h3><p>برای ساخت یک قابلیت یا رفع یک خطای مشخص ساخته می‌شود.</p></div></div></div></div>
 <div class="diagram"><h3>نمای ساده شاخه‌ها</h3><svg viewBox="0 0 520 280" style="width:100%;height:auto" role="img" aria-label="انشعاب و ادغام شاخه"><path d="M60 140H460" stroke="#164b3d" stroke-width="5" fill="none"/><path d="M160 140C220 140 210 55 285 55H420C445 55 445 110 460 140" stroke="#e4513d" stroke-width="5" fill="none"/><g fill="#164b3d" stroke="#fffdf7" stroke-width="6"><circle cx="60" cy="140" r="13"/><circle cx="160" cy="140" r="13"/><circle cx="460" cy="140" r="13"/></g><g fill="#e4513d" stroke="#fffdf7" stroke-width="6"><circle cx="285" cy="55" r="13"/><circle cx="420" cy="55" r="13"/></g><g font-size="16" fill="#17241f" font-weight="700"><text x="60" y="185" text-anchor="middle">شروع</text><text x="300" y="28" text-anchor="middle">شاخه قابلیت</text><text x="460" y="185" text-anchor="middle">ادغام</text><text x="300" y="185" text-anchor="middle">شاخه اصلی</text></g></svg></div></div>
-<div class="callout">Branch در Git یک اشاره‌گر سبک به یک Commit است؛ نه یک کپی کامل و جداگانه از تمام پروژه.</div>
+<div class="callout">در Git، Branch فقط یک اشاره‌گر سبک به یک Commit است؛ یعنی برای هر شاخه، یک کپی کامل از همه فایل‌های پروژه ساخته نمی‌شود.</div>
 </div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">11</span></div></section>
 <section class="slide" data-title="Merge و تعارض"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> ادغام تغییرات</div><span>بخش دوم / 12</span></div><div class="rule"></div><div class="body">
 <h2>ادغام تغییرات و <span class="en red">Merge Conflict</span></h2>
 <div class="split"><div class="list">
-<div class="item"><span class="bullet">۱</span><div><h3>Merge چیست؟</h3><p>فرآیند ترکیب تاریخچه و تغییرات یک شاخه با شاخه دیگر است.</p></div></div>
-<div class="item"><span class="bullet">۲</span><div><h3>تعارض چه زمانی رخ می‌دهد؟</h3><p>وقتی دو تغییر با هم ناسازگار باشند و Git نتواند تصمیم بگیرد کدام نسخه درست است؛ مثلاً دو نفر یک بخش از یک خط را متفاوت تغییر داده باشند.</p></div></div>
-<div class="item"><span class="bullet">۳</span><div><h3>راه‌حل</h3><p>فایل متعارض را بررسی می‌کنیم، نسخه نهایی را انتخاب یا ترکیب می‌کنیم و سپس تغییر حل‌شده را ثبت می‌کنیم.</p></div></div>
-</div><div class="diagram"><h3>نمونه تعارض در یک خط</h3><div class="conflict"><div><b>نسخه شاخه A</b><code>color: green;</code></div><div><b>نسخه شاخه B</b><code>color: orange;</code></div></div><div class="callout">Git نمی‌داند کدام رنگ هدف نهایی است؛ تصمیم باید با بررسی توسعه‌دهنده گرفته شود.</div></div></div>
+<div class="item"><span class="bullet">۱</span><div><h3>Merge چیست؟</h3><p>یعنی تغییرات و تاریخچه یک شاخه را با شاخه دیگر ترکیب کنیم.</p></div></div>
+<div class="item"><span class="bullet">۲</span><div><h3>تعارض چه زمانی رخ می‌دهد؟</h3><p>وقتی دو تغییر با هم سازگار نباشند و Git نتواند خودش نتیجه نهایی را انتخاب کند. برای مثال، دو نفر یک خط از فایل را به دو شکل متفاوت تغییر داده باشند.</p></div></div>
+<div class="item"><span class="bullet">۳</span><div><h3>راه‌حل</h3><p>بخش مورد اختلاف را بررسی می‌کنیم، نسخه درست را انتخاب یا دو تغییر را ترکیب می‌کنیم و بعد نتیجه را ثبت می‌کنیم.</p></div></div>
+</div><div class="diagram"><h3>نمونه تعارض در یک خط</h3><div class="conflict"><div><b>نسخه شاخه A</b><code>color: green;</code></div><div><b>نسخه شاخه B</b><code>color: orange;</code></div></div><div class="callout">Git نمی‌تواند تشخیص دهد کدام رنگ درست است؛ توسعه‌دهنده باید فایل را بررسی و تصمیم‌گیری کند.</div></div></div>
 </div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">12</span></div></section>
 <section class="slide" data-title="Git در برابر GitHub"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> تفکیک مفاهیم</div><span>بخش دوم / 13</span></div><div class="rule"></div><div class="body">
-<h2><span class="en red">Git</span> با <span class="en green">GitHub</span> یکی نیست</h2><p class="lead">این دو ابزار به هم مرتبط‌اند، اما وظیفه یکسانی ندارند. Git موتور کنترل نسخه است و GitHub بستری برای میزبانی مخزن و همکاری تیمی فراهم می‌کند.</p>
+<h2><span class="en red">Git</span> با <span class="en green">GitHub</span> یکی نیست</h2><p class="lead">این دو ابزار با هم کار می‌کنند، اما یکی نیستند. Git تغییرات پروژه را مدیریت می‌کند و GitHub فضایی برای نگهداری مخزن و همکاری اعضای تیم فراهم می‌کند.</p>
 <div class="compare">
-<div class="compare-side"><div class="compare-mark git-mark">◆</div><h3 class="en">Git</h3><ul><li>نرم‌افزار کنترل نسخه توزیع‌شده</li><li>ثبت Commit و ساخت Branch</li><li>مقایسه و ادغام تغییرات</li><li>قابل استفاده بدون اتصال دائمی به اینترنت</li></ul></div>
+<div class="compare-side"><div class="compare-mark git-mark">◆</div><h3 class="en">Git</h3><ul><li>نرم‌افزار مدیریت تغییرات پروژه</li><li>ثبت Commit و ساخت Branch</li><li>مقایسه و ادغام تغییرات</li><li>قابل استفاده حتی بدون اتصال دائمی به اینترنت</li></ul></div>
 <div class="compare-divider">در برابر</div>
-<div class="compare-side"><div class="compare-mark hub-mark">●</div><h3 class="en">GitHub</h3><ul><li>پلتفرم میزبانی مخزن‌های Git</li><li>مدیریت Pull Request و Issues</li><li>ابزارهای بررسی کد و همکاری</li><li>امکان مشارکت در پروژه‌های عمومی</li></ul></div>
+<div class="compare-side"><div class="compare-mark hub-mark">●</div><h3 class="en">GitHub</h3><ul><li>سایت و سرویس میزبانی مخزن‌های Git</li><li>مدیریت Pull Request و Issues</li><li>ابزارهای بررسی کد و همکاری</li><li>امکان مشارکت در پروژه‌های عمومی</li></ul></div>
 </div>
-<div class="note">می‌توان Git را بدون GitHub استفاده کرد؛ اما GitHub برای مدیریت تاریخچه کد از Git استفاده می‌کند.</div>
+<div class="note">برای استفاده از Git لازم نیست حتماً GitHub داشته باشیم؛ اما GitHub برای نگهداری تاریخچه کد از Git استفاده می‌کند.</div>
 </div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">13</span></div></section>
 <section class="slide" data-title="امکانات GitHub"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> ابزارهای همکاری</div><span>بخش دوم / 14</span></div><div class="rule"></div><div class="body">
-<h2>GitHub فراتر از نگهداری کد است</h2>
+<h2>GitHub فقط محل نگهداری کد نیست</h2>
 <div class="cards">
-<article class="card"><span class="num">REPOSITORY</span><h3>مخزن پروژه</h3><p>فایل‌ها، تاریخچه، شاخه‌ها و توضیحات پروژه را در یک محل نگهداری می‌کند.</p></article>
-<article class="card"><span class="num">README</span><h3>معرفی پروژه</h3><p>هدف پروژه، روش نصب، اجرا و راهنمای استفاده را توضیح می‌دهد.</p></article>
-<article class="card"><span class="num">ISSUES</span><h3>پیگیری کارها</h3><p>خطاها، درخواست قابلیت و وظایف قابل پیگیری را ثبت می‌کند.</p></article>
-<article class="card"><span class="num">PULL REQUEST</span><h3>درخواست ادغام</h3><p>تغییرات را پیش از ورود به شاخه مقصد برای بررسی ارائه می‌کند.</p></article>
-<article class="card"><span class="num">CODE REVIEW</span><h3>بازبینی کد</h3><p>اعضا می‌توانند درباره تغییرات نظر بدهند و اصلاح بخواهند.</p></article>
-<article class="card"><span class="num">PROJECTS</span><h3>مدیریت پروژه</h3><p>کارها را در قالب برد و جدول سازمان‌دهی می‌کند.</p></article>
+<article class="card"><span class="num">REPOSITORY</span><h3>مخزن پروژه</h3><p>فایل‌ها، تاریخچه و شاخه‌های پروژه را در یک محل نگه می‌دارد.</p></article>
+<article class="card"><span class="num">README</span><h3>معرفی پروژه</h3><p>پروژه را معرفی می‌کند و روش نصب، اجرا و استفاده از آن را توضیح می‌دهد.</p></article>
+<article class="card"><span class="num">ISSUES</span><h3>پیگیری کارها</h3><p>خطاها و کارهایی را که باید انجام شوند ثبت می‌کند.</p></article>
+<article class="card"><span class="num">PULL REQUEST</span><h3>درخواست ادغام</h3><p>تغییرها را پیش از اضافه شدن به شاخه مقصد برای بررسی در اختیار تیم قرار می‌دهد.</p></article>
+<article class="card"><span class="num">CODE REVIEW</span><h3>بازبینی کد</h3><p>اعضای تیم می‌توانند تغییرها را بررسی کنند، نظر بدهند و اصلاح بخواهند.</p></article>
+<article class="card"><span class="num">PROJECTS</span><h3>مدیریت پروژه</h3><p>کارهای پروژه را در قالب برد یا جدول مرتب و پیگیری می‌کند.</p></article>
 </div>
 </div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">14</span></div></section>
 <section class="slide" data-title="مخزن محلی و راه دور"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> همگام‌سازی</div><span>بخش دوم / 15</span></div><div class="rule"></div><div class="body">
 <h2>ارتباط <span class="en red">Local</span> و <span class="en red">Remote Repository</span></h2>
-<p class="lead">مخزن محلی روی رایانه توسعه‌دهنده قرار دارد. مخزن راه دور روی سرویسی مانند GitHub میزبانی می‌شود تا اعضای تیم بتوانند تغییرات را با یکدیگر به اشتراک بگذارند.</p>
+<p class="lead">مخزن محلی روی رایانه خودمان قرار دارد. مخزن راه دور روی سایتی مثل GitHub نگهداری می‌شود تا اعضای تیم تغییراتشان را با هم به اشتراک بگذارند.</p>
 <div class="remote-visual">
 <div class="remote-node"><span class="node-icon">⌘</span><b>مخزن محلی</b><small>ویرایش و Commit</small></div>
 <div class="remote-arrows"><span>Push ←</span><span>→ Fetch / Pull</span></div>
 <div class="remote-node remote-main"><span class="node-icon">●</span><b>مخزن راه دور</b><small>میزبانی در GitHub</small></div>
 </div>
 <div class="cmd-grid compact">
-<div class="cmd"><code>git push</code><span>ارسال Commitهای محلی</span></div><div class="cmd"><code>git fetch</code><span>دریافت اطلاعات جدید Remote بدون ادغام در شاخه فعلی</span></div><div class="cmd"><code>git pull</code><span>دریافت و ادغام تغییرات؛ معمولاً Fetch به‌علاوه Merge یا Rebase</span></div><div class="cmd"><code>git remote -v</code><span>نمایش آدرس مخزن‌های راه دور</span></div>
+<div class="cmd"><code>git push</code><span>فرستادن ثبت‌های محلی به مخزن راه دور</span></div><div class="cmd"><code>git fetch</code><span>دریافت اطلاعات تازه از مخزن راه دور، بدون ترکیب آن با شاخه فعلی</span></div><div class="cmd"><code>git pull</code><span>دریافت تغییرات و ترکیب آن‌ها با شاخه فعلی؛ معمولاً با Merge یا Rebase</span></div><div class="cmd"><code>git remote -v</code><span>نمایش نشانی مخزن‌های راه دور</span></div>
 </div>
 </div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">15</span></div></section>
 <section class="slide" data-title="GitHub Flow"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> گردش کار تیمی</div><span>بخش دوم / 16</span></div><div class="rule"></div><div class="body">
-<h2>یک گردش کار ساده برای همکاری تیمی</h2><p class="lead">GitHub Flow روشی سبک برای توسعه مبتنی بر شاخه است. تغییرات در شاخه جداگانه انجام می‌شوند، سپس با Pull Request بررسی و در نهایت ادغام می‌شوند.</p>
+<h2>یک گردش کار ساده برای همکاری تیمی</h2><p class="lead">GitHub Flow روشی ساده برای کار گروهی است. هر تغییر در یک شاخه جدا انجام می‌شود. سپس با Pull Request آن را برای بررسی می‌فرستیم و بعد از تأیید، به شاخه اصلی اضافه می‌کنیم.</p>
 <div class="flowline">
-<div class="flow-step"><b>۱</b><strong>ساخت Branch</strong><span>شروع کار جدا از شاخه اصلی</span></div><i>←</i>
-<div class="flow-step"><b>۲</b><strong>Commit</strong><span>ثبت مرحله‌ای تغییرات</span></div><i>←</i>
-<div class="flow-step"><b>۳</b><strong>Push</strong><span>ارسال شاخه به GitHub</span></div><i>←</i>
-<div class="flow-step"><b>۴</b><strong>Pull Request</strong><span>درخواست بررسی و ادغام</span></div><i>←</i>
-<div class="flow-step"><b>۵</b><strong>Merge</strong><span>ادغام تغییر تأییدشده</span></div>
+<div class="flow-step"><b>۱</b><strong>ساخت Branch</strong><span>ساخت شاخه برای شروع یک کار تازه</span></div><i>←</i>
+<div class="flow-step"><b>۲</b><strong>Commit</strong><span>ثبت یک مرحله از تغییرات</span></div><i>←</i>
+<div class="flow-step"><b>۳</b><strong>Push</strong><span>فرستادن شاخه به GitHub</span></div><i>←</i>
+<div class="flow-step"><b>۴</b><strong>Pull Request</strong><span>فرستادن تغییرها برای بررسی</span></div><i>←</i>
+<div class="flow-step"><b>۵</b><strong>Merge</strong><span>اضافه کردن تغییرهای تأییدشده به شاخه اصلی</span></div>
 </div>
-<div class="callout">این جریان باعث می‌شود تغییرات پیش از ورود به شاخه اصلی قابل مشاهده، قابل بحث و قابل بررسی باشند.</div>
+<div class="callout">با این روش، اعضای تیم می‌توانند تغییرها را قبل از اضافه شدن به شاخه اصلی ببینند و درباره آن‌ها نظر بدهند.</div>
 </div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">16</span></div></section>
 <section class="slide" data-title="Pull Request و Code Review"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> بازبینی کد</div><span>بخش دوم / 17</span></div><div class="rule"></div><div class="body">
 <h2>چرا پیش از ادغام، کد را بررسی می‌کنیم؟</h2>
 <div class="split"><div class="list">
-<div class="item"><span class="bullet">۱</span><div><h3>توضیح تغییر</h3><p>نویسنده مشخص می‌کند چه چیزی تغییر کرده و دلیل آن چیست.</p></div></div>
-<div class="item"><span class="bullet">۲</span><div><h3>بازخورد هم‌تیمی‌ها</h3><p>اعضا می‌توانند سؤال بپرسند، پیشنهاد بدهند یا اصلاح درخواست کنند.</p></div></div>
-<div class="item"><span class="bullet">۳</span><div><h3>تأیید و ادغام</h3><p>پس از بررسی و رفع موارد لازم، تغییر می‌تواند وارد شاخه مقصد شود.</p></div></div>
+<div class="item"><span class="bullet">۱</span><div><h3>توضیح تغییر</h3><p>نویسنده توضیح می‌دهد چه چیزی را تغییر داده و چرا.</p></div></div>
+<div class="item"><span class="bullet">۲</span><div><h3>بازخورد هم‌تیمی‌ها</h3><p>اعضای تیم می‌توانند سؤال بپرسند، پیشنهاد بدهند یا درخواست اصلاح کنند.</p></div></div>
+<div class="item"><span class="bullet">۳</span><div><h3>تأیید و ادغام</h3><p>بعد از بررسی و انجام اصلاح‌های لازم، تغییرها می‌توانند به شاخه موردنظر اضافه شوند.</p></div></div>
 </div>
 <div class="pr-card"><div class="pr-head"><span class="pr-dot"></span><b>Pull Request #24</b><span class="pr-open">Open</span></div><div class="pr-title">افزودن اعتبارسنجی فرم ورود</div><div class="pr-meta">feature/login-validation → main</div><div class="pr-review"><b>بازبینی کد</b><p>لطفاً حالت ورودی خالی را هم بررسی کن.</p></div><div class="pr-approve">✓ تأیید پس از اصلاح</div></div></div>
-<div class="note">Pull Request به‌خودی‌خود کد را ادغام نمی‌کند؛ محیطی برای بررسی و تصمیم‌گیری پیش از ادغام فراهم می‌کند.</div>
+<div class="note">Pull Request خودش کد را ادغام نمی‌کند؛ بلکه فرصتی می‌دهد تا تیم تغییرها را بررسی کند و بعد درباره ادغام آن‌ها تصمیم بگیرد.</div>
 </div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">17</span></div></section>
 <section class="slide" data-title="Fork و متن‌باز"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> مشارکت عمومی</div><span>بخش دوم / 18</span></div><div class="rule"></div><div class="body">
 <h2><span class="en red">Fork</span> چگونه مشارکت را ممکن می‌کند؟</h2>
-<div class="split"><div><p class="lead">Fork یک کپی مستقل از یک مخزن در حساب کاربر ایجاد می‌کند. این روش به افراد اجازه می‌دهد بدون داشتن دسترسی مستقیم به مخزن اصلی، تغییرات پیشنهادی خود را آماده کنند.</p>
-<div class="list" style="margin-top:16px"><div class="item"><span class="bullet">۱</span><div><h3>Fork</h3><p>ساخت کپی مستقل از مخزن اصلی.</p></div></div><div class="item"><span class="bullet">۲</span><div><h3>تغییر و Commit</h3><p>اعمال تغییرات در نسخه شخصی.</p></div></div><div class="item"><span class="bullet">۳</span><div><h3>Pull Request</h3><p>ارسال پیشنهاد تغییر به پروژه اصلی.</p></div></div></div></div>
+<div class="split"><div><p class="lead">Fork یک نسخه مستقل از مخزن را در حساب خودمان می‌سازد. با این کار، حتی اگر اجازه تغییر مستقیم مخزن اصلی را نداشته باشیم، می‌توانیم روی نسخه خودمان کار کنیم و تغییرهای پیشنهادی را آماده کنیم.</p>
+<div class="list" style="margin-top:16px"><div class="item"><span class="bullet">۱</span><div><h3>Fork</h3><p>ساخت نسخه شخصی از مخزن اصلی.</p></div></div><div class="item"><span class="bullet">۲</span><div><h3>تغییر و Commit</h3><p>انجام تغییرها در نسخه خودمان.</p></div></div><div class="item"><span class="bullet">۳</span><div><h3>Pull Request</h3><p>فرستادن تغییرهای پیشنهادی برای پروژه اصلی.</p></div></div></div></div>
 <div class="diagram"><h3>مسیر مشارکت در پروژه عمومی</h3><svg viewBox="0 0 520 270" style="width:100%;height:auto" role="img" aria-label="مخزن اصلی و فورک"><rect x="175" y="12" width="170" height="62" rx="12" fill="#164b3d"/><text x="260" y="49" fill="white" text-anchor="middle" font-size="19" font-weight="700">مخزن اصلی</text><path d="M260 74V112M260 112L110 164M260 112L410 164" stroke="#e4513d" stroke-width="4" fill="none"/><rect x="28" y="164" width="164" height="65" rx="12" fill="#fffdf7" stroke="#c9c7b9" stroke-width="2"/><rect x="328" y="164" width="164" height="65" rx="12" fill="#fffdf7" stroke="#c9c7b9" stroke-width="2"/><g fill="#164b3d" text-anchor="middle" font-size="17" font-weight="700"><text x="110" y="202">Fork کاربر A</text><text x="410" y="202">Fork کاربر B</text></g><text x="260" y="252" fill="#e4513d" text-anchor="middle" font-size="15" font-weight="700">پیشنهاد تغییر از طریق Pull Request</text></svg></div></div>
-<div class="note">متن‌باز بودن به معنی بی‌نیازی از مجوز نیست؛ استفاده و توزیع کد تابع شرایط License پروژه است.</div>
+<div class="note">متن‌باز بودن به این معنی نیست که هر استفاده‌ای آزاد است؛ باید شرایط مجوز یا License پروژه را رعایت کنیم.</div>
 </div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">18</span></div></section>
 <section class="slide" data-title="Issues و مدیریت پروژه"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> سازمان‌دهی</div><span>بخش دوم / 19</span></div><div class="rule"></div><div class="body">
 <h2>تبدیل کارهای پراکنده به وظایف قابل پیگیری</h2>
-<p class="lead"><span class="en">Issues</span> برای ثبت خطاها، پیشنهاد قابلیت‌ها و بحث درباره کارهای پروژه استفاده می‌شود. هر Issue می‌تواند عنوان، توضیح، مسئول، برچسب و مهلت داشته باشد.</p>
+<p class="lead"><span class="en">Issues</span> بخشی برای ثبت خطاها، پیشنهادها و کارهای پروژه است. برای هر Issue می‌توان عنوان و توضیح نوشت، یک مسئول تعیین کرد و برچسب گذاشت تا پیگیری آن آسان‌تر شود.</p>
 <div class="board">
 <div class="board-col"><b>To do</b><div class="task"><small>BUG</small><strong>رفع خطای ورود</strong><span>#18 · اولویت بالا</span></div><div class="task"><small>FEATURE</small><strong>افزودن حالت تاریک</strong><span>#21 · طراحی</span></div></div>
 <div class="board-col"><b>In progress</b><div class="task"><small>IMPROVEMENT</small><strong>بهینه‌سازی بارگذاری</strong><span>#16 · در حال انجام</span></div></div>
 <div class="board-col"><b>Done</b><div class="task done"><small>DOCS</small><strong>تکمیل راهنمای نصب</strong><span>#12 · بسته‌شده</span></div></div>
 </div>
-<div class="note">اتصال Issue به Branch یا Pull Request کمک می‌کند ارتباط بین نیاز، پیاده‌سازی و نتیجه نهایی روشن بماند.</div>
+<div class="note">وقتی یک Issue را به Branch یا Pull Request وصل می‌کنیم، راحت‌تر می‌فهمیم هر کار چگونه انجام و حل شده است.</div>
 </div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">19</span></div></section>
 <section class="slide" data-title="خلاصه مفاهیم">
 <div class="top"><div class="identity"><span class="en">GIT × GITHUB</span> <span>·</span> جمع‌بندی</div><span>بخش دوم / 20</span></div><div class="rule"></div><div class="body">
 <div class="eyebrow">نکته‌هایی که باید به خاطر بمانند</div>
 <h2>سه ایده، برای درک یک مسیر کامل</h2>
-<p class="lead">مفاهیم اصلی این ارائه را می‌توان در سه اصل ساده خلاصه کرد؛ از ثبت تغییرات تا همکاری برای بهتر شدن یک پروژه.</p>
+<p class="lead">می‌توان نکته‌های اصلی این ارائه را در سه بخش خلاصه کرد: ثبت تغییرات، انجام کارها به‌صورت منظم و همکاری اعضای تیم.</p>
 <div class="cards">
-<article class="card"><span class="num">01 / HISTORY</span><h3>تاریخچه قابل پیگیری</h3><p>Git تغییرات پروژه را مرحله‌به‌مرحله ثبت می‌کند. بنابراین مسیر پیشرفت روشن می‌ماند و بازگشت یا بررسی نسخه‌های قبلی امکان‌پذیر است.</p></article>
-<article class="card"><span class="num">02 / STRUCTURE</span><h3>تغییرات منظم و مستقل</h3><p>شاخه‌ها به اعضا اجازه می‌دهند روی بخش‌های مختلف کار کنند؛ سپس تغییرات پس از بررسی با هم ادغام می‌شوند.</p></article>
-<article class="card"><span class="num">03 / COLLABORATION</span><h3>همکاری شفاف</h3><p>GitHub گفت‌وگو، بازبینی و پیگیری کارها را در کنار مخزن قرار می‌دهد تا تصمیم‌های تیم قابل مشاهده باشند.</p></article>
+<article class="card"><span class="num">01 / HISTORY</span><h3>تاریخچه قابل پیگیری</h3><p>Git تغییرات پروژه را مرحله‌به‌مرحله ثبت می‌کند. به همین دلیل می‌توانیم ببینیم پروژه چطور پیش رفته و در صورت نیاز نسخه‌های قبلی را بررسی کنیم.</p></article>
+<article class="card"><span class="num">02 / STRUCTURE</span><h3>تغییرات منظم و مستقل</h3><p>شاخه‌ها کمک می‌کنند اعضا جداگانه روی بخش‌های مختلف کار کنند. بعد از بررسی، تغییرهای لازم با هم ترکیب می‌شوند.</p></article>
+<article class="card"><span class="num">03 / COLLABORATION</span><h3>همکاری روشن</h3><p>GitHub ابزارهایی برای گفت‌وگو، بررسی کد و پیگیری کارها دارد. به این ترتیب، اعضای تیم بهتر از تصمیم‌ها و تغییرات هم باخبر می‌شوند.</p></article>
 </div>
-<div class="note"><span class="en">Git</span> تغییرات را مدیریت می‌کند؛ <span class="en">GitHub</span> همکاری درباره آن تغییرات را ساده‌تر و شفاف‌تر می‌سازد.</div>
+<div class="note"><span class="en">Git</span> تغییرات را ثبت و مدیریت می‌کند؛ <span class="en">GitHub</span> همکاری اعضای تیم درباره این تغییرات را آسان‌تر می‌کند.</div>
 </div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">20</span></div></section>
 
 <section class="slide" data-title="نتیجه‌گیری">
 <div class="top"><div class="identity"><span class="en">GIT × GITHUB</span> <span>·</span> نتیجه‌گیری</div><span>بخش دوم / 21</span></div><div class="rule"></div><div class="body">
 <div class="eyebrow">پیام پایانی</div>
 <h2>توسعه بهتر، فقط نوشتن کد نیست</h2>
-<p class="lead">در یک پروژه واقعی، علاوه بر ساخت قابلیت‌ها باید بتوان تغییرات را فهمید، درباره آن‌ها گفت‌وگو کرد و کار چند نفر را در یک مسیر مشترک هماهنگ ساخت.</p>
+<p class="lead">در یک پروژه واقعی فقط نوشتن کد مهم نیست. باید تغییرات را ثبت کنیم، درباره آن‌ها گفت‌وگو کنیم و کار اعضای تیم را هماهنگ نگه داریم.</p>
 <div class="split">
 <div class="list">
-<div class="item"><span class="bullet">۱</span><div><h3>Git؛ حافظه پروژه</h3><p>تاریخچه تغییرات را نگه می‌دارد و کمک می‌کند بدانیم پروژه چگونه به وضعیت فعلی رسیده است.</p></div></div>
-<div class="item"><span class="bullet">۲</span><div><h3>GitHub؛ فضای همکاری</h3><p>مخزن را در دسترس تیم قرار می‌دهد و بررسی، بازخورد و هماهنگی را ممکن می‌کند.</p></div></div>
-<div class="item"><span class="bullet">۳</span><div><h3>تیم؛ سازنده نتیجه</h3><p>با تصمیم‌گیری آگاهانه و مسئولیت مشترک، تغییرات را به محصولی بهتر تبدیل می‌کند.</p></div></div>
+<div class="item"><span class="bullet">۱</span><div><h3>Git؛ حافظه پروژه</h3><p>تاریخچه تغییرات را نگه می‌دارد و نشان می‌دهد پروژه چطور به وضعیت امروز رسیده است.</p></div></div>
+<div class="item"><span class="bullet">۲</span><div><h3>GitHub؛ فضای همکاری</h3><p>مخزن پروژه را در دسترس اعضای تیم قرار می‌دهد تا بتوانند تغییرات را ببینند، بررسی کنند و نظر بدهند.</p></div></div>
+<div class="item"><span class="bullet">۳</span><div><h3>تیم؛ سازنده نتیجه</h3><p>وقتی اعضا مسئولیت کار خود را می‌پذیرند و با هم تصمیم می‌گیرند، نتیجه نهایی بهتر می‌شود.</p></div></div>
 </div>
 <div class="diagram">
 <h3>سه بخش مکمل در یک مسیر</h3>
 <div class="flowline">
-<div class="flow-step"><b>۱</b><strong>تغییر قابل پیگیری</strong><span>تاریخچه روشن و منظم</span></div><i>+</i>
-<div class="flow-step"><b>۲</b><strong>همکاری شفاف</strong><span>بازبینی و تبادل نظر</span></div><i>=</i>
-<div class="flow-step"><b>۳</b><strong>پیشرفت مشترک</strong><span>کیفیت و هماهنگی بیشتر</span></div>
+<div class="flow-step"><b>۱</b><strong>تغییرات ثبت‌شده</strong><span>سابقه مرتب تغییرات</span></div><i>+</i>
+<div class="flow-step"><b>۲</b><strong>همکاری روشن</strong><span>بررسی و گفت‌وگو</span></div><i>=</i>
+<div class="flow-step"><b>۳</b><strong>نتیجه بهتر</strong><span>کار گروهی منظم‌تر</span></div>
 </div>
-<div class="callout">Git و GitHub جایگزین تفکر تیمی نیستند؛ آن‌ها زیرساختی فراهم می‌کنند تا همکاری دقیق‌تر و قابل اعتمادتر انجام شود.</div>
+<div class="callout">Git و GitHub جای همکاری و تصمیم‌گیری درست را نمی‌گیرند؛ آن‌ها ابزارهایی هستند که کار گروهی را منظم‌تر و قابل پیگیری‌تر می‌کنند.</div>
 </div>
 </div>
-<div class="note">جمع‌بندی: کنترل نسخه، نظم تغییرات را فراهم می‌کند و همکاری تیمی، ارزش این نظم را به نتیجه‌ای واقعی تبدیل می‌کند.</div>
+<div class="note">در یک جمله: Git تغییرات را منظم نگه می‌دارد و GitHub به اعضای تیم کمک می‌کند روی همین تغییرات با هم کار کنند.</div>
 </div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">21</span></div></section>
 
 <section class="slide" data-title="منابع"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> مراجع و مطالعه بیشتر</div><span>بخش دوم / 22</span></div><div class="rule"></div><div class="body">
 <div class="eyebrow">منابع رسمی و قابل استناد</div><h2>برای مطالعه و بررسی بیشتر</h2>
 <div class="refs">
-<div class="ref"><b>۱. Pro Git Book</b><span>کتاب جامع و رسمی درباره مفاهیم و کاربرد Git</span><a href="https://git-scm.com/book/en/v2" target="_blank" rel="noopener">git-scm.com/book/en/v2</a></div>
-<div class="ref"><b>۲. Git Documentation</b><span>مستندات رسمی دستورها و قابلیت‌های Git</span><a href="https://git-scm.com/docs" target="_blank" rel="noopener">git-scm.com/docs</a></div>
-<div class="ref"><b>۳. GitHub Documentation</b><span>راهنمای رسمی Repository، Branch، Pull Request و Issues</span><a href="https://docs.github.com/en" target="_blank" rel="noopener">docs.github.com</a></div>
-<div class="ref"><b>۴. GitHub Flow</b><span>توضیح گردش کار پیشنهادی GitHub برای توسعه مبتنی بر شاخه</span><a href="https://docs.github.com/en/get-started/using-github/github-flow" target="_blank" rel="noopener">GitHub Flow Documentation</a></div>
-<div class="ref"><b>۵. Git Project — About</b><span>اطلاعات و پیشینه پروژه Git</span><a href="https://git-scm.com/about" target="_blank" rel="noopener">git-scm.com/about</a></div>
+<div class="ref"><b>۱. Pro Git Book</b><span>کتابی برای یادگیری مفاهیم Git و روش استفاده از آن</span><a href="https://git-scm.com/book/en/v2" target="_blank" rel="noopener">git-scm.com/book/en/v2</a></div>
+<div class="ref"><b>۲. Git Documentation</b><span>راهنمای رسمی دستورها و امکانات Git</span><a href="https://git-scm.com/docs" target="_blank" rel="noopener">git-scm.com/docs</a></div>
+<div class="ref"><b>۳. GitHub Documentation</b><span>راهنمای رسمی ابزارهای مخزن، شاخه و همکاری در GitHub</span><a href="https://docs.github.com/en" target="_blank" rel="noopener">docs.github.com</a></div>
+<div class="ref"><b>۴. GitHub Flow</b><span>راهنمای GitHub برای انجام کارها با شاخه‌های جداگانه</span><a href="https://docs.github.com/en/get-started/using-github/github-flow" target="_blank" rel="noopener">GitHub Flow Documentation</a></div>
+<div class="ref"><b>۵. Git Project — About</b><span>اطلاعاتی درباره Git و تاریخچه آن</span><a href="https://git-scm.com/about" target="_blank" rel="noopener">git-scm.com/about</a></div>
 </div>
 <div class="note">محتوای آموزشی این ارائه با تکیه بر مستندات رسمی Git و GitHub تنظیم شده است. تاریخ دسترسی: ۲۸ نوامبر ۲۰۲۶.</div>
 </div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">22</span></div></section>
