@@ -748,6 +748,7 @@ h1, h2 {
       ? '۳۰ اسلاید با همان ظاهر نسخه وب، به تصویر باکیفیت تبدیل می‌شوند.'
       : 'تمام ۳۰ اسلاید با نسبت تصویر ۱۶:۹ در فایل PDF قرار می‌گیرند.';
     closeButton.hidden = true;
+    exportProgress.style.background = '';
     overlay.classList.add('is-open');
     overlay.setAttribute('aria-hidden', 'false');
     setExportProgress(null, 'در حال آماده‌سازی ابزارها…', 'render');
@@ -827,7 +828,7 @@ h1, h2 {
   async function ensurePptxLibrary() {
     if (typeof window.PptxGenJS === 'function' || typeof window.pptxgen === 'function') return;
     const sources = [
-      'https://cdn.jsdelivr.net/npm/pptxgenjs@4.0.1/dist/pptxgen.bundle.js',
+      './vendor/pptxgen.bundle.js',
       'https://cdn.jsdelivr.net/gh/gitbrent/pptxgenjs@v4.0.1/dist/pptxgen.bundle.js'
     ];
     let lastError;
