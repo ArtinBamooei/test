@@ -182,34 +182,43 @@ p{font-size:clamp(13px,1.28vw,17px);line-height:2;color:#435149}.en{direction:lt
 </div>
 <div class="note">اتصال Issue به Branch یا Pull Request کمک می‌کند ارتباط بین نیاز، پیاده‌سازی و نتیجه نهایی روشن بماند.</div>
 </div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">19</span></div></section>
-<section class="slide" data-title="اصول کار حرفه‌ای"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> بهترین روش‌ها</div><span>بخش دوم / 20</span></div><div class="rule"></div><div class="body">
-<h2>چند عادت ساده برای مخزن سالم‌تر</h2>
+<section class="slide" data-title="خلاصه مفاهیم">
+<div class="top"><div class="identity"><span class="en">GIT × GITHUB</span> <span>·</span> جمع‌بندی</div><span>بخش دوم / 20</span></div><div class="rule"></div><div class="body">
+<div class="eyebrow">نکته‌هایی که باید به خاطر بمانند</div>
+<h2>سه ایده، برای درک یک مسیر کامل</h2>
+<p class="lead">مفاهیم اصلی این ارائه را می‌توان در سه اصل ساده خلاصه کرد؛ از ثبت تغییرات تا همکاری برای بهتر شدن یک پروژه.</p>
 <div class="cards">
-<article class="card"><span class="num">01</span><h3>Commit کوچک و روشن</h3><p>هر Commit بهتر است یک هدف مشخص داشته باشد و پیام آن دقیق و قابل فهم باشد.</p></article>
-<article class="card"><span class="num">02</span><h3>شاخه‌های هدفمند</h3><p>برای هر قابلیت یا اصلاح، شاخه‌ای با نام معنادار بسازید.</p></article>
-<article class="card"><span class="num">03</span><h3>README کامل</h3><p>روش نصب، اجرا، وابستگی‌ها و کاربرد پروژه را مستند کنید.</p></article>
-<article class="card"><span class="num">04</span><h3>استفاده از .gitignore</h3><p>فایل‌های موقت، خروجی‌های ساخت و فایل‌های محلی غیرضروری را از ردیابی خارج کنید.</p></article>
-<article class="card"><span class="num">05</span><h3>بررسی پیش از ادغام</h3><p>تغییرات را پیش از Merge بررسی و در صورت امکان آزمایش کنید.</p></article>
-<article class="card"><span class="num">06</span><h3>حفاظت از اطلاعات محرمانه</h3><p>کلید API، رمز عبور و Token را هرگز در مخزن Commit نکنید؛ حتی اگر مخزن خصوصی است.</p></article>
+<article class="card"><span class="num">01 / HISTORY</span><h3>تاریخچه قابل پیگیری</h3><p>Git تغییرات پروژه را مرحله‌به‌مرحله ثبت می‌کند. بنابراین مسیر پیشرفت روشن می‌ماند و بازگشت یا بررسی نسخه‌های قبلی امکان‌پذیر است.</p></article>
+<article class="card"><span class="num">02 / STRUCTURE</span><h3>تغییرات منظم و مستقل</h3><p>شاخه‌ها به اعضا اجازه می‌دهند روی بخش‌های مختلف کار کنند؛ سپس تغییرات پس از بررسی با هم ادغام می‌شوند.</p></article>
+<article class="card"><span class="num">03 / COLLABORATION</span><h3>همکاری شفاف</h3><p>GitHub گفت‌وگو، بازبینی و پیگیری کارها را در کنار مخزن قرار می‌دهد تا تصمیم‌های تیم قابل مشاهده باشند.</p></article>
 </div>
-<div class="callout">نکته فنی: افزودن یک فایل به <span class="en">.gitignore</span>، فایلی را که قبلاً Track شده خودکار از ردیابی خارج نمی‌کند.</div>
+<div class="note"><span class="en">Git</span> تغییرات را مدیریت می‌کند؛ <span class="en">GitHub</span> همکاری درباره آن تغییرات را ساده‌تر و شفاف‌تر می‌سازد.</div>
 </div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">20</span></div></section>
-<section class="slide" data-title="گردش کار عملی"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> از ابتدا تا GitHub</div><span>بخش دوم / 21</span></div><div class="rule"></div><div class="body">
-<h2>یک نمونه واقعی از مسیر کار توسعه‌دهنده</h2>
-<p class="lead">فرض کنیم قرار است قابلیت تازه‌ای به یک پروژه اضافه کنیم. مسیر معمول از دریافت پروژه تا ارائه تغییرات به تیم به این شکل است:</p>
-<div class="terminal">
-<div class="terminal-bar"><i></i><i></i><i></i><span>Terminal · workflow</span></div>
-<div class="terminal-lines">
-<div><em>۱</em><code>git clone https://github.com/team/project.git</code><small>دریافت مخزن</small></div>
-<div><em>۲</em><code>cd project</code><small>ورود به پوشه پروژه</small></div>
-<div><em>۳</em><code>git switch -c feature/new-search</code><small>ساخت شاخه جدید</small></div>
-<div><em>۴</em><code>git status</code><small>بررسی وضعیت فایل‌ها</small></div>
-<div><em>۵</em><code>git add .</code><small>آماده‌سازی تغییرات</small></div>
-<div><em>۶</em><code>git commit -m "Add search feature"</code><small>ثبت تغییرات</small></div>
-<div><em>۷</em><code>git push -u origin feature/new-search</code><small>ارسال شاخه به GitHub</small></div>
-</div></div>
-<div class="callout">پس از Push، در GitHub یک Pull Request ایجاد می‌کنیم تا تغییرات بررسی و در صورت تأیید ادغام شوند.</div>
+
+<section class="slide" data-title="نتیجه‌گیری">
+<div class="top"><div class="identity"><span class="en">GIT × GITHUB</span> <span>·</span> نتیجه‌گیری</div><span>بخش دوم / 21</span></div><div class="rule"></div><div class="body">
+<div class="eyebrow">پیام پایانی</div>
+<h2>توسعه بهتر، فقط نوشتن کد نیست</h2>
+<p class="lead">در یک پروژه واقعی، علاوه بر ساخت قابلیت‌ها باید بتوان تغییرات را فهمید، درباره آن‌ها گفت‌وگو کرد و کار چند نفر را در یک مسیر مشترک هماهنگ ساخت.</p>
+<div class="split">
+<div class="list">
+<div class="item"><span class="bullet">۱</span><div><h3>Git؛ حافظه پروژه</h3><p>تاریخچه تغییرات را نگه می‌دارد و کمک می‌کند بدانیم پروژه چگونه به وضعیت فعلی رسیده است.</p></div></div>
+<div class="item"><span class="bullet">۲</span><div><h3>GitHub؛ فضای همکاری</h3><p>مخزن را در دسترس تیم قرار می‌دهد و بررسی، بازخورد و هماهنگی را ممکن می‌کند.</p></div></div>
+<div class="item"><span class="bullet">۳</span><div><h3>تیم؛ سازنده نتیجه</h3><p>با تصمیم‌گیری آگاهانه و مسئولیت مشترک، تغییرات را به محصولی بهتر تبدیل می‌کند.</p></div></div>
+</div>
+<div class="diagram">
+<h3>سه بخش مکمل در یک مسیر</h3>
+<div class="flowline">
+<div class="flow-step"><b>۱</b><strong>تغییر قابل پیگیری</strong><span>تاریخچه روشن و منظم</span></div><i>+</i>
+<div class="flow-step"><b>۲</b><strong>همکاری شفاف</strong><span>بازبینی و تبادل نظر</span></div><i>=</i>
+<div class="flow-step"><b>۳</b><strong>پیشرفت مشترک</strong><span>کیفیت و هماهنگی بیشتر</span></div>
+</div>
+<div class="callout">Git و GitHub جایگزین تفکر تیمی نیستند؛ آن‌ها زیرساختی فراهم می‌کنند تا همکاری دقیق‌تر و قابل اعتمادتر انجام شود.</div>
+</div>
+</div>
+<div class="note">جمع‌بندی: کنترل نسخه، نظم تغییرات را فراهم می‌کند و همکاری تیمی، ارزش این نظم را به نتیجه‌ای واقعی تبدیل می‌کند.</div>
 </div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">21</span></div></section>
+
 <section class="slide" data-title="منابع"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> مراجع و مطالعه بیشتر</div><span>بخش دوم / 22</span></div><div class="rule"></div><div class="body">
 <div class="eyebrow">منابع رسمی و قابل استناد</div><h2>برای مطالعه و بررسی بیشتر</h2>
 <div class="refs">
