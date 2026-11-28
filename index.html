@@ -27,6 +27,20 @@ p{font-size:clamp(13px,1.28vw,17px);line-height:2;color:#435149}.en{direction:lt
 .controls{position:fixed;z-index:10;bottom:15px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:8px 10px;background:#1a3028;border:1px solid #496356;box-shadow:0 8px 24px #17241f35}.controls button{border:0;background:#315c4d;color:white;padding:8px 14px;font:600 12px Vazirmatn;cursor:pointer}.controls button:hover{background:var(--red)}.controls span{color:#e8e3d7;font:12px Arial;min-width:50px;text-align:center}
 @media(max-width:720px){.deck{padding:10px 8px 80px}.slide{width:100%;aspect-ratio:auto;min-height:740px;padding:28px 22px}.covergrid,.split{grid-template-columns:1fr}.artboard{min-height:250px}.logo-scene{transform:scale(.82)}.cards,.typegrid{grid-template-columns:1fr}.card{min-height:0}.type{min-height:150px}.history{gap:4px}.milestone span{font-size:10px}}
 @media print{@page{size:landscape;margin:0}html,body{background:white!important}.deck{display:block;padding:0}.slide,.slide.active{display:flex!important;width:297mm;height:210mm;aspect-ratio:auto;box-shadow:none;border:0;padding:16mm 18mm;page-break-after:always;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}.slide:last-child{page-break-after:auto}.controls{display:none!important}.logo-scene{transform:none;transform-style:flat}.logo-tile{transform:none!important;box-shadow:8px 10px 0 #17241f14,0 12px 18px #17241f1f}.card,.type,.diagram{break-inside:avoid;box-shadow:none}.slide:before,.slide:after{display:none}}
+
+<style>
+.pipeline{display:grid;grid-template-columns:1fr 30px 1fr 30px 1fr;align-items:center;gap:8px;margin-top:35px}.pipe{background:var(--white);border:1px solid var(--line);padding:20px 15px;min-height:160px;box-shadow:0 6px 0 #d9d5c9;text-align:center}.pipe-no{display:block;color:var(--red);font:800 12px Arial;margin-bottom:12px}.pipe strong{display:block;color:var(--green);font-size:clamp(13px,1.3vw,17px)}.pipe p{font-size:clamp(11px,1.02vw,14px);margin-top:10px}.pipe-arrow{color:var(--red);font-size:26px;font-weight:900;text-align:center}
+.cmd-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 14px;margin-top:20px}.cmd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 13px;background:var(--white);border:1px solid #d5d2c5;border-right:3px solid var(--green);min-width:0}.cmd code{direction:ltr;unicode-bidi:isolate;font:700 clamp(10px,.95vw,13px) ui-monospace,monospace;color:var(--red);white-space:nowrap}.cmd span{font-size:clamp(10px,.95vw,13px);color:var(--muted);text-align:left}.cmd-grid.compact .cmd{align-items:flex-start;flex-direction:column;gap:4px}.cmd-grid.compact .cmd span{text-align:right}
+.conflict{display:grid;gap:12px}.conflict>div{padding:14px;background:var(--white);border-right:4px solid var(--red)}.conflict b{display:block;color:var(--green);margin-bottom:8px}.conflict code{display:block;direction:ltr;text-align:left;background:#e9e5d9;padding:9px;font:700 13px ui-monospace,monospace}
+.compare{display:grid;grid-template-columns:1fr 90px 1fr;align-items:stretch;gap:10px;margin-top:24px}.compare-side{background:var(--white);border:1px solid var(--line);padding:20px 25px;box-shadow:0 6px 0 #d9d5c9}.compare-side h3{font-size:25px;color:var(--green);margin:7px 0 12px}.compare-side ul{margin:0;padding-right:20px}.compare-side li{font-size:clamp(11px,1.08vw,14px);line-height:2.1;color:#435149}.compare-mark{font-size:30px;font-weight:900}.git-mark{color:var(--red)}.hub-mark{color:var(--green)}.compare-divider{display:grid;place-items:center;color:var(--red);font-weight:900;font-size:12px}
+.remote-visual{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:15px;align-items:center;margin:20px 0}.remote-node{background:var(--white);border:1px solid var(--line);padding:17px;text-align:center;box-shadow:0 6px 0 #d9d5c9}.remote-main{background:#e2ebe3;border-color:#aabdb0}.node-icon{display:block;font-size:28px;color:var(--red);margin-bottom:5px}.remote-node b{display:block;color:var(--green)}.remote-node small{color:var(--muted)}.remote-arrows{display:flex;justify-content:space-around;gap:10px;color:var(--red);font-size:clamp(11px,1vw,14px);font-weight:800}
+.flowline{display:flex;align-items:stretch;gap:7px;margin-top:38px}.flow-step{flex:1;background:var(--white);border:1px solid var(--line);padding:15px 10px;text-align:center;box-shadow:0 6px 0 #d9d5c9;min-width:0}.flow-step b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--green);color:white;margin:0 auto 10px}.flow-step strong{display:block;color:var(--green);font-size:clamp(11px,1.05vw,14px)}.flow-step span{display:block;font-size:clamp(9px,.9vw,12px);color:var(--muted);margin-top:7px;line-height:1.7}.flowline>i{align-self:center;color:var(--red);font-style:normal;font-size:20px;font-weight:900}
+.pr-card{background:var(--white);border:1px solid var(--line);box-shadow:0 8px 0 #d9d5c9;padding:0 18px 18px}.pr-head{display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--line);padding:13px 0;font-size:12px}.pr-dot{width:9px;height:9px;border-radius:50%;background:#e4b85c}.pr-open{margin-right:auto;color:var(--green);font-weight:800}.pr-title{font-size:16px;font-weight:800;color:var(--green);margin:17px 0 5px}.pr-meta{font:12px Arial;color:var(--muted);direction:ltr;text-align:right}.pr-review{margin-top:17px;background:#f1eee5;padding:13px}.pr-review b{font-size:12px;color:var(--green)}.pr-review p{font-size:12px;margin-top:6px}.pr-approve{margin-top:12px;color:var(--green);font-weight:800;font-size:12px}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}.board-col{background:#e6e2d7;border:1px solid var(--line);padding:13px;min-height:190px}.board-col>b{display:block;color:var(--green);margin-bottom:12px}.task{background:var(--white);padding:12px;margin-top:9px;border-right:3px solid var(--red);box-shadow:0 3px 0 #d4d0c3}.task small{display:block;font:800 9px Arial;color:var(--red);margin-bottom:5px}.task strong{display:block;font-size:12px;color:var(--ink)}.task span{display:block;font-size:10px;color:var(--muted);margin-top:5px}.task.done{border-right-color:var(--green)}
+.terminal{margin-top:18px;background:#1a3028;color:#f1eee5;box-shadow:0 8px 0 #c9c5b8}.terminal-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#29483b;border-bottom:1px solid #496356}.terminal-bar i{width:8px;height:8px;border-radius:50%;background:#e4513d}.terminal-bar i:nth-child(2){background:#e4b85c}.terminal-bar i:nth-child(3){background:#8aa995}.terminal-bar span{margin-right:auto;font:11px Arial;color:#d4dfd6}.terminal-lines{padding:12px 17px;display:grid;gap:9px}.terminal-lines>div{display:grid;grid-template-columns:22px 1fr 140px;gap:10px;align-items:center}.terminal-lines em{font:11px Arial;color:#e4b85c}.terminal-lines code{direction:ltr;unicode-bidi:isolate;text-align:left;font:clamp(10px,.95vw,13px) ui-monospace,monospace;color:#f1eee5;white-space:nowrap}.terminal-lines small{font-size:10px;color:#a9c1b2;text-align:left}
+.refs{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:22px}.ref{display:flex;flex-direction:column;gap:5px;background:var(--white);border:1px solid var(--line);border-right:3px solid var(--green);padding:12px 15px}.ref b{color:var(--green);font-size:13px}.ref span{font-size:11px;color:var(--muted)}.ref a{direction:ltr;text-align:right;color:var(--red);font:700 11px Arial;text-decoration:none;overflow-wrap:anywhere}.ref:last-child{grid-column:1/-1}
+@media(max-width:720px){.pipeline{grid-template-columns:1fr}.pipe-arrow{transform:rotate(-90deg)}.cmd-grid,.compare,.refs,.board{grid-template-columns:1fr}.compare-divider{padding:4px}.remote-visual{grid-template-columns:1fr}.remote-arrows{flex-direction:column;align-items:center}.flowline{flex-direction:column}.flowline>i{transform:rotate(-90deg)}.terminal-lines>div{grid-template-columns:18px 1fr}.terminal-lines small{grid-column:2;text-align:right}.ref:last-child{grid-column:auto}}
+@media print{.flow-step,.cmd,.ref,.task,.pipe,.compare-side,.remote-node{break-inside:avoid}.terminal{break-inside:avoid}}
 </style></head><body>
 <main class="deck" id="deck">
 <section class="slide cover active" data-title="عنوان"><div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="covergrid"><div><div class="eyebrow">ارائه دانشگاهی · مهندسی نرم‌افزار</div><h1>از تغییر تا<br><span class="red">همکاری</span><br><span class="en green">Git</span> × <span class="en green">GitHub</span></h1><p class="desc">شناخت کنترل نسخه، ثبت تاریخچه و همکاری تیمی در توسعه نرم‌افزار</p><div class="names"><span class="name">آرتین بموئی زوج</span><span class="name">زهرا پرویزی</span></div></div>
@@ -36,5 +50,176 @@ p{font-size:clamp(13px,1.28vw,17px);line-height:2;color:#435149}.en{direction:lt
 <section class="slide" data-title="نبود کنترل نسخه"><div class="top"><div class="identity"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 1 2 11l10 10 10-10L12 1zm0 5.2 4.8 4.8-4.8 4.8L7.2 11 12 6.2z"/></svg> مفاهیم پایه</div><span>بخش اول / مسئله</span></div><div class="rule"></div><div class="body"><h2>نبودِ کنترل نسخه،<br><span class="red">هزینه خطا را بالا می‌برد.</span></h2><div class="split"><div class="list"><div class="item"><span class="bullet">۱</span><div><h3>تاریخچه نامشخص</h3><p>تشخیص اینکه کدام تغییر باعث خطا شده و چه کسی آن را انجام داده، دشوار می‌شود.</p></div></div><div class="item"><span class="bullet">۲</span><div><h3>از دست رفتن اطلاعات</h3><p>بازنویسی یا حذف اشتباهی فایل‌ها ممکن است نسخه سالم پروژه را از بین ببرد.</p></div></div><div class="item"><span class="bullet">۳</span><div><h3>تداخل در کار گروهی</h3><p>تغییرات اعضای تیم ممکن است ناخواسته روی کار یکدیگر نوشته شود.</p></div></div></div><div class="diagram"><h3>مدیریت فایل به روش نام‌گذاری دستی</h3><div class="file-stack"><div class="file"><strong>پروژه نهایی</strong><span>کدام نسخه؟</span></div><div class="file"><strong>پروژه نهایی ۲</strong><span>جدیدتر است؟</span></div><div class="file"><strong>پروژه نهایی واقعی</strong><span>تغییرات کجاست؟</span></div></div><div class="callout">کنترل نسخه، تغییرات را در یک تاریخچه منظم و قابل پیگیری نگه می‌دارد.</div></div></div></div><div class="footer"><span>چرا Version Control؟</span><span class="pageno">03</span></div></section>
 <section class="slide" data-title="تعریف کنترل نسخه"><div class="top"><div class="identity"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 1 2 11l10 10 10-10L12 1zm0 5.2 4.8 4.8-4.8 4.8L7.2 11 12 6.2z"/></svg> مفاهیم پایه</div><span>بخش اول / تعریف</span></div><div class="rule"></div><div class="body"><div class="eyebrow">تعریف اصلی</div><h2><span class="en red">Version Control</span> چیست؟</h2><div class="split"><div><p class="lead">کنترل نسخه یا مدیریت نسخه، روشی برای ثبت و مدیریت تغییرات فایل‌ها در طول زمان است. این روش به توسعه‌دهندگان کمک می‌کند تاریخچه پروژه را بررسی کنند، تغییرات را با هم مقایسه کنند و در صورت نیاز به وضعیت قبلی بازگردند.</p><div class="callout">به زبان ساده: به‌جای نگهداری چندین پوشه با نام‌های مختلف، تاریخچه تغییرات پروژه به‌شکل منظم ثبت می‌شود.</div></div><div class="diagram"><h3>تاریخچه یک پروژه در سه مرحله</h3><div class="history"><div class="milestone"><b>نسخه ۰۱</b><span>ساختار اولیه</span></div><div class="milestone"><b>نسخه ۰۲</b><span>افزودن قابلیت</span></div><div class="milestone"><b>نسخه ۰۳</b><span>اصلاح و بهبود</span></div></div></div></div></div><div class="footer"><span>تعریف مفهومی</span><span class="pageno">04</span></div></section>
 <section class="slide" data-title="انواع سیستم کنترل نسخه"><div class="top"><div class="identity"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 1 2 11l10 10 10-10L12 1zm0 5.2 4.8 4.8-4.8 4.8L7.2 11 12 6.2z"/></svg> مفاهیم پایه</div><span>بخش اول / دسته‌بندی</span></div><div class="rule"></div><div class="body"><h2>سه رویکرد برای مدیریت نسخه‌ها</h2><p class="lead">تفاوت اصلی این سیستم‌ها در محل نگهداری تاریخچه و شیوه دسترسی اعضای تیم به آن است.</p><div class="typegrid"><article class="type"><span class="tag">01 · LOCAL</span><h3>محلی</h3><p>تاریخچه نسخه‌ها روی رایانه کاربر ذخیره می‌شود. برای کار انفرادی ساده است، اما همکاری تیمی محدودتر است.</p></article><article class="type"><span class="tag">02 · CENTRALIZED</span><h3>متمرکز</h3><p>یک سرور مرکزی مخزن اصلی را نگهداری می‌کند و اعضای تیم برای دریافت یا ثبت تغییرات به آن متصل می‌شوند.</p></article><article class="type"><span class="tag">03 · DISTRIBUTED</span><h3>توزیع‌شده</h3><p>هر کاربر یک نسخه کامل از تاریخچه مخزن را دارد و می‌تواند بسیاری از عملیات را به‌صورت محلی انجام دهد.</p></article></div><div class="note">نکته کلیدی: <span class="en">Git</span> یک سیستم کنترل نسخه توزیع‌شده است؛ بنابراین هر توسعه‌دهنده معمولاً تاریخچه کامل مخزن را در اختیار دارد.</div></div><div class="footer"><span>انواع Version Control</span><span class="pageno">05</span></div></section>
-</main><nav class="controls" aria-label="کنترل ارائه"><button id="prev">قبلی</button><span id="counter">01 / 05</span><button id="next">بعدی</button><button id="print">خروجی PDF</button></nav>
+<section class="slide" data-title="تاریخچه Git"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> پیشینه</div><span>بخش اول / 06</span></div><div class="rule"></div><div class="body">
+<div class="eyebrow">از یک نیاز واقعی تا یک ابزار جهانی</div><h2>چرا <span class="en red">Git</span> ساخته شد؟</h2>
+<p class="lead">در سال ۲۰۰۵، توسعه‌دهندگان هسته لینوکس به ابزاری نیاز داشتند که تغییرات بزرگ پروژه را سریع، مطمئن و به‌شکل توزیع‌شده مدیریت کند. پس از پایان دسترسی رایگان به ابزار قبلی تیم، لینوس توروالدز نسخه اولیه Git را ایجاد کرد.</p>
+<div class="history"><div class="milestone"><b>۲۰۰۵</b><span>آغاز توسعه Git</span></div><div class="milestone"><b>سرعت</b><span>ثبت و مقایسه سریع تغییرات</span></div><div class="milestone"><b>توزیع‌شده</b><span>تاریخچه کامل نزد هر توسعه‌دهنده</span></div></div>
+<div class="note">هدف اصلی Git، مدیریت توسعه هسته لینوکس بود؛ نه ساخت یک شبکه اجتماعی برای برنامه‌نویسان.</div></div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">06</span></div></section>
+<section class="slide" data-title="نحوه کار Git"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> ساختار داخلی</div><span>بخش اول / 07</span></div><div class="rule"></div><div class="body">
+<h2>Git تغییرات را در سه ناحیه مدیریت می‌کند</h2><p class="lead">قبل از ثبت نهایی، تغییرات از مسیر مشخصی عبور می‌کنند. این جداسازی باعث می‌شود انتخاب کنیم دقیقاً کدام تغییر وارد یک ثبت شود.</p>
+<div class="pipeline">
+ <div class="pipe"><span class="pipe-no">۰۱</span><strong class="en">Working Directory</strong><p>محیطی که فایل‌ها را در آن ویرایش می‌کنیم.</p></div><div class="pipe-arrow">←</div>
+ <div class="pipe"><span class="pipe-no">۰۲</span><strong class="en">Staging Area</strong><p>محل آماده‌سازی تغییراتی که قرار است ثبت شوند.</p></div><div class="pipe-arrow">←</div>
+ <div class="pipe"><span class="pipe-no">۰۳</span><strong class="en">Repository</strong><p>جایی که Commitها و تاریخچه پروژه نگهداری می‌شوند.</p></div>
+</div>
+<div class="callout">دستور <b class="en">git add</b> تغییرات را به ناحیه آماده‌سازی می‌برد و <b class="en">git commit</b> آن‌ها را در تاریخچه محلی ثبت می‌کند.</div>
+</div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">07</span></div></section>
+<section class="slide" data-title="مخزن و Commit"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> مفاهیم اصلی</div><span>بخش اول / 08</span></div><div class="rule"></div><div class="body">
+<h2><span class="en red">Repository</span> و <span class="en red">Commit</span> چه هستند؟</h2>
+<div class="split"><div class="list">
+<div class="item"><span class="bullet">۱</span><div><h3>مخزن یا Repository</h3><p>محل نگهداری فایل‌های پروژه و اطلاعات لازم برای ثبت تاریخچه تغییرات است.</p></div></div>
+<div class="item"><span class="bullet">۲</span><div><h3>ثبت یا Commit</h3><p>یک نقطه مشخص در تاریخچه پروژه است که مجموعه‌ای از تغییرات آماده‌شده را ثبت می‌کند.</p></div></div>
+<div class="item"><span class="bullet">۳</span><div><h3>پیام Commit</h3><p>توضیح کوتاهی است که هدف تغییر را روشن می‌کند؛ مانند «اصلاح اعتبارسنجی فرم ورود».</p></div></div>
+</div>
+<div class="diagram"><h3>تاریخچه Commitها</h3><svg viewBox="0 0 520 180" role="img" aria-label="زنجیره کامیت‌ها" style="width:100%;height:auto"><path d="M55 80H455" stroke="#164b3d" stroke-width="5" stroke-linecap="round"/><g fill="#e4513d" stroke="#fffdf7" stroke-width="7"><circle cx="75" cy="80" r="17"/><circle cx="205" cy="80" r="17"/><circle cx="335" cy="80" r="17"/><circle cx="455" cy="80" r="17"/></g><g fill="#164b3d" font-size="17" font-weight="700" text-anchor="middle"><text x="75" y="130">شروع</text><text x="205" y="130">قابلیت</text><text x="335" y="130">اصلاح</text><text x="455" y="130">نسخه</text></g></svg><p style="font-size:12px">هر Commit به تاریخچه پروژه یک نقطه قابل بررسی اضافه می‌کند.</p></div></div>
+</div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">08</span></div></section>
+<section class="slide" data-title="وضعیت فایل‌ها"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> چرخه تغییرات</div><span>بخش اول / 09</span></div><div class="rule"></div><div class="body">
+<h2>هر فایل در چه وضعیتی قرار دارد؟</h2><p class="lead">Git وضعیت فایل‌ها را تشخیص می‌دهد تا بدانیم کدام تغییر هنوز ثبت نشده و کدام تغییر برای Commit آماده است.</p>
+<div class="cards">
+<article class="card"><span class="num">UNTRACKED</span><h3>ردیابی‌نشده</h3><p>فایل جدیدی است که Git هنوز آن را وارد فهرست پیگیری نکرده است.</p></article>
+<article class="card"><span class="num">MODIFIED</span><h3>تغییریافته</h3><p>فایلی که قبلاً پیگیری می‌شده، اما محتوای آن تغییر کرده است.</p></article>
+<article class="card"><span class="num">STAGED</span><h3>آماده ثبت</h3><p>تغییر با دستور <span class="en">git add</span> برای Commit بعدی انتخاب شده است.</p></article>
+</div>
+<div class="note"><b class="en">Committed</b>: تغییر در تاریخچه مخزن محلی ثبت شده است. این وضعیت به‌معنای ارسال خودکار به GitHub نیست.</div>
+</div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">09</span></div></section>
+<section class="slide" data-title="دستورات اصلی Git"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> خط فرمان</div><span>بخش اول / 10</span></div><div class="rule"></div><div class="body">
+<h2>دستورهایی که در شروع کار لازم داریم</h2>
+<div class="cmd-grid">
+<div class="cmd"><code>git init</code><span>ساخت مخزن جدید در پوشه فعلی</span></div>
+<div class="cmd"><code>git clone URL</code><span>دریافت یک کپی از مخزن راه دور</span></div>
+<div class="cmd"><code>git status</code><span>نمایش وضعیت فایل‌ها</span></div>
+<div class="cmd"><code>git add FILE</code><span>آماده‌سازی تغییرات</span></div>
+<div class="cmd"><code>git commit -m "message"</code><span>ثبت تغییرات در تاریخچه محلی</span></div>
+<div class="cmd"><code>git diff</code><span>مشاهده تفاوت تغییرات</span></div>
+<div class="cmd"><code>git log</code><span>مشاهده تاریخچه Commitها</span></div>
+<div class="cmd"><code>git branch</code><span>نمایش یا مدیریت شاخه‌ها</span></div>
+<div class="cmd"><code>git merge</code><span>ادغام تغییرات یک شاخه</span></div>
+<div class="cmd"><code>git push</code><span>ارسال Commitها به مخزن راه دور</span></div>
+</div><div class="note">این دستورها در محیط ترمینال اجرا می‌شوند؛ نام فایل و پیام Commit باید متناسب با پروژه انتخاب شود.</div>
+</div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">10</span></div></section>
+<section class="slide" data-title="Branching"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> کار موازی</div><span>بخش دوم / 11</span></div><div class="rule"></div><div class="body">
+<h2><span class="en red">Branch</span>؛ توسعه بدون دست‌کاری نسخه اصلی</h2>
+<div class="split"><div><p class="lead">شاخه یا Branch یک مسیر مستقل برای ادامه توسعه است. با ساخت شاخه جدید می‌توان قابلیتی را پیاده‌سازی یا خطایی را اصلاح کرد، بدون اینکه کار ناتمام مستقیماً وارد شاخه اصلی شود.</p>
+<div class="list" style="margin-top:18px"><div class="item"><span class="bullet">۱</span><div><h3>شاخه اصلی</h3><p>معمولاً نسخه پایدار یا مسیر اصلی توسعه را نگه می‌دارد.</p></div></div><div class="item"><span class="bullet">۲</span><div><h3>شاخه کاری</h3><p>برای یک قابلیت یا اصلاح مشخص ساخته می‌شود.</p></div></div></div></div>
+<div class="diagram"><h3>نمای ساده شاخه‌ها</h3><svg viewBox="0 0 520 280" style="width:100%;height:auto" role="img" aria-label="انشعاب و ادغام شاخه"><path d="M60 140H460" stroke="#164b3d" stroke-width="5" fill="none"/><path d="M160 140C220 140 210 55 285 55H420C445 55 445 110 460 140" stroke="#e4513d" stroke-width="5" fill="none"/><g fill="#164b3d" stroke="#fffdf7" stroke-width="6"><circle cx="60" cy="140" r="13"/><circle cx="160" cy="140" r="13"/><circle cx="460" cy="140" r="13"/></g><g fill="#e4513d" stroke="#fffdf7" stroke-width="6"><circle cx="285" cy="55" r="13"/><circle cx="420" cy="55" r="13"/></g><g font-size="16" fill="#17241f" font-weight="700"><text x="60" y="185" text-anchor="middle">شروع</text><text x="300" y="28" text-anchor="middle">شاخه قابلیت</text><text x="460" y="185" text-anchor="middle">ادغام</text><text x="300" y="185" text-anchor="middle">شاخه اصلی</text></g></svg></div></div>
+<div class="callout">Branch در Git یک اشاره‌گر سبک به یک Commit است؛ نه یک کپی کامل و جداگانه از تمام پروژه.</div>
+</div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">11</span></div></section>
+<section class="slide" data-title="Merge و تعارض"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> ادغام تغییرات</div><span>بخش دوم / 12</span></div><div class="rule"></div><div class="body">
+<h2>ادغام تغییرات و <span class="en red">Merge Conflict</span></h2>
+<div class="split"><div class="list">
+<div class="item"><span class="bullet">۱</span><div><h3>Merge چیست؟</h3><p>فرآیند ترکیب تاریخچه و تغییرات یک شاخه با شاخه دیگر است.</p></div></div>
+<div class="item"><span class="bullet">۲</span><div><h3>تعارض چه زمانی رخ می‌دهد؟</h3><p>وقتی دو تغییر با هم ناسازگار باشند و Git نتواند تصمیم بگیرد کدام نسخه درست است؛ مثلاً دو نفر یک بخش از یک خط را متفاوت تغییر داده باشند.</p></div></div>
+<div class="item"><span class="bullet">۳</span><div><h3>راه‌حل</h3><p>فایل متعارض را بررسی می‌کنیم، نسخه نهایی را انتخاب یا ترکیب می‌کنیم و سپس تغییر حل‌شده را ثبت می‌کنیم.</p></div></div>
+</div><div class="diagram"><h3>نمونه تعارض در یک خط</h3><div class="conflict"><div><b>نسخه شاخه A</b><code>color: green;</code></div><div><b>نسخه شاخه B</b><code>color: orange;</code></div></div><div class="callout">Git نمی‌داند کدام رنگ هدف نهایی است؛ تصمیم باید با بررسی توسعه‌دهنده گرفته شود.</div></div></div>
+</div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">12</span></div></section>
+<section class="slide" data-title="Git در برابر GitHub"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> تفکیک مفاهیم</div><span>بخش دوم / 13</span></div><div class="rule"></div><div class="body">
+<h2><span class="en red">Git</span> با <span class="en green">GitHub</span> یکی نیست</h2><p class="lead">این دو ابزار به هم مرتبط‌اند، اما وظیفه یکسانی ندارند. Git موتور کنترل نسخه است و GitHub بستری برای میزبانی مخزن و همکاری تیمی فراهم می‌کند.</p>
+<div class="compare">
+<div class="compare-side"><div class="compare-mark git-mark">◆</div><h3 class="en">Git</h3><ul><li>نرم‌افزار کنترل نسخه توزیع‌شده</li><li>ثبت Commit و ساخت Branch</li><li>مقایسه و ادغام تغییرات</li><li>قابل استفاده بدون اتصال دائمی به اینترنت</li></ul></div>
+<div class="compare-divider">در برابر</div>
+<div class="compare-side"><div class="compare-mark hub-mark">●</div><h3 class="en">GitHub</h3><ul><li>پلتفرم میزبانی مخزن‌های Git</li><li>مدیریت Pull Request و Issues</li><li>ابزارهای بررسی کد و همکاری</li><li>امکان مشارکت در پروژه‌های عمومی</li></ul></div>
+</div>
+<div class="note">می‌توان Git را بدون GitHub استفاده کرد؛ اما GitHub برای مدیریت تاریخچه کد از Git استفاده می‌کند.</div>
+</div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">13</span></div></section>
+<section class="slide" data-title="امکانات GitHub"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> ابزارهای همکاری</div><span>بخش دوم / 14</span></div><div class="rule"></div><div class="body">
+<h2>GitHub فراتر از نگهداری کد است</h2>
+<div class="cards">
+<article class="card"><span class="num">REPOSITORY</span><h3>مخزن پروژه</h3><p>فایل‌ها، تاریخچه، شاخه‌ها و توضیحات پروژه را در یک محل نگهداری می‌کند.</p></article>
+<article class="card"><span class="num">README</span><h3>معرفی پروژه</h3><p>هدف پروژه، روش نصب، اجرا و راهنمای استفاده را توضیح می‌دهد.</p></article>
+<article class="card"><span class="num">ISSUES</span><h3>پیگیری کارها</h3><p>خطاها، درخواست قابلیت و وظایف قابل پیگیری را ثبت می‌کند.</p></article>
+<article class="card"><span class="num">PULL REQUEST</span><h3>درخواست ادغام</h3><p>تغییرات را پیش از ورود به شاخه مقصد برای بررسی ارائه می‌کند.</p></article>
+<article class="card"><span class="num">CODE REVIEW</span><h3>بازبینی کد</h3><p>اعضا می‌توانند درباره تغییرات نظر بدهند و اصلاح بخواهند.</p></article>
+<article class="card"><span class="num">PROJECTS</span><h3>مدیریت پروژه</h3><p>کارها را در قالب برد و جدول سازمان‌دهی می‌کند.</p></article>
+</div>
+</div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">14</span></div></section>
+<section class="slide" data-title="مخزن محلی و راه دور"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> همگام‌سازی</div><span>بخش دوم / 15</span></div><div class="rule"></div><div class="body">
+<h2>ارتباط <span class="en red">Local</span> و <span class="en red">Remote Repository</span></h2>
+<p class="lead">مخزن محلی روی رایانه توسعه‌دهنده قرار دارد. مخزن راه دور روی سرویسی مانند GitHub میزبانی می‌شود تا اعضای تیم بتوانند تغییرات را با یکدیگر به اشتراک بگذارند.</p>
+<div class="remote-visual">
+<div class="remote-node"><span class="node-icon">⌘</span><b>مخزن محلی</b><small>ویرایش و Commit</small></div>
+<div class="remote-arrows"><span>Push ←</span><span>→ Fetch / Pull</span></div>
+<div class="remote-node remote-main"><span class="node-icon">●</span><b>مخزن راه دور</b><small>میزبانی در GitHub</small></div>
+</div>
+<div class="cmd-grid compact">
+<div class="cmd"><code>git push</code><span>ارسال Commitهای محلی</span></div><div class="cmd"><code>git fetch</code><span>دریافت اطلاعات جدید Remote بدون ادغام در شاخه فعلی</span></div><div class="cmd"><code>git pull</code><span>دریافت و ادغام تغییرات؛ معمولاً Fetch به‌علاوه Merge یا Rebase</span></div><div class="cmd"><code>git remote -v</code><span>نمایش آدرس مخزن‌های راه دور</span></div>
+</div>
+</div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">15</span></div></section>
+<section class="slide" data-title="GitHub Flow"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> گردش کار تیمی</div><span>بخش دوم / 16</span></div><div class="rule"></div><div class="body">
+<h2>یک گردش کار ساده برای همکاری تیمی</h2><p class="lead">GitHub Flow روشی سبک برای توسعه مبتنی بر شاخه است. تغییرات در شاخه جداگانه انجام می‌شوند، سپس با Pull Request بررسی و در نهایت ادغام می‌شوند.</p>
+<div class="flowline">
+<div class="flow-step"><b>۱</b><strong>ساخت Branch</strong><span>شروع کار جدا از شاخه اصلی</span></div><i>←</i>
+<div class="flow-step"><b>۲</b><strong>Commit</strong><span>ثبت مرحله‌ای تغییرات</span></div><i>←</i>
+<div class="flow-step"><b>۳</b><strong>Push</strong><span>ارسال شاخه به GitHub</span></div><i>←</i>
+<div class="flow-step"><b>۴</b><strong>Pull Request</strong><span>درخواست بررسی و ادغام</span></div><i>←</i>
+<div class="flow-step"><b>۵</b><strong>Merge</strong><span>ادغام تغییر تأییدشده</span></div>
+</div>
+<div class="callout">این جریان باعث می‌شود تغییرات پیش از ورود به شاخه اصلی قابل مشاهده، قابل بحث و قابل بررسی باشند.</div>
+</div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">16</span></div></section>
+<section class="slide" data-title="Pull Request و Code Review"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> بازبینی کد</div><span>بخش دوم / 17</span></div><div class="rule"></div><div class="body">
+<h2>چرا پیش از ادغام، کد را بررسی می‌کنیم؟</h2>
+<div class="split"><div class="list">
+<div class="item"><span class="bullet">۱</span><div><h3>توضیح تغییر</h3><p>نویسنده مشخص می‌کند چه چیزی تغییر کرده و دلیل آن چیست.</p></div></div>
+<div class="item"><span class="bullet">۲</span><div><h3>بازخورد هم‌تیمی‌ها</h3><p>اعضا می‌توانند سؤال بپرسند، پیشنهاد بدهند یا اصلاح درخواست کنند.</p></div></div>
+<div class="item"><span class="bullet">۳</span><div><h3>تأیید و ادغام</h3><p>پس از بررسی و رفع موارد لازم، تغییر می‌تواند وارد شاخه مقصد شود.</p></div></div>
+</div>
+<div class="pr-card"><div class="pr-head"><span class="pr-dot"></span><b>Pull Request #24</b><span class="pr-open">Open</span></div><div class="pr-title">افزودن اعتبارسنجی فرم ورود</div><div class="pr-meta">feature/login-validation → main</div><div class="pr-review"><b>بازبینی کد</b><p>لطفاً حالت ورودی خالی را هم بررسی کن.</p></div><div class="pr-approve">✓ تأیید پس از اصلاح</div></div></div>
+<div class="note">Pull Request به‌خودی‌خود کد را ادغام نمی‌کند؛ محیطی برای بررسی و تصمیم‌گیری پیش از ادغام فراهم می‌کند.</div>
+</div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">17</span></div></section>
+<section class="slide" data-title="Fork و متن‌باز"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> مشارکت عمومی</div><span>بخش دوم / 18</span></div><div class="rule"></div><div class="body">
+<h2><span class="en red">Fork</span> چگونه مشارکت را ممکن می‌کند؟</h2>
+<div class="split"><div><p class="lead">Fork یک کپی مستقل از یک مخزن در حساب کاربر ایجاد می‌کند. این روش به افراد اجازه می‌دهد بدون داشتن دسترسی مستقیم به مخزن اصلی، تغییرات پیشنهادی خود را آماده کنند.</p>
+<div class="list" style="margin-top:16px"><div class="item"><span class="bullet">۱</span><div><h3>Fork</h3><p>ساخت کپی مستقل از مخزن اصلی.</p></div></div><div class="item"><span class="bullet">۲</span><div><h3>تغییر و Commit</h3><p>اعمال تغییرات در نسخه شخصی.</p></div></div><div class="item"><span class="bullet">۳</span><div><h3>Pull Request</h3><p>ارسال پیشنهاد تغییر به پروژه اصلی.</p></div></div></div></div>
+<div class="diagram"><h3>مسیر مشارکت در پروژه عمومی</h3><svg viewBox="0 0 520 270" style="width:100%;height:auto" role="img" aria-label="مخزن اصلی و فورک"><rect x="175" y="12" width="170" height="62" rx="12" fill="#164b3d"/><text x="260" y="49" fill="white" text-anchor="middle" font-size="19" font-weight="700">مخزن اصلی</text><path d="M260 74V112M260 112L110 164M260 112L410 164" stroke="#e4513d" stroke-width="4" fill="none"/><rect x="28" y="164" width="164" height="65" rx="12" fill="#fffdf7" stroke="#c9c7b9" stroke-width="2"/><rect x="328" y="164" width="164" height="65" rx="12" fill="#fffdf7" stroke="#c9c7b9" stroke-width="2"/><g fill="#164b3d" text-anchor="middle" font-size="17" font-weight="700"><text x="110" y="202">Fork کاربر A</text><text x="410" y="202">Fork کاربر B</text></g><text x="260" y="252" fill="#e4513d" text-anchor="middle" font-size="15" font-weight="700">پیشنهاد تغییر از طریق Pull Request</text></svg></div></div>
+<div class="note">متن‌باز بودن به معنی بی‌نیازی از مجوز نیست؛ استفاده و توزیع کد تابع شرایط License پروژه است.</div>
+</div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">18</span></div></section>
+<section class="slide" data-title="Issues و مدیریت پروژه"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> سازمان‌دهی</div><span>بخش دوم / 19</span></div><div class="rule"></div><div class="body">
+<h2>تبدیل کارهای پراکنده به وظایف قابل پیگیری</h2>
+<p class="lead"><span class="en">Issues</span> برای ثبت خطاها، پیشنهاد قابلیت‌ها و بحث درباره کارهای پروژه استفاده می‌شود. هر Issue می‌تواند عنوان، توضیح، مسئول، برچسب و مهلت داشته باشد.</p>
+<div class="board">
+<div class="board-col"><b>To do</b><div class="task"><small>BUG</small><strong>رفع خطای ورود</strong><span>#18 · اولویت بالا</span></div><div class="task"><small>FEATURE</small><strong>افزودن حالت تاریک</strong><span>#21 · طراحی</span></div></div>
+<div class="board-col"><b>In progress</b><div class="task"><small>IMPROVEMENT</small><strong>بهینه‌سازی بارگذاری</strong><span>#16 · در حال انجام</span></div></div>
+<div class="board-col"><b>Done</b><div class="task done"><small>DOCS</small><strong>تکمیل راهنمای نصب</strong><span>#12 · بسته‌شده</span></div></div>
+</div>
+<div class="note">اتصال Issue به Branch یا Pull Request کمک می‌کند ارتباط بین نیاز، پیاده‌سازی و نتیجه نهایی روشن بماند.</div>
+</div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">19</span></div></section>
+<section class="slide" data-title="اصول کار حرفه‌ای"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> بهترین روش‌ها</div><span>بخش دوم / 20</span></div><div class="rule"></div><div class="body">
+<h2>چند عادت ساده برای مخزن سالم‌تر</h2>
+<div class="cards">
+<article class="card"><span class="num">01</span><h3>Commit کوچک و روشن</h3><p>هر Commit بهتر است یک هدف مشخص داشته باشد و پیام آن دقیق و قابل فهم باشد.</p></article>
+<article class="card"><span class="num">02</span><h3>شاخه‌های هدفمند</h3><p>برای هر قابلیت یا اصلاح، شاخه‌ای با نام معنادار بسازید.</p></article>
+<article class="card"><span class="num">03</span><h3>README کامل</h3><p>روش نصب، اجرا، وابستگی‌ها و کاربرد پروژه را مستند کنید.</p></article>
+<article class="card"><span class="num">04</span><h3>استفاده از .gitignore</h3><p>فایل‌های موقت، خروجی‌های ساخت و فایل‌های محلی غیرضروری را از ردیابی خارج کنید.</p></article>
+<article class="card"><span class="num">05</span><h3>بررسی پیش از ادغام</h3><p>تغییرات را پیش از Merge بررسی و در صورت امکان آزمایش کنید.</p></article>
+<article class="card"><span class="num">06</span><h3>حفاظت از اطلاعات محرمانه</h3><p>کلید API، رمز عبور و Token را هرگز در مخزن Commit نکنید؛ حتی اگر مخزن خصوصی است.</p></article>
+</div>
+<div class="callout">نکته فنی: افزودن یک فایل به <span class="en">.gitignore</span>، فایلی را که قبلاً Track شده خودکار از ردیابی خارج نمی‌کند.</div>
+</div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">20</span></div></section>
+<section class="slide" data-title="گردش کار عملی"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> از ابتدا تا GitHub</div><span>بخش دوم / 21</span></div><div class="rule"></div><div class="body">
+<h2>یک نمونه واقعی از مسیر کار توسعه‌دهنده</h2>
+<p class="lead">فرض کنیم قرار است قابلیت تازه‌ای به یک پروژه اضافه کنیم. مسیر معمول از دریافت پروژه تا ارائه تغییرات به تیم به این شکل است:</p>
+<div class="terminal">
+<div class="terminal-bar"><i></i><i></i><i></i><span>Terminal · workflow</span></div>
+<div class="terminal-lines">
+<div><em>۱</em><code>git clone https://github.com/team/project.git</code><small>دریافت مخزن</small></div>
+<div><em>۲</em><code>cd project</code><small>ورود به پوشه پروژه</small></div>
+<div><em>۳</em><code>git switch -c feature/new-search</code><small>ساخت شاخه جدید</small></div>
+<div><em>۴</em><code>git status</code><small>بررسی وضعیت فایل‌ها</small></div>
+<div><em>۵</em><code>git add .</code><small>آماده‌سازی تغییرات</small></div>
+<div><em>۶</em><code>git commit -m "Add search feature"</code><small>ثبت تغییرات</small></div>
+<div><em>۷</em><code>git push -u origin feature/new-search</code><small>ارسال شاخه به GitHub</small></div>
+</div></div>
+<div class="callout">پس از Push، در GitHub یک Pull Request ایجاد می‌کنیم تا تغییرات بررسی و در صورت تأیید ادغام شوند.</div>
+</div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">21</span></div></section>
+<section class="slide" data-title="منابع"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> مراجع و مطالعه بیشتر</div><span>بخش دوم / 22</span></div><div class="rule"></div><div class="body">
+<div class="eyebrow">منابع رسمی و قابل استناد</div><h2>برای مطالعه و بررسی بیشتر</h2>
+<div class="refs">
+<div class="ref"><b>۱. Pro Git Book</b><span>کتاب جامع و رسمی درباره مفاهیم و کاربرد Git</span><a href="https://git-scm.com/book/en/v2" target="_blank" rel="noopener">git-scm.com/book/en/v2</a></div>
+<div class="ref"><b>۲. Git Documentation</b><span>مستندات رسمی دستورها و قابلیت‌های Git</span><a href="https://git-scm.com/docs" target="_blank" rel="noopener">git-scm.com/docs</a></div>
+<div class="ref"><b>۳. GitHub Documentation</b><span>راهنمای رسمی Repository، Branch، Pull Request و Issues</span><a href="https://docs.github.com/en" target="_blank" rel="noopener">docs.github.com</a></div>
+<div class="ref"><b>۴. GitHub Flow</b><span>توضیح گردش کار پیشنهادی GitHub برای توسعه مبتنی بر شاخه</span><a href="https://docs.github.com/en/get-started/using-github/github-flow" target="_blank" rel="noopener">GitHub Flow Documentation</a></div>
+<div class="ref"><b>۵. Git Project — About</b><span>اطلاعات و پیشینه پروژه Git</span><a href="https://git-scm.com/about" target="_blank" rel="noopener">git-scm.com/about</a></div>
+</div>
+<div class="note">محتوای آموزشی این ارائه با تکیه بر مستندات رسمی Git و GitHub تنظیم شده است. تاریخ دسترسی: ۲۸ نوامبر ۲۰۲۶.</div>
+</div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">22</span></div></section>
+</main><nav class="controls" aria-label="کنترل ارائه"><button id="prev">قبلی</button><span id="counter">01 / 22</span><button id="next">بعدی</button><button id="print">خروجی PDF</button></nav>
 <script>(()=>{const slides=[...document.querySelectorAll('.slide')];let i=0;const counter=document.getElementById('counter');const show=n=>{i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('active',k===i));counter.textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0')};document.getElementById('prev').addEventListener('click',()=>show(i-1));document.getElementById('next').addEventListener('click',()=>show(i+1));document.getElementById('print').addEventListener('click',()=>{slides.forEach(s=>s.classList.add('active'));window.print();show(i)});document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(i+1);if(e.key==='ArrowRight')show(i-1);if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1)});window.addEventListener('afterprint',()=>show(i))})();</script></body></html>
