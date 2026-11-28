@@ -406,6 +406,94 @@ h1, h2 {
     animation:none!important; transition:none!important;
   }
 }
+
+/* Slide 15: isolate Git conflict syntax from Persian text direction */
+.slide[data-title="حل مرحله‌به‌مرحله تعارض"] .split {
+  grid-template-columns:minmax(0,1fr) minmax(0,.92fr);
+  align-items:stretch;
+  gap:24px;
+}
+.slide[data-title="حل مرحله‌به‌مرحله تعارض"] .diagram {
+  min-width:0;
+  align-self:stretch;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.conflict-code {
+  direction:ltr;
+  unicode-bidi:isolate;
+  display:grid;
+  gap:0;
+  min-width:0;
+  width:100%;
+  margin:12px 0;
+  padding:10px 12px;
+  overflow:hidden;
+  border-radius:9px;
+  background:#193c32;
+  color:#fffdf7;
+  box-shadow:inset 0 1px #ffffff1a,0 5px 14px #132a2118;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+  font-size:clamp(12px,1.05vw,15px);
+  line-height:1.7;
+}
+.conflict-line {
+  min-width:0;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-height:31px;
+  padding:3px 7px;
+  border-radius:4px;
+  unicode-bidi:isolate;
+}
+.conflict-line.marker {
+  justify-content:flex-start;
+  direction:ltr;
+  color:#f3b5a7;
+  font-weight:800;
+  white-space:nowrap;
+}
+.conflict-line.marker span:last-child {
+  color:#fffdf7;
+  overflow-wrap:anywhere;
+}
+.conflict-line .conflict-symbol {
+  color:#f18b75;
+  letter-spacing:.015em;
+  flex:0 0 auto;
+}
+.conflict-line.content {
+  justify-content:flex-start;
+  direction:rtl;
+  text-align:right;
+  font-family:Vazirmatn, Tahoma, sans-serif;
+  font-weight:500;
+  color:#f8f4e9;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+.conflict-line.separator {
+  direction:ltr;
+  color:#e8d7a2;
+  border-top:1px dashed #ffffff38;
+  border-bottom:1px dashed #ffffff38;
+  font-weight:800;
+  letter-spacing:.08em;
+}
+.slide[data-title="حل مرحله‌به‌مرحله تعارض"] .diagram > p {
+  font-size:clamp(13px,1.15vw,16px);
+  line-height:1.7;
+}
+@media(max-width:900px) {
+  .slide[data-title="حل مرحله‌به‌مرحله تعارض"] .split {
+    grid-template-columns:minmax(0,1fr) minmax(0,.9fr);
+    gap:16px;
+  }
+  .slide[data-title="حل مرحله‌به‌مرحله تعارض"] .diagram { padding:14px; }
+  .conflict-code { padding:8px; font-size:12px; }
+}
 </style></head><body>
 <main class="deck" id="deck">
 <section class="slide cover active" data-title="عنوان"><div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="covergrid"><div><div class="eyebrow">ارائه دانشگاهی · مهندسی نرم‌افزار</div><h1>از تغییر تا<br><span class="red">همکاری</span><br><span class="en green">Git</span> × <span class="en green">GitHub</span></h1><p class="desc">آشنایی با مدیریت تغییرات و همکاری در ساخت نرم‌افزار</p><div class="names"><span class="name">آرتین بموئی زوج</span><span class="name">زهرا پرویزی</span></div></div>
@@ -512,11 +600,13 @@ h1, h2 {
 <div class="item"><span class="bullet">۲</span><div><h3>مقایسه دو نسخه</h3><p>بخش قبل و بعد از نشانگرها را می‌خوانیم تا تفاوت تغییرها را بفهمیم.</p></div></div>
 <div class="item"><span class="bullet">۳</span><div><h3>انتخاب نتیجه درست</h3><p>محتوای نهایی را دستی تنظیم می‌کنیم و نشانگرهای تعارض را از فایل حذف می‌کنیم.</p></div></div>
 <div class="item"><span class="bullet">۴</span><div><h3>آزمایش و تکمیل ادغام</h3><p>فایل را آزمایش می‌کنیم، با <span class="en">git add</span> علامت‌گذاری و با <span class="en">git commit</span> فرایند ادغام را کامل می‌کنیم.</p></div></div></div>
-<div class="diagram"><h3>نمونه نشانگرهای Git</h3><pre class="conflict-markers">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
-نسخه موجود در شاخه فعلی
-=======
-نسخه شاخه‌ای که ادغام می‌شود
-&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/login</pre><p>این خط‌ها فقط نشان می‌دهند دو نسخه از کجا جدا شده‌اند. نباید در نسخه نهایی فایل باقی بمانند.</p></div></div>
+<div class="diagram"><h3>نمونه نشانگرهای Git</h3><div class="conflict-code" aria-label="نمونه کد تعارض Git">
+<div class="conflict-line marker" dir="ltr"><span class="conflict-symbol">&lt;&lt;&lt;&lt;&lt;&lt;&lt;</span><span>HEAD</span></div>
+<div class="conflict-line content" dir="rtl">نسخه موجود در شاخه فعلی</div>
+<div class="conflict-line separator" dir="ltr">=======</div>
+<div class="conflict-line content" dir="rtl">نسخه شاخه‌ای که ادغام می‌شود</div>
+<div class="conflict-line marker" dir="ltr"><span class="conflict-symbol">&gt;&gt;&gt;&gt;&gt;&gt;&gt;</span><span>feature/login</span></div>
+</div><p>این خط‌ها فقط نشان می‌دهند دو نسخه از کجا جدا شده‌اند. نباید در نسخه نهایی فایل باقی بمانند.</p></div></div>
 <div class="callout">همیشه فقط یکی از دو نسخه را انتخاب نکنید؛ گاهی باید بخش‌های درست هر دو تغییر را با هم ترکیب کنید.</div>
 </div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">15</span></div></section>
 <section class="slide" data-title="Git در برابر GitHub"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> تفکیک مفاهیم</div><span>بخش دوم · ارائه‌دهنده دوم</span></div><div class="rule"></div><div class="body">
