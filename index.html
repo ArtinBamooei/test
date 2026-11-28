@@ -279,6 +279,133 @@ h1, h2 {
   .slide .flowline-six .flow-step strong{font-size:13px!important}
   .slide .flowline-six .flow-step span{font-size:11.5px!important}
 }
+
+/* Download experience: animated 3D export panel */
+.controls { width:min(700px,calc(100vw - 24px)); justify-content:center; flex-wrap:wrap; }
+.controls #exportPptx { background:var(--red); }
+.controls button:disabled { opacity:.55; cursor:wait; }
+@media(max-width:720px) {
+  .controls { bottom:8px; gap:5px; padding:7px; }
+  .controls button { padding:8px 10px; font-size:11px; }
+  .controls span { min-width:48px; }
+}
+.export-overlay {
+  position:fixed; inset:0; z-index:50; display:none; place-items:center;
+  padding:18px; background:rgba(12,25,20,.72); backdrop-filter:blur(12px);
+}
+.export-overlay.is-open { display:grid; animation:exportFadeIn .22s ease both; }
+.export-modal {
+  width:min(760px,100%); display:grid; grid-template-columns:250px minmax(0,1fr);
+  position:relative; overflow:hidden; background:#f1eee5; color:#17241f;
+  border:1px solid #ffffff70; box-shadow:0 30px 90px #0006;
+  animation:exportModalIn .45s cubic-bezier(.2,.8,.2,1) both;
+}
+.export-visual {
+  min-height:360px; display:grid; place-items:center; position:relative; overflow:hidden;
+  background:radial-gradient(circle at 50% 42%,#386958 0,#1b4436 44%,#112b22 100%);
+  perspective:900px; isolation:isolate;
+}
+.export-visual:before,.export-visual:after {
+  content:""; position:absolute; width:260px; height:260px; border:1px solid #ffffff20;
+  border-radius:50%; box-shadow:0 0 0 22px #ffffff08,0 0 0 44px #ffffff05;
+}
+.export-visual:after { width:190px; height:190px; border-color:#e4513d55; }
+.export-orbit {
+  position:absolute; width:210px; height:210px; border:1px solid #ffffff4c;
+  border-radius:50%; transform:rotateX(68deg) rotateZ(-25deg);
+  animation:exportOrbit 9s linear infinite;
+}
+.export-orbit:before,.export-orbit:after {
+  content:""; position:absolute; width:9px; height:9px; border-radius:50%;
+  background:#ef6b54; box-shadow:0 0 18px #ef6b54; top:22px; left:28px;
+}
+.export-orbit:after { width:6px; height:6px; background:#e8d7a2; box-shadow:0 0 15px #e8d7a2; top:auto; left:auto; right:18px; bottom:40px; }
+.export-stack { width:128px; height:164px; position:relative; transform-style:preserve-3d; animation:exportFloat 3.6s ease-in-out infinite; }
+.export-sheet {
+  position:absolute; inset:0; border-radius:9px; border:1px solid #ffffffa8;
+  background:linear-gradient(145deg,#fffdf7,#e8e3d6); box-shadow:12px 16px 30px #071a14a0;
+}
+.export-sheet:before {
+  content:""; position:absolute; left:16px; right:16px; top:23px; height:7px;
+  border-radius:4px; background:#164b3d;
+}
+.export-sheet:after {
+  content:""; position:absolute; left:16px; right:27px; top:47px; height:66px;
+  background:repeating-linear-gradient(to bottom,#aab5a8 0 3px,transparent 3px 13px);
+}
+.export-sheet.back { transform:translate3d(13px,-12px,-28px) rotate(10deg); opacity:.7; }
+.export-sheet.mid { transform:translate3d(-9px,-5px,-12px) rotate(-7deg); }
+.export-sheet.front { transform:translateZ(18px) rotate(2deg); }
+.export-filetag {
+  position:absolute; z-index:3; bottom:17px; left:50%; transform:translateX(-50%) translateZ(35px);
+  padding:7px 15px; background:#e4513d; color:#fffdf7; border:1px solid #ffb3a5;
+  font:900 13px Arial,sans-serif; letter-spacing:.1em; box-shadow:0 8px 18px #091b14a6;
+}
+.export-spark {
+  position:absolute; width:5px; height:5px; border-radius:50%; background:#e8d7a2;
+  box-shadow:0 0 14px #e8d7a2; animation:exportSpark 2.6s ease-in-out infinite;
+}
+.export-spark.s1 { top:24%; left:22%; }
+.export-spark.s2 { top:33%; right:17%; animation-delay:.8s; }
+.export-spark.s3 { bottom:22%; left:20%; animation-delay:1.5s; }
+.export-content { padding:36px 34px 30px; align-self:center; min-width:0; }
+.export-kicker { color:#e4513d; font:800 10px Arial,sans-serif; letter-spacing:.16em; }
+.export-content h2 { margin-top:9px; color:#164b3d; font-size:clamp(22px,2.4vw,30px); line-height:1.5; }
+.export-message { margin-top:8px; color:#66736b; font-size:13px; line-height:1.9; }
+.export-progress-meta { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-top:28px; color:#66736b; font-size:12px; }
+.export-progress-meta strong { color:#164b3d; font:800 14px Arial,sans-serif; }
+.export-progress-track {
+  height:8px; margin-top:10px; overflow:hidden; position:relative; border-radius:20px;
+  background:#d8d5c9; box-shadow:inset 0 1px 2px #17241f20;
+}
+.export-progress-fill {
+  width:0; height:100%; border-radius:20px; position:relative;
+  background:linear-gradient(90deg,#164b3d,#3f8168,#e4513d);
+  transition:width .28s ease;
+}
+.export-progress-fill.is-indeterminate { width:38%; animation:exportIndeterminate 1.35s ease-in-out infinite; }
+.export-progress-fill.is-indeterminate:after {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(90deg,transparent,#ffffffa8,transparent);
+  transform:translateX(-100%); animation:exportShimmer 1.15s linear infinite;
+}
+.export-steps { display:flex; align-items:center; gap:8px; margin-top:22px; }
+.export-step { display:flex; align-items:center; gap:6px; color:#9a9d91; font-size:10px; white-space:nowrap; }
+.export-step:before {
+  content:""; width:7px; height:7px; flex:0 0 7px; border-radius:50%;
+  background:#c9c7b9; box-shadow:0 0 0 3px #e5e1d5;
+}
+.export-step.is-active { color:#164b3d; font-weight:800; }
+.export-step.is-active:before { background:#e4513d; box-shadow:0 0 0 3px #f6d8cf; }
+.export-step.is-done:before { background:#164b3d; box-shadow:0 0 0 3px #d4e1d7; }
+.export-close {
+  position:absolute; z-index:5; top:10px; left:10px; width:32px; height:32px;
+  border:1px solid #c9c7b9; background:#fffdf7; color:#164b3d; cursor:pointer;
+  font:22px Arial,sans-serif; line-height:1;
+}
+.export-close[hidden] { display:none; }
+@keyframes exportFadeIn { from{opacity:0} to{opacity:1} }
+@keyframes exportModalIn { from{opacity:0;transform:translateY(18px) scale(.97)} to{opacity:1;transform:translateY(0) scale(1)} }
+@keyframes exportFloat { 0%,100%{transform:translateY(4px) rotateY(-9deg) rotateX(5deg)} 50%{transform:translateY(-10px) rotateY(8deg) rotateX(-3deg)} }
+@keyframes exportOrbit { to{transform:rotateX(68deg) rotateZ(335deg)} }
+@keyframes exportSpark { 0%,100%{opacity:.25;transform:scale(.7)} 50%{opacity:1;transform:scale(1.7)} }
+@keyframes exportIndeterminate { 0%{transform:translateX(185%)} 100%{transform:translateX(-285%)} }
+@keyframes exportShimmer { to{transform:translateX(100%)} }
+@media(max-width:600px) {
+  .export-modal { grid-template-columns:1fr; max-width:420px; }
+  .export-visual { min-height:190px; }
+  .export-stack { transform:scale(.76); }
+  .export-content { padding:24px 22px 23px; }
+  .export-progress-meta { margin-top:20px; }
+  .export-steps { gap:7px; justify-content:space-between; }
+  .export-step { font-size:9px; gap:5px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .export-overlay.is-open,.export-modal,.export-orbit,.export-stack,.export-spark,
+  .export-progress-fill.is-indeterminate,.export-progress-fill.is-indeterminate:after {
+    animation:none!important; transition:none!important;
+  }
+}
 </style></head><body>
 <main class="deck" id="deck">
 <section class="slide cover active" data-title="عنوان"><div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="covergrid"><div><div class="eyebrow">ارائه دانشگاهی · مهندسی نرم‌افزار</div><h1>از تغییر تا<br><span class="red">همکاری</span><br><span class="en green">Git</span> × <span class="en green">GitHub</span></h1><p class="desc">آشنایی با مدیریت تغییرات و همکاری در ساخت نرم‌افزار</p><div class="names"><span class="name">آرتین بموئی زوج</span><span class="name">زهرا پرویزی</span></div></div>
@@ -555,6 +682,361 @@ h1, h2 {
 </div>
 <div class="note">محتوای آموزشی این ارائه با تکیه بر مستندات رسمی Git و GitHub تنظیم شده است. تاریخ دسترسی: ۲۸ نوامبر ۲۰۲۶.</div>
 </div><div class="footer"><span>از تغییر تا همکاری</span><span class="pageno">30</span></div></section>
-</main><nav class="controls" aria-label="کنترل ارائه"><button id="prev">قبلی</button><span id="counter">01 / 30</span><button id="next">بعدی</button><button id="exportPdf">دانلود PDF تصویری</button></nav>
+</main><nav class="controls" aria-label="کنترل ارائه"><button id="prev">قبلی</button><span id="counter">01 / 30</span><button id="next">بعدی</button><button id="exportPdf">دانلود PDF تصویری</button><button id="exportPptx">دانلود PowerPoint</button></nav>
+<div class="export-overlay" id="exportOverlay" aria-hidden="true">
+  <section class="export-modal" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+    <button class="export-close" id="exportClose" type="button" aria-label="بستن" hidden>×</button>
+    <div class="export-visual" aria-hidden="true">
+      <div class="export-orbit"></div>
+      <span class="export-spark s1"></span><span class="export-spark s2"></span><span class="export-spark s3"></span>
+      <div class="export-stack">
+        <div class="export-sheet back"></div>
+        <div class="export-sheet mid"></div>
+        <div class="export-sheet front"></div>
+        <div class="export-filetag">PPTX</div>
+      </div>
+    </div>
+    <div class="export-content">
+      <div class="export-kicker">FILE EXPORT · 16:9</div>
+      <h2 id="exportTitle">در حال آماده‌سازی فایل</h2>
+      <p class="export-message" id="exportMessage">اسلایدها در حال آماده‌سازی هستند.</p>
+      <div class="export-progress-meta">
+        <span id="exportStatus">آماده‌سازی</span>
+        <strong id="exportPercent">0%</strong>
+      </div>
+      <div class="export-progress-track" id="exportProgressTrack" role="progressbar" aria-label="پیشرفت ساخت فایل" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="export-progress-fill" id="exportProgress"></div>
+      </div>
+      <div class="export-steps">
+        <span class="export-step is-active" data-export-step="render">رندر اسلایدها</span>
+        <span class="export-step" data-export-step="package">ساخت فایل</span>
+        <span class="export-step" data-export-step="complete">آماده دانلود</span>
+      </div>
+    </div>
+  </section>
+</div>
 
-<script>(()=>{const slides=[...document.querySelectorAll('.slide')];let i=0;const counter=document.getElementById('counter');const exportButton=document.getElementById('exportPdf');const loadPdfLibrary=()=>new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='./vendor/html2pdf.bundle.min.js';script.onload=()=>typeof window.html2pdf==='function'?resolve():reject(new Error('PDF library did not initialize'));script.onerror=()=>reject(new Error('Could not load local PDF library'));document.head.appendChild(script)});const show=n=>{i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('active',k===i));counter.textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0')};document.getElementById('prev').addEventListener('click',()=>show(i-1));document.getElementById('next').addEventListener('click',()=>show(i+1));exportButton.addEventListener('click',async()=>{const originalText=exportButton.textContent;const exportRoot=document.createElement('div');exportRoot.id='pdf-export-root';exportRoot.style.cssText='position:fixed;left:0;top:0;width:1536px;z-index:-1;opacity:0;pointer-events:none;background:#f1eee5;';document.body.appendChild(exportRoot);exportButton.disabled=true;try{if(typeof window.html2pdf!=='function'){exportButton.textContent='بارگذاری ابزار PDF…';await loadPdfLibrary()}await document.fonts.ready;const options={margin:0,image:{type:'jpeg',quality:0.96},html2canvas:{scale:2,useCORS:true,allowTaint:false,backgroundColor:'#f1eee5',logging:false,windowWidth:1536,windowHeight:864,scrollX:0,scrollY:0,onclone:async doc=>{const root=doc.getElementById('pdf-export-root');if(root){root.style.setProperty('opacity','1','important');root.style.setProperty('visibility','visible','important');root.style.setProperty('position','static','important');root.style.setProperty('z-index','1','important');root.style.setProperty('width','1536px','important');root.style.setProperty('left','0','important');root.style.setProperty('top','0','important')}doc.documentElement.style.width='1536px';doc.body.style.width='1536px';if(doc.fonts){await Promise.all([doc.fonts.load('800 68px Vazirmatn'),doc.fonts.load('800 42px Vazirmatn'),doc.fonts.load('400 16px Vazirmatn')]);await doc.fonts.ready;}}},jsPDF:{unit:'in',format:[16,9],orientation:'landscape',compress:true},pagebreak:{mode:['css','legacy']}};let pdf=null;for(let n=0;n<slides.length;n++){exportButton.textContent='ساخت PDF · '+(n+1)+' از '+slides.length;const page=slides[n].cloneNode(true);page.classList.add('active');page.id='pdf-export-page-'+n;page.style.setProperty('display','flex','important');page.style.setProperty('width','1536px','important');page.style.setProperty('height','864px','important');page.style.setProperty('min-height','0','important');page.style.setProperty('max-width','none','important');page.style.setProperty('aspect-ratio','auto','important');page.style.setProperty('margin','0','important');page.style.setProperty('padding','5.2% 6%','important');page.style.setProperty('border','0','important');page.style.setProperty('box-shadow','none','important');page.style.setProperty('position','relative','important');exportRoot.replaceChildren(page);if(n===0){const worker=window.html2pdf().set(options).from(page).toPdf();pdf=await worker.get('pdf')}else{const worker=window.html2pdf().set(options).from(page).toCanvas();const canvas=await worker.get('canvas');pdf.addPage();pdf.addImage(canvas.toDataURL('image/jpeg',0.96),'JPEG',0,0,16,9,undefined,'FAST');canvas.width=canvas.height=1}}if(!pdf||pdf.getNumberOfPages()!==slides.length)throw new Error('تعداد صفحات PDF با تعداد اسلایدها یکسان نیست');pdf.save('Git-and-GitHub-Presentation.pdf')}catch(err){console.error('PDF export failed:',err);alert('ساخت PDF انجام نشد. خطا در کنسول مرورگر ثبت شده است؛ صفحه را تازه‌سازی و دوباره امتحان کنید.')}finally{exportRoot.remove();exportButton.disabled=false;exportButton.textContent=originalText}});document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(i+1);if(e.key==='ArrowRight')show(i-1);if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1)})})();</script></body></html>
+<script>(() => {
+  const slides = [...document.querySelectorAll('.slide')];
+  let currentSlide = 0;
+  let exporting = false;
+
+  const counter = document.getElementById('counter');
+  const pdfButton = document.getElementById('exportPdf');
+  const pptxButton = document.getElementById('exportPptx');
+  const overlay = document.getElementById('exportOverlay');
+  const closeButton = document.getElementById('exportClose');
+  const exportTitle = document.getElementById('exportTitle');
+  const exportMessage = document.getElementById('exportMessage');
+  const exportStatus = document.getElementById('exportStatus');
+  const exportPercent = document.getElementById('exportPercent');
+  const exportProgress = document.getElementById('exportProgress');
+  const progressTrack = document.getElementById('exportProgressTrack');
+  const exportSteps = [...document.querySelectorAll('[data-export-step]')];
+
+  const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+  function showSlide(n) {
+    currentSlide = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((slide, index) => slide.classList.toggle('active', index === currentSlide));
+    counter.textContent = String(currentSlide + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+  }
+
+  function openExportOverlay(kind) {
+    exportTitle.textContent = kind === 'pptx' ? 'در حال ساخت پاورپوینت' : 'در حال ساخت PDF تصویری';
+    exportMessage.textContent = kind === 'pptx'
+      ? '۳۰ اسلاید با همان ظاهر نسخه وب، به تصویر باکیفیت تبدیل می‌شوند.'
+      : 'تمام ۳۰ اسلاید با نسبت تصویر ۱۶:۹ در فایل PDF قرار می‌گیرند.';
+    closeButton.hidden = true;
+    overlay.classList.add('is-open');
+    overlay.setAttribute('aria-hidden', 'false');
+    setExportProgress(null, 'در حال آماده‌سازی ابزارها…', 'render');
+  }
+
+  function closeExportOverlay() {
+    if (exporting) return;
+    overlay.classList.remove('is-open');
+    overlay.setAttribute('aria-hidden', 'true');
+  }
+
+  function setExportProgress(value, status, stage) {
+    exportStatus.textContent = status;
+    exportSteps.forEach(step => {
+      const order = ['render', 'package', 'complete'].indexOf(step.dataset.exportStep);
+      const activeOrder = ['render', 'package', 'complete'].indexOf(stage);
+      step.classList.toggle('is-active', order === activeOrder);
+      step.classList.toggle('is-done', order < activeOrder);
+    });
+    if (value === null) {
+      exportPercent.textContent = '…';
+      progressTrack.removeAttribute('aria-valuenow');
+      exportProgress.classList.add('is-indeterminate');
+      exportProgress.style.width = '38%';
+    } else {
+      const percent = Math.max(0, Math.min(100, Math.round(value)));
+      exportPercent.textContent = percent + '%';
+      progressTrack.setAttribute('aria-valuenow', String(percent));
+      exportProgress.classList.remove('is-indeterminate');
+      exportProgress.style.width = percent + '%';
+    }
+  }
+
+  function completeExport(message) {
+    exportTitle.textContent = 'فایل آماده شد';
+    exportMessage.textContent = message;
+    setExportProgress(100, 'ساخت فایل با موفقیت تمام شد', 'complete');
+    closeButton.hidden = false;
+  }
+
+  function failExport(message) {
+    exportTitle.textContent = 'ساخت فایل انجام نشد';
+    exportMessage.textContent = message;
+    exportStatus.textContent = 'خطا در آماده‌سازی';
+    exportPercent.textContent = '!';
+    exportProgress.classList.remove('is-indeterminate');
+    exportProgress.style.width = '100%';
+    exportProgress.style.background = '#e4513d';
+    closeButton.hidden = false;
+  }
+
+  function setButtonsDisabled(disabled) {
+    pdfButton.disabled = disabled;
+    pptxButton.disabled = disabled;
+  }
+
+  function loadScript(url) {
+    return new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = url;
+      script.async = true;
+      script.onload = () => resolve();
+      script.onerror = () => {
+        script.remove();
+        reject(new Error('بارگذاری کتابخانه انجام نشد.'));
+      };
+      document.head.appendChild(script);
+    });
+  }
+
+  async function ensurePdfLibrary() {
+    if (typeof window.html2pdf === 'function') return;
+    await loadScript('./vendor/html2pdf.bundle.min.js');
+    if (typeof window.html2pdf !== 'function') throw new Error('کتابخانه تبدیل اسلاید به تصویر بارگذاری نشد.');
+  }
+
+  async function ensurePptxLibrary() {
+    if (typeof window.PptxGenJS === 'function' || typeof window.pptxgen === 'function') return;
+    const sources = [
+      'https://cdn.jsdelivr.net/npm/pptxgenjs@4.0.1/dist/pptxgen.bundle.js',
+      'https://cdn.jsdelivr.net/gh/gitbrent/pptxgenjs@v4.0.1/dist/pptxgen.bundle.js'
+    ];
+    let lastError;
+    for (const source of sources) {
+      try {
+        await loadScript(source);
+        if (typeof window.PptxGenJS === 'function' || typeof window.pptxgen === 'function') return;
+      } catch (error) {
+        lastError = error;
+      }
+    }
+    throw lastError || new Error('کتابخانه ساخت PowerPoint در دسترس نیست.');
+  }
+
+  function createExportRoot(id) {
+    const root = document.createElement('div');
+    root.id = id;
+    root.style.cssText = 'position:fixed;left:0;top:0;width:1536px;z-index:-1;opacity:0;pointer-events:none;background:#f1eee5;';
+    document.body.appendChild(root);
+    return root;
+  }
+
+  function createCaptureOptions(rootId) {
+    return {
+      margin: 0,
+      image: { type: 'jpeg', quality: 0.96 },
+      html2canvas: {
+        scale: 2,
+        useCORS: true,
+        allowTaint: false,
+        backgroundColor: '#f1eee5',
+        logging: false,
+        windowWidth: 1536,
+        windowHeight: 864,
+        scrollX: 0,
+        scrollY: 0,
+        onclone: async doc => {
+          const root = doc.getElementById(rootId);
+          if (root) {
+            root.style.setProperty('opacity', '1', 'important');
+            root.style.setProperty('visibility', 'visible', 'important');
+            root.style.setProperty('position', 'static', 'important');
+            root.style.setProperty('z-index', '1', 'important');
+            root.style.setProperty('width', '1536px', 'important');
+            root.style.setProperty('left', '0', 'important');
+            root.style.setProperty('top', '0', 'important');
+          }
+          doc.documentElement.style.width = '1536px';
+          doc.body.style.width = '1536px';
+          if (doc.fonts) {
+            await Promise.all([
+              doc.fonts.load('800 68px Vazirmatn'),
+              doc.fonts.load('800 42px Vazirmatn'),
+              doc.fonts.load('400 16px Vazirmatn')
+            ]);
+            await doc.fonts.ready;
+          }
+        }
+      },
+      jsPDF: { unit: 'in', format: [16, 9], orientation: 'landscape', compress: true },
+      pagebreak: { mode: ['css', 'legacy'] }
+    };
+  }
+
+  function createExportPage(slide, index) {
+    const page = slide.cloneNode(true);
+    page.classList.add('active');
+    page.id = 'export-page-' + index;
+    page.style.setProperty('display', 'flex', 'important');
+    page.style.setProperty('width', '1536px', 'important');
+    page.style.setProperty('height', '864px', 'important');
+    page.style.setProperty('min-height', '0', 'important');
+    page.style.setProperty('max-width', 'none', 'important');
+    page.style.setProperty('aspect-ratio', 'auto', 'important');
+    page.style.setProperty('margin', '0', 'important');
+    page.style.setProperty('padding', '5.2% 6%', 'important');
+    page.style.setProperty('border', '0', 'important');
+    page.style.setProperty('box-shadow', 'none', 'important');
+    page.style.setProperty('position', 'relative', 'important');
+    return page;
+  }
+
+  async function captureSlide(slide, index, root, options) {
+    const page = createExportPage(slide, index);
+    root.replaceChildren(page);
+    await new Promise(resolve => requestAnimationFrame(() => resolve()));
+    const worker = window.html2pdf().set(options).from(page).toCanvas();
+    return worker.get('canvas');
+  }
+
+  async function exportPdf() {
+    if (exporting) return;
+    exporting = true;
+    setButtonsDisabled(true);
+    openExportOverlay('pdf');
+    const root = createExportRoot('pdf-export-root');
+    try {
+      await ensurePdfLibrary();
+      await document.fonts.ready;
+      const options = createCaptureOptions('pdf-export-root');
+      let pdf = null;
+
+      for (let index = 0; index < slides.length; index++) {
+        const percent = ((index + 1) / slides.length) * 88;
+        setExportProgress(percent, 'رندر اسلاید ' + (index + 1) + ' از ' + slides.length, 'render');
+        const page = createExportPage(slides[index], index);
+        root.replaceChildren(page);
+
+        if (index === 0) {
+          const worker = window.html2pdf().set(options).from(page).toPdf();
+          pdf = await worker.get('pdf');
+        } else {
+          const worker = window.html2pdf().set(options).from(page).toCanvas();
+          const canvas = await worker.get('canvas');
+          pdf.addPage();
+          pdf.addImage(canvas.toDataURL('image/jpeg', 0.96), 'JPEG', 0, 0, 16, 9, undefined, 'FAST');
+          canvas.width = 1;
+          canvas.height = 1;
+        }
+      }
+
+      if (!pdf || pdf.getNumberOfPages() !== slides.length) {
+        throw new Error('تعداد صفحات PDF با تعداد اسلایدها یکسان نیست.');
+      }
+      setExportProgress(null, 'در حال بسته‌بندی و ذخیره فایل PDF…', 'package');
+      pdf.save('Git-and-GitHub-Presentation.pdf');
+      completeExport('دانلود PDF سی‌صفحه‌ای آغاز شد.');
+      await delay(1100);
+      closeExportOverlay();
+    } catch (error) {
+      console.error('PDF export failed:', error);
+      failExport('ساخت PDF کامل نشد. اتصال صفحه را بررسی کنید و دوباره تلاش کنید.');
+    } finally {
+      root.remove();
+      exporting = false;
+      setButtonsDisabled(false);
+    }
+  }
+
+  async function exportPptx() {
+    if (exporting) return;
+    exporting = true;
+    setButtonsDisabled(true);
+    openExportOverlay('pptx');
+    const root = createExportRoot('pptx-export-root');
+    try {
+      await Promise.all([ensurePdfLibrary(), ensurePptxLibrary()]);
+      await document.fonts.ready;
+
+      const PptxConstructor = window.PptxGenJS || window.pptxgen;
+      if (typeof PptxConstructor !== 'function') throw new Error('سازنده فایل PowerPoint در دسترس نیست.');
+
+      const pptx = new PptxConstructor();
+      pptx.layout = 'LAYOUT_WIDE';
+      pptx.author = 'Artin Bamooei Zowj';
+      pptx.subject = 'ارائه دانشگاهی Git و GitHub';
+      pptx.title = 'Git × GitHub — از تغییر تا همکاری';
+      pptx.lang = 'fa-IR';
+
+      const options = createCaptureOptions('pptx-export-root');
+      for (let index = 0; index < slides.length; index++) {
+        setExportProgress(((index + 1) / slides.length) * 88, 'تبدیل اسلاید ' + (index + 1) + ' از ' + slides.length, 'render');
+        const canvas = await captureSlide(slides[index], index, root, options);
+        const imageData = canvas.toDataURL('image/jpeg', 0.95);
+        const pptSlide = pptx.addSlide();
+        pptSlide.addImage({ data: imageData, x: 0, y: 0, w: 13.333333, h: 7.5 });
+        canvas.width = 1;
+        canvas.height = 1;
+      }
+
+      if (pptx._slides && pptx._slides.length !== slides.length) {
+        throw new Error('تعداد اسلایدهای PowerPoint با نسخه وب مطابقت ندارد.');
+      }
+      setExportProgress(null, 'در حال بسته‌بندی و فشرده‌سازی فایل PowerPoint…', 'package');
+      await pptx.writeFile({
+        fileName: 'Git-and-GitHub-Presentation.pptx',
+        compression: true
+      });
+      completeExport('دانلود PowerPoint سی‌اسلایدی آغاز شد. هر اسلاید یک تصویر تمام‌صفحه و باکیفیت است.');
+      await delay(1100);
+      closeExportOverlay();
+    } catch (error) {
+      console.error('PowerPoint export failed:', error);
+      failExport('ساخت PowerPoint کامل نشد. برای بارگذاری کتابخانه به اتصال اینترنت نیاز است؛ سپس دوباره تلاش کنید.');
+    } finally {
+      root.remove();
+      exporting = false;
+      setButtonsDisabled(false);
+    }
+  }
+
+  document.getElementById('prev').addEventListener('click', () => showSlide(currentSlide - 1));
+  document.getElementById('next').addEventListener('click', () => showSlide(currentSlide + 1));
+  pdfButton.addEventListener('click', exportPdf);
+  pptxButton.addEventListener('click', exportPptx);
+  closeButton.addEventListener('click', closeExportOverlay);
+  overlay.addEventListener('click', event => {
+    if (event.target === overlay) closeExportOverlay();
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && overlay.classList.contains('is-open')) {
+      closeExportOverlay();
+      return;
+    }
+    if (exporting || overlay.classList.contains('is-open')) return;
+    if (event.key === 'ArrowLeft') showSlide(currentSlide + 1);
+    if (event.key === 'ArrowRight') showSlide(currentSlide - 1);
+    if (event.key === 'Home') showSlide(0);
+    if (event.key === 'End') showSlide(slides.length - 1);
+  });
+})();</script></body></html>
