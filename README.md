@@ -1,14 +1,24 @@
-# Artin Bamooei — Academic & Technical Portfolio
+# Git × GitHub — Presentation Demo
 
-A multilingual personal portfolio (English, Persian, German) built as a lightweight static website.
+Persian RTL presentation website. This demo contains the first five slides and establishes the visual system before the full 21-slide deck is completed.
 
-## Run locally
-Open `index.html` in a browser.
+## Demo slides
+1. Title and presenters
+2. Why version control matters
+3. Problems without version control
+4. Definition of Version Control
+5. Local, Centralized, and Distributed VCS
 
-## Publish with GitHub Pages
-In the repository, open **Settings → Pages**. Under **Build and deployment**, select **Deploy from a branch**, choose **main** and **/(root)**, then save.
+## Features
+- 16:9 presentation layout
+- RTL Persian content with isolated LTR technical terms
+- CSS print layout for landscape PDF export
+- Vector Git-inspired mark and Octocat mark; no WebGL or rasterized slide backgrounds
+- Keyboard navigation: Left / Right, Home / End
+- Browser print dialog for PDF export
 
-The site uses plain HTML, CSS, and JavaScript. No build step or package installation is required.
+## Presenters
+- آرتین بموئی زوج
+- زهرا پرویزی
 
-## Content policy
-Education, project status, and research interests are presented conservatively. Add verified contact details, certificates, skills, and experience only when confirmed.
+Open index.html in a modern browser. The font loads from Google Fonts when online and falls back to system fonts offline.
