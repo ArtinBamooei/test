@@ -733,6 +733,7 @@ h1, h2 {
   const exportProgress = document.getElementById('exportProgress');
   const progressTrack = document.getElementById('exportProgressTrack');
   const exportSteps = [...document.querySelectorAll('[data-export-step]')];
+  const exportFiletag = document.querySelector('.export-filetag');
 
   const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -743,6 +744,7 @@ h1, h2 {
   }
 
   function openExportOverlay(kind) {
+    exportFiletag.textContent = kind === 'pptx' ? 'PPTX' : 'PDF';
     exportTitle.textContent = kind === 'pptx' ? 'در حال ساخت پاورپوینت' : 'در حال ساخت PDF تصویری';
     exportMessage.textContent = kind === 'pptx'
       ? '۳۰ اسلاید با همان ظاهر نسخه وب، به تصویر باکیفیت تبدیل می‌شوند.'
