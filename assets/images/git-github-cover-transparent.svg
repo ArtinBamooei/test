@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" fill="none">
+  <defs>
+    <linearGradient id="screen" x1="370" y1="170" x2="820" y2="560" gradientUnits="userSpaceOnUse"><stop stop-color="#303B53"/><stop offset="1" stop-color="#111827"/></linearGradient>
+    <linearGradient id="metal" x1="330" y1="525" x2="880" y2="680" gradientUnits="userSpaceOnUse"><stop stop-color="#F7FAFC"/><stop offset=".48" stop-color="#AAB8C9"/><stop offset="1" stop-color="#E8EEF4"/></linearGradient>
+    <linearGradient id="git" x1="160" y1="200" x2="350" y2="390" gradientUnits="userSpaceOnUse"><stop stop-color="#FF795D"/><stop offset="1" stop-color="#E94A2D"/></linearGradient>
+    <linearGradient id="github" x1="830" y1="175" x2="1010" y2="365" gradientUnits="userSpaceOnUse"><stop stop-color="#46536B"/><stop offset="1" stop-color="#202A3D"/></linearGradient>
+    <linearGradient id="teal" x1="300" y1="440" x2="890" y2="520" gradientUnits="userSpaceOnUse"><stop stop-color="#65D9CE"/><stop offset="1" stop-color="#5CA9D8"/></linearGradient>
+    <linearGradient id="key" x1="400" y1="560" x2="850" y2="635" gradientUnits="userSpaceOnUse"><stop stop-color="#65748A"/><stop offset="1" stop-color="#303C50"/></linearGradient>
+    <filter id="shadow" x="80" y="80" width="1050" height="650" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="20"/></filter>
+    <filter id="soft" x="100" y="100" width="1000" height="600" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="tileShadow" x="100" y="100" width="1000" height="600" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="10"/></filter>
+  </defs>
+  <ellipse cx="604" cy="650" rx="395" ry="36" fill="#26364A" opacity=".14" filter="url(#shadow)"/>
+  <path d="M176 452C112 378 151 272 268 230C390 185 523 221 620 259C752 311 896 346 1005 278" stroke="#77D6CE" stroke-width="15" stroke-linecap="round" opacity=".18" filter="url(#soft)"/>
+  <path d="M176 452C112 378 151 272 268 230C390 185 523 221 620 259C752 311 896 346 1005 278" stroke="url(#teal)" stroke-width="9" stroke-linecap="round" opacity=".9"/>
+  <path d="M247 472C333 520 464 536 600 515C744 493 872 443 971 384" stroke="#79C9E4" stroke-width="8" stroke-linecap="round" opacity=".55"/>
+  <!-- laptop screen -->
+  <path d="M345 152C350 128 371 111 396 111H822C848 111 868 131 868 157V488H331L345 152Z" fill="#1D293A" opacity=".22" filter="url(#soft)"/>
+  <path d="M352 145C355 122 375 105 399 105H821C846 105 866 125 866 150V493H333L352 145Z" fill="#344157"/>
+  <path d="M365 151C368 135 382 123 399 123H817C834 123 847 136 847 153V472H350L365 151Z" fill="url(#screen)"/>
+  <path d="M350 153C350 136 364 123 381 123H817C834 123 847 136 847 153V178H350V153Z" fill="#263247"/>
+  <circle cx="376" cy="150" r="6" fill="#F16D66"/><circle cx="397" cy="150" r="6" fill="#F2C56A"/><circle cx="418" cy="150" r="6" fill="#71C99B"/>
+  <!-- editor sidebar -->
+  <rect x="372" y="200" width="111" height="228" rx="12" fill="#202B3E"/>
+  <circle cx="393" cy="229" r="6" fill="#65C9C6"/><rect x="410" y="224" width="50" height="9" rx="4.5" fill="#58B8BC"/>
+  <circle cx="393" cy="265" r="5" fill="#78869A"/><rect x="410" y="260" width="39" height="8" rx="4" fill="#58667C"/>
+  <circle cx="393" cy="298" r="5" fill="#78869A"/><rect x="410" y="293" width="53" height="8" rx="4" fill="#58667C"/>
+  <circle cx="393" cy="331" r="5" fill="#78869A"/><rect x="410" y="326" width="43" height="8" rx="4" fill="#58667C"/>
+  <circle cx="393" cy="364" r="5" fill="#78869A"/><rect x="410" y="359" width="33" height="8" rx="4" fill="#58667C"/>
+  <!-- code area -->
+  <rect x="505" y="202" width="298" height="226" rx="12" fill="#182233"/>
+  <rect x="529" y="228" width="104" height="9" rx="4.5" fill="#7ED8C9"/>
+  <rect x="529" y="253" width="172" height="8" rx="4" fill="#8290A6" opacity=".8"/>
+  <rect x="552" y="278" width="125" height="8" rx="4" fill="#E8B96C" opacity=".9"/>
+  <rect x="552" y="303" width="195" height="8" rx="4" fill="#8290A6" opacity=".75"/>
+  <rect x="529" y="328" width="145" height="8" rx="4" fill="#7ED8C9" opacity=".9"/>
+  <rect x="552" y="353" width="168" height="8" rx="4" fill="#8290A6" opacity=".75"/>
+  <rect x="552" y="378" width="94" height="8" rx="4" fill="#E8B96C" opacity=".9"/>
+  <!-- laptop base -->
+  <path d="M332 492H866L1001 590C1012 598 1007 613 994 615H205C191 615 185 600 197 591L332 492Z" fill="url(#metal)" stroke="#8798AB" stroke-width="3"/>
+  <path d="M361 511H836L903 574H292L361 511Z" fill="#68778B" opacity=".45"/>
+  <path d="M489 521H715L746 559H457L489 521Z" fill="#9BA9BA" stroke="#7C8B9E" stroke-width="2"/>
+  <g fill="url(#key)" opacity=".85">
+    <rect x="378" y="523" width="28" height="9" rx="3"/><rect x="414" y="523" width="28" height="9" rx="3"/><rect x="450" y="523" width="28" height="9" rx="3"/><rect x="486" y="523" width="28" height="9" rx="3"/><rect x="522" y="523" width="28" height="9" rx="3"/><rect x="558" y="523" width="28" height="9" rx="3"/><rect x="594" y="523" width="28" height="9" rx="3"/><rect x="630" y="523" width="28" height="9" rx="3"/><rect x="666" y="523" width="28" height="9" rx="3"/><rect x="702" y="523" width="28" height="9" rx="3"/><rect x="738" y="523" width="28" height="9" rx="3"/><rect x="774" y="523" width="28" height="9" rx="3"/>
+    <rect x="357" y="540" width="34" height="9" rx="3"/><rect x="398" y="540" width="34" height="9" rx="3"/><rect x="439" y="540" width="34" height="9" rx="3"/><rect x="480" y="540" width="34" height="9" rx="3"/><rect x="521" y="540" width="34" height="9" rx="3"/><rect x="562" y="540" width="34" height="9" rx="3"/><rect x="603" y="540" width="34" height="9" rx="3"/><rect x="644" y="540" width="34" height="9" rx="3"/><rect x="685" y="540" width="34" height="9" rx="3"/><rect x="726" y="540" width="34" height="9" rx="3"/><rect x="767" y="540" width="34" height="9" rx="3"/>
+  </g>
+  <!-- Git tile -->
+  <rect x="140" y="232" width="174" height="174" rx="35" fill="#A93B2B" opacity=".2" filter="url(#tileShadow)"/>
+  <g transform="rotate(-13 225 305)">
+    <rect x="143" y="218" width="166" height="166" rx="34" fill="url(#git)" stroke="#F59A7F" stroke-width="2"/>
+    <path d="M190 258L252 288L220 344L190 258Z" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="190" cy="258" r="13" fill="white"/><circle cx="252" cy="288" r="13" fill="white"/><circle cx="220" cy="344" r="13" fill="white"/>
+  </g>
+  <!-- GitHub tile -->
+  <rect x="853" y="202" width="166" height="166" rx="34" fill="#172337" opacity=".18" filter="url(#tileShadow)"/>
+  <g transform="rotate(9 935 280)">
+    <rect x="851" y="194" width="166" height="166" rx="34" fill="url(#github)" stroke="#68778D" stroke-width="2"/>
+    <path d="M934 232C903 232 878 257 878 288C878 312 893 332 914 340C917 341 919 339 919 336V324C901 328 897 316 897 316C894 310 890 308 890 308C884 304 891 304 891 304C898 305 901 312 901 312C907 322 917 319 920 317C921 312 924 309 926 308C912 306 898 301 898 283C898 276 901 270 905 265C904 261 902 254 906 249C906 249 913 247 923 256C930 254 938 254 945 256C955 247 962 249 962 249C966 254 964 261 963 265C967 270 970 276 970 283C970 301 956 306 942 308C946 312 947 316 947 322V336C947 339 949 341 952 340C973 332 988 312 988 288C988 257 965 232 934 232Z" fill="white"/>
+  </g>
+  <!-- small terminal tile -->
+  <g transform="rotate(7 1004 437)">
+    <rect x="922" y="390" width="164" height="92" rx="22" fill="#26344A" stroke="#65758B" stroke-width="2"/>
+    <circle cx="945" cy="414" r="5" fill="#F16D66"/><circle cx="962" cy="414" r="5" fill="#F2C56A"/><circle cx="979" cy="414" r="5" fill="#71C99B"/>
+    <path d="M952 443L970 456L952 469M985 469H1018" stroke="#F3F6FA" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <rect x="210" y="445" width="36" height="36" rx="10" transform="rotate(-18 210 445)" fill="#5AC8C3"/>
+  <rect x="1000" y="515" width="31" height="31" rx="8" transform="rotate(13 1000 515)" fill="#F2B65C"/>
+</svg>
