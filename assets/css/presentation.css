@@ -593,3 +593,132 @@ h1, h2 {
     text-decoration: underline !important;
   }
 }
+
+
+/* Cover slide refinement: larger Persian typography and a transparent vector artwork. */
+.slide.cover {
+  justify-content: space-between;
+}
+.slide.cover .bismillah {
+  padding-top: 0;
+  color: var(--green);
+  font-size: clamp(22px, 1.9vw, 29px);
+  font-weight: 800;
+  line-height: 1.6;
+  letter-spacing: -.015em;
+}
+.slide.cover .covergrid {
+  grid-template-columns: 1.06fr .94fr;
+  gap: 4%;
+  padding-top: 6px;
+  min-height: 0;
+}
+.slide.cover .covergrid > div:first-child {
+  min-width: 0;
+}
+.slide.cover .eyebrow {
+  font-size: clamp(16px, 1.4vw, 20px);
+  line-height: 1.8;
+  font-weight: 800;
+}
+.slide.cover h1 {
+  margin-top: 10px;
+}
+.slide.cover .desc {
+  max-width: 570px;
+  margin-top: 12px;
+  font-size: clamp(14px, 1.32vw, 18px);
+  line-height: 1.95;
+}
+.slide.cover .artboard {
+  min-width: 0;
+  min-height: 300px;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  perspective: none;
+}
+.slide.cover .cover-art {
+  display: block;
+  width: min(100%, 550px);
+  height: auto;
+  max-height: 430px;
+  object-fit: contain;
+  background: transparent;
+  filter: drop-shadow(0 16px 21px rgba(23, 36, 31, .10));
+}
+.slide.cover .cover-names {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 26px;
+  margin: 0 0 14px;
+}
+.slide.cover .cover-names .name {
+  border: 0;
+  padding: 3px 4px;
+  background: transparent;
+  color: var(--green);
+  font-size: clamp(16px, 1.35vw, 20px);
+  line-height: 1.65;
+  font-weight: 800;
+  letter-spacing: -.01em;
+}
+.slide.cover .cover-names .name + .name::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-inline-end: 20px;
+  border-radius: 50%;
+  background: var(--red);
+  vertical-align: middle;
+}
+@media(max-width:720px) {
+  .slide.cover .covergrid {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding-top: 8px;
+  }
+  .slide.cover .covergrid > div:first-child {
+    text-align: center;
+  }
+  .slide.cover .desc {
+    margin-inline: auto;
+  }
+  .slide.cover .artboard {
+    min-height: 250px;
+  }
+  .slide.cover .cover-art {
+    width: min(82%, 540px);
+    max-height: 290px;
+  }
+  .slide.cover .cover-names {
+    gap: 14px;
+    margin: 2px 0 10px;
+  }
+  .slide.cover .cover-names .name {
+    font-size: clamp(15px, 4vw, 18px);
+  }
+  .slide.cover .cover-names .name + .name::before {
+    margin-inline-end: 10px;
+  }
+}
+@media print {
+  .slide.cover .bismillah {
+    font-size: 24pt;
+  }
+  .slide.cover .eyebrow {
+    font-size: 17pt;
+  }
+  .slide.cover .cover-art {
+    max-height: 112mm;
+    width: auto;
+    max-width: 100%;
+    filter: drop-shadow(0 3mm 4mm rgba(23, 36, 31, .10));
+  }
+  .slide.cover .cover-names .name {
+    font-size: 16pt;
+  }
+}

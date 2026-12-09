@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1100" viewBox="0 0 1400 1100" role="img" aria-labelledby="title desc">
+  <title id="title">Git branching and collaboration</title>
+  <desc id="desc">An abstract branching and merge illustration in coral, forest green and warm cream, with a transparent background.</desc>
+  <defs>
+    <linearGradient id="coral" x1="0" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#f77860"/>
+      <stop offset=".58" stop-color="#e4513d"/>
+      <stop offset="1" stop-color="#c94032"/>
+    </linearGradient>
+    <linearGradient id="forest" x1="0" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#34735d"/>
+      <stop offset=".55" stop-color="#164b3d"/>
+      <stop offset="1" stop-color="#0e332b"/>
+    </linearGradient>
+    <linearGradient id="cream" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff5df"/>
+      <stop offset="1" stop-color="#e6d7b9"/>
+    </linearGradient>
+    <filter id="soft-depth" x="-25%" y="-25%" width="150%" height="160%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="10" result="blur"/>
+      <feOffset in="blur" dx="0" dy="15" result="offset"/>
+      <feColorMatrix in="offset" type="matrix" values="0 0 0 0 .08  0 0 0 0 .14  0 0 0 0 .12  0 0 0 .17 0" result="shadow"/>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="node-depth" x="-35%" y="-35%" width="170%" height="180%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="blur"/>
+      <feOffset in="blur" dx="0" dy="8" result="offset"/>
+      <feColorMatrix in="offset" type="matrix" values="0 0 0 0 .07  0 0 0 0 .12  0 0 0 0 .1  0 0 0 .20 0" result="shadow"/>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#soft-depth)">
+    <path d="M168 238 C340 238 430 226 510 300 C576 360 596 423 713 500" stroke="url(#coral)" stroke-width="72"/>
+    <path d="M420 248 C505 248 552 205 560 130" stroke="url(#coral)" stroke-width="62"/>
+    <path d="M410 405 C500 405 558 415 625 466" stroke="url(#coral)" stroke-width="62"/>
+
+    <path d="M166 850 C360 850 450 795 548 688 C610 620 654 557 714 500" stroke="url(#forest)" stroke-width="76"/>
+    <path d="M390 675 C485 675 548 650 610 592" stroke="url(#forest)" stroke-width="62"/>
+    <path d="M715 500 C800 285 982 250 1100 382 C1152 440 1152 488 1138 532" stroke="url(#forest)" stroke-width="72"/>
+
+    <path d="M714 500 C820 577 905 760 1035 716 C1122 686 1110 580 1098 530" stroke="url(#coral)" stroke-width="62"/>
+    <path d="M718 500 H1232" stroke="url(#forest)" stroke-width="76"/>
+    <path d="M1212 430 L1310 500 L1212 570" stroke="url(#forest)" stroke-width="76"/>
+  </g>
+
+  <g filter="url(#node-depth)">
+    <g>
+      <circle cx="168" cy="238" r="77" fill="url(#coral)"/>
+      <circle cx="168" cy="238" r="51" fill="url(#cream)" stroke="#fff9eb" stroke-width="5"/>
+      <circle cx="145" cy="215" r="12" fill="#ffffff" opacity=".17"/>
+    </g>
+    <g>
+      <circle cx="560" cy="130" r="59" fill="url(#coral)"/>
+      <circle cx="560" cy="130" r="38" fill="url(#cream)" stroke="#fff9eb" stroke-width="4"/>
+      <circle cx="543" cy="113" r="8" fill="#ffffff" opacity=".18"/>
+    </g>
+    <g>
+      <circle cx="410" cy="405" r="58" fill="url(#coral)"/>
+      <circle cx="410" cy="405" r="37" fill="url(#cream)" stroke="#fff9eb" stroke-width="4"/>
+    </g>
+    <g>
+      <circle cx="166" cy="850" r="79" fill="url(#forest)"/>
+      <circle cx="166" cy="850" r="52" fill="url(#cream)" stroke="#fff9eb" stroke-width="5"/>
+      <circle cx="142" cy="826" r="12" fill="#ffffff" opacity=".17"/>
+    </g>
+    <g>
+      <circle cx="390" cy="675" r="58" fill="url(#forest)"/>
+      <circle cx="390" cy="675" r="37" fill="url(#cream)" stroke="#fff9eb" stroke-width="4"/>
+    </g>
+    <g>
+      <circle cx="718" cy="500" r="76" fill="url(#cream)" stroke="#fff9eb" stroke-width="8"/>
+      <circle cx="694" cy="474" r="15" fill="#ffffff" opacity=".26"/>
+    </g>
+  </g>
+</svg>
