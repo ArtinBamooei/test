@@ -640,12 +640,12 @@ h1, h2 {
 }
 .slide.cover .cover-art {
   display: block;
-  width: min(100%, 550px);
+  width: min(100%, 620px);
   height: auto;
   max-height: 430px;
   object-fit: contain;
   background: transparent;
-  filter: drop-shadow(0 16px 21px rgba(23, 36, 31, .10));
+  filter: none;
 }
 .slide.cover .cover-names {
   display: flex;
