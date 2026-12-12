@@ -1005,3 +1005,295 @@ h1, h2 {
   .slide[data-title="Git در برابر GitHub"] .compare { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
   .case-grid,.quickstart { break-inside:avoid; }
 }
+
+
+/* Focused readability and layout corrections for slides 1, 3, 5 and 6. */
+
+/* Slide 1: keep Arabic/Persian runs isolated and use fonts with complete glyph coverage. */
+.slide.cover .bismillah {
+  display:block;
+  width:100%;
+  min-height:48px;
+  padding:0;
+  text-align:center;
+  direction:rtl;
+  unicode-bidi:isolate;
+  white-space:nowrap;
+  font-family:"Noto Naskh Arabic","Amiri",serif;
+  font-size:clamp(25px,2vw,31px);
+  font-weight:700;
+  line-height:1.8;
+  letter-spacing:0;
+  word-spacing:0;
+  font-feature-settings:"kern" 1,"liga" 1,"calt" 1;
+  text-rendering:geometricPrecision;
+}
+.slide.cover .cover-names {
+  direction:rtl;
+  flex-direction:row;
+  justify-content:center;
+  align-items:center;
+  gap:34px;
+  margin:0 0 14px;
+}
+.slide.cover .cover-names .name {
+  display:inline-block;
+  direction:rtl;
+  unicode-bidi:isolate;
+  text-align:center;
+  white-space:nowrap;
+  font-family:"Vazirmatn",Tahoma,sans-serif;
+  font-size:clamp(18px,1.5vw,22px);
+  font-weight:800;
+  line-height:1.9;
+  letter-spacing:0;
+  word-spacing:0;
+  font-feature-settings:"kern" 1,"liga" 1,"calt" 1;
+  font-kerning:normal;
+}
+
+/* Slide 3: larger right-side explanation; clearer right-to-left sequence on the left. */
+.slide[data-title="نبود کنترل نسخه"] .split {
+  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  gap:28px;
+  align-items:center;
+}
+.slide[data-title="نبود کنترل نسخه"] .list {
+  gap:24px;
+}
+.slide[data-title="نبود کنترل نسخه"] .item {
+  grid-template-columns:36px minmax(0,1fr);
+  gap:14px;
+}
+.slide[data-title="نبود کنترل نسخه"] .bullet {
+  width:34px;
+  height:34px;
+  font-size:15px;
+}
+.slide[data-title="نبود کنترل نسخه"] .item h3 {
+  font-size:clamp(20px,1.75vw,25px);
+  line-height:1.55;
+}
+.slide[data-title="نبود کنترل نسخه"] .item p {
+  font-size:clamp(15px,1.3vw,18px);
+  line-height:1.9;
+  margin-top:5px;
+}
+.slide[data-title="نبود کنترل نسخه"] .slide3-diagram {
+  padding:22px 18px;
+}
+.slide[data-title="نبود کنترل نسخه"] .slide3-diagram h3 {
+  font-size:clamp(17px,1.55vw,21px);
+  text-align:center;
+}
+.file-flow {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr) 24px minmax(0,1fr);
+  align-items:stretch;
+  gap:4px;
+  direction:rtl;
+  margin-top:18px;
+}
+.file-flow-node {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  min-width:0;
+  min-height:142px;
+  padding:14px 8px;
+  text-align:center;
+  background:var(--white);
+  border:1px solid #d5d2c5;
+  border-top:4px solid var(--red);
+  box-shadow:0 5px 0 #d4d0c3;
+}
+.file-flow-node strong {
+  display:block;
+  color:var(--green);
+  font-size:clamp(14px,1.15vw,17px);
+  line-height:1.8;
+  overflow-wrap:anywhere;
+}
+.file-flow-node small {
+  display:block;
+  color:var(--muted);
+  font-family:"Vazirmatn",Tahoma,sans-serif;
+  font-size:clamp(12px,1vw,15px);
+  line-height:1.7;
+}
+.file-flow-arrow {
+  display:grid;
+  place-items:center;
+  color:var(--red);
+  font-size:clamp(22px,2vw,30px);
+  font-weight:900;
+}
+.file-flow-endpoints {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  direction:rtl;
+  margin:14px 4px 0;
+}
+.file-flow-endpoints span {
+  color:var(--red);
+  font-size:clamp(13px,1.05vw,15px);
+  font-weight:800;
+}
+.slide[data-title="نبود کنترل نسخه"] .callout {
+  margin-top:15px;
+  padding:12px 14px;
+  font-size:clamp(13px,1.08vw,15px);
+  line-height:1.85;
+}
+
+/* Slide 5: Persian labels no longer use Arial or artificial letter spacing. */
+.slide[data-title="انواع سیستم کنترل نسخه"] .typegrid {
+  min-height:340px;
+  gap:18px;
+  margin-top:30px;
+}
+.slide[data-title="انواع سیستم کنترل نسخه"] .type {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-height:340px;
+  padding:30px 26px;
+}
+.slide[data-title="انواع سیستم کنترل نسخه"] .type .tag {
+  display:inline-flex;
+  align-items:center;
+  align-self:flex-start;
+  direction:rtl;
+  unicode-bidi:isolate;
+  font-family:"Vazirmatn",Tahoma,sans-serif;
+  font-size:clamp(16px,1.25vw,18px);
+  font-weight:800;
+  letter-spacing:0;
+  line-height:1.8;
+  color:#fff4ef;
+  padding:6px 13px;
+  border:1px solid #ffffff55;
+  border-radius:999px;
+  background:#ffffff17;
+  font-feature-settings:"kern" 1,"liga" 1,"calt" 1;
+}
+.slide[data-title="انواع سیستم کنترل نسخه"] .type h3 {
+  font-size:clamp(23px,2vw,28px);
+  line-height:1.55;
+  margin:18px 0 12px;
+}
+.slide[data-title="انواع سیستم کنترل نسخه"] .type p {
+  color:#ffffffed;
+  font-size:clamp(16px,1.2vw,18px);
+  line-height:2.05;
+}
+
+/* Slide 6: move the timeline to the lower part and mark its reading direction. */
+.slide[data-title="تاریخچه Git"] .body {
+  gap:0;
+}
+.slide[data-title="تاریخچه Git"] .eyebrow {
+  font-size:clamp(16px,1.35vw,19px);
+  line-height:1.8;
+}
+.slide[data-title="تاریخچه Git"] h2 {
+  margin-top:8px;
+  font-size:clamp(34px,3.2vw,46px);
+}
+.slide[data-title="تاریخچه Git"] .lead {
+  max-width:1120px;
+  margin-top:16px;
+  font-size:clamp(16px,1.35vw,19px);
+  line-height:2.05;
+}
+.history-timeline {
+  align-items:flex-start;
+  gap:20px;
+  min-height:250px;
+  margin-top:auto;
+  margin-bottom:8px;
+  padding-top:54px;
+}
+.history-timeline:before {
+  top:72px;
+  right:10%;
+  left:10%;
+  height:4px;
+  background:var(--red);
+}
+.history-timeline:after {
+  content:"";
+  position:absolute;
+  left:9.1%;
+  top:64px;
+  width:0;
+  height:0;
+  border-top:9px solid transparent;
+  border-bottom:9px solid transparent;
+  border-right:13px solid var(--red);
+}
+.history-timeline .history-label {
+  position:absolute;
+  top:12px;
+  z-index:1;
+  padding:4px 12px;
+  color:var(--red);
+  background:var(--paper);
+  font-family:"Vazirmatn",Tahoma,sans-serif;
+  font-size:clamp(15px,1.15vw,17px);
+  font-weight:800;
+  line-height:1.7;
+}
+.history-timeline .history-start { right:2%; }
+.history-timeline .history-end { left:2%; }
+.history-timeline .milestone {
+  padding-top:108px;
+  min-width:0;
+}
+.history-timeline .milestone:before {
+  top:64px;
+  right:calc(50% - 10px);
+  width:20px;
+  height:20px;
+  border-width:4px;
+}
+.history-timeline .milestone b {
+  font-size:clamp(19px,1.65vw,23px);
+  line-height:1.65;
+}
+.history-timeline .milestone span {
+  font-size:clamp(15px,1.2vw,18px);
+  line-height:1.9;
+  margin-top:8px;
+}
+@media(max-width:720px) {
+  .slide[data-title="نبود کنترل نسخه"] .split {
+    grid-template-columns:1fr;
+    gap:22px;
+  }
+  .file-flow {
+    grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr) 18px minmax(0,1fr);
+    gap:2px;
+  }
+  .file-flow-node {
+    min-height:120px;
+    padding:10px 5px;
+  }
+  .slide[data-title="انواع سیستم کنترل نسخه"] .type,
+  .slide[data-title="انواع سیستم کنترل نسخه"] .typegrid {
+    min-height:0;
+  }
+  .history-timeline {
+    min-height:220px;
+    gap:8px;
+  }
+  .history-timeline .milestone {
+    padding-top:96px;
+  }
+  .history-timeline .milestone span {
+    font-size:12px;
+  }
+}
