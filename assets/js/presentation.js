@@ -164,9 +164,11 @@
           doc.body.style.width = '1536px';
           if (doc.fonts) {
             await Promise.all([
+              doc.fonts.load('700 30px "Noto Naskh Arabic"', 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ'),
+              doc.fonts.load('800 22px Vazirmatn', 'آرتین بموئی زوج زهرا پرویزی'),
               doc.fonts.load('800 68px Vazirmatn'),
-              doc.fonts.load('800 42px Vazirmatn'),
-              doc.fonts.load('400 16px Vazirmatn')
+              doc.fonts.load('800 46px Vazirmatn'),
+              doc.fonts.load('400 19px Vazirmatn')
             ]);
             await doc.fonts.ready;
           }
