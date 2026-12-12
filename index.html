@@ -151,13 +151,12 @@
 </div><div class="footer"><span class="pageno">۱۹</span></div></section>
 <section class="slide" data-title="همگام‌سازی دو توسعه‌دهنده"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> کار گروهی</div></div><div class="rule"></div><div class="body">
 <h2>دو توسعه‌دهنده چطور تغییرات را هماهنگ می‌کنند؟</h2><p class="lead">فرض کنیم نفر اول تغییر خود را به مخزن راه دور می‌فرستد. نفر دوم باید تغییر تازه را بگیرد تا پیش از ادامه کار، از آخرین وضعیت پروژه باخبر باشد.</p>
-<div class="remote-visual"><div class="remote-node"><span class="node-icon">⌨</span><b>رایانه نفر اول</b><small>Commit و Push</small></div><div class="remote-node remote-main"><span class="node-icon">↔</span><b>مخزن راه دور</b><small><span class="en">origin / GitHub</span></small></div><div class="remote-node"><span class="node-icon">⌨</span><b>رایانه نفر دوم</b><small>Fetch و Pull</small></div></div>
 <div class="sync-flow flowline">
 <div class="flow-step"><b>۱</b><strong>رایانه نفر اول</strong><span>تغییرها را ثبت و به مخزن راه دور ارسال می‌کند.</span></div><i>←</i>
 <div class="flow-step"><b>۲</b><strong>مخزن راه دور</strong><span>نسخه مشترک را نگه می‌دارد تا هر دو نفر به آن دسترسی داشته باشند.</span></div><i>←</i>
 <div class="flow-step"><b>۳</b><strong>رایانه نفر دوم</strong><span>اطلاعات تازه را دریافت می‌کند و کار خود را با نسخه جدید هماهنگ می‌کند.</span></div>
 </div>
-<div class="callout">برای دیدن تفاوت دقیق <span class="en">fetch</span> و <span class="en">pull</span>، تعریف دستورها در اسلاید قبل آمده است.</div>
+<div class="callout">نفر دوم پس از دریافت نسخه تازه، تغییرهای خودش را با آن هماهنگ می‌کند؛ در یک تیم ممکن است چند شاخه به‌صورت هم‌زمان در جریان باشند.</div>
 </div><div class="footer"><span class="pageno">۲۰</span></div></section>
 <section class="slide" data-title="GitHub Flow"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> گردش کار تیمی</div></div><div class="rule"></div><div class="body">
 <h2>یک گردش کار ساده برای همکاری تیمی</h2><p class="lead">این یک گردش کار ساده برای همکاری تیمی است: تغییر را در شاخه‌ای جدا انجام می‌دهیم، آن را به GitHub می‌فرستیم، در Pull Request بازبینی می‌کنیم و پس از تأیید ادغام می‌کنیم.</p>
