@@ -1523,3 +1523,161 @@ h1, h2 {
   .slide[data-title="انواع سیستم کنترل نسخه"] .type { min-height:0; }
   .slide[data-title="تاریخچه Git"] .history-timeline { min-height:230px; gap:8px; }
 }
+
+
+/* Site-wide readability and diagram direction system — applied to every slide. */
+/* Slightly enlarge body copy while keeping titles, card text and dense layouts in balance. */
+.slide h2 { font-size:clamp(32px,3.55vw,49px); line-height:1.28; }
+.slide h3 { font-size:clamp(19px,1.98vw,27px); line-height:1.42; }
+.slide p { font-size:clamp(16px,1.58vw,21px); line-height:1.78; }
+.slide .lead { font-size:clamp(17px,1.62vw,22px); line-height:1.9; max-width:1100px; }
+.slide .eyebrow { font-size:clamp(14px,1.18vw,17px); line-height:1.8; }
+.slide .card { padding:22px 22px; }
+.slide .card h3 { font-size:clamp(20px,1.95vw,26px); }
+.slide .card p { font-size:clamp(15px,1.38vw,18px); line-height:1.78; }
+.slide .item h3 { font-size:clamp(19px,1.82vw,25px); line-height:1.48; }
+.slide .item p { font-size:clamp(15px,1.42vw,18.5px); line-height:1.82; }
+.slide .callout,
+.slide .note { font-size:clamp(14.5px,1.34vw,17.5px); line-height:1.82; }
+.slide .diagram h3 { font-size:clamp(20px,1.95vw,26px); }
+.slide .file { font-size:clamp(14px,1.28vw,17px); }
+.slide .milestone b { font-size:clamp(16px,1.35vw,18px); }
+.slide .milestone span { font-size:clamp(13px,1.18vw,15.5px); line-height:1.7; }
+.slide .pipe strong { font-size:clamp(15px,1.38vw,18px); }
+.slide .pipe p { font-size:clamp(13.5px,1.2vw,16px); line-height:1.75; }
+.slide .cmd code { font-size:clamp(14px,1.2vw,16.5px); }
+.slide .cmd span { font-size:clamp(13px,1.12vw,15.5px); line-height:1.65; }
+.slide .compare-side h3 { font-size:clamp(23px,2.1vw,29px); }
+.slide .compare-side li { font-size:clamp(14.5px,1.36vw,17.5px); line-height:1.9; }
+.slide .flow-step strong { font-size:clamp(14px,1.22vw,16.5px); line-height:1.48; }
+.slide .flow-step span { font-size:clamp(12px,1.05vw,14px); line-height:1.68; }
+.slide .pr-title { font-size:20px; }
+.slide .pr-review b,
+.slide .pr-review p { font-size:15px; line-height:1.75; }
+.slide .board-col>b { font-size:17px; }
+.slide .task strong { font-size:15px; }
+.slide .task span { font-size:13px; line-height:1.65; }
+.slide .task small { font-size:12px; }
+.slide .terminal-lines small { font-size:13px; }
+.slide .ref b { font-size:16px; }
+.slide .ref span { font-size:14px; line-height:1.7; }
+.slide .ref a { font-size:14px; }
+.slide .case-card .case-no { font-size:14px; }
+.slide .case-card h3 { font-size:clamp(20px,1.95vw,26px); }
+.slide .case-card p { font-size:clamp(14px,1.25vw,17px); line-height:1.78; }
+.slide .quick-step p { font-size:clamp(14px,1.2vw,16px); line-height:1.78; }
+
+/* Shared route cue: Persian reading direction starts at the right and ends at the left. */
+.route-cue {
+  display:grid;
+  grid-template-columns:max-content minmax(36px,1fr) max-content;
+  align-items:center;
+  gap:12px;
+  direction:rtl;
+  width:100%;
+  margin:12px 0 2px;
+  padding:0 10px;
+  color:var(--green);
+}
+.route-cue span {
+  white-space:nowrap;
+  font-family:"Vazirmatn",Tahoma,sans-serif;
+  font-size:clamp(13px,1.12vw,16px);
+  font-weight:900;
+  line-height:1.6;
+}
+.route-line {
+  display:block;
+  height:4px;
+  min-width:36px;
+  position:relative;
+  border-radius:5px;
+  background:linear-gradient(90deg,var(--red),var(--green));
+}
+.route-line:before {
+  content:"";
+  position:absolute;
+  left:-2px;
+  top:-5px;
+  width:0;
+  height:0;
+  border-top:7px solid transparent;
+  border-bottom:7px solid transparent;
+  border-right:12px solid var(--red);
+}
+.route-line:after {
+  content:"";
+  position:absolute;
+  right:-1px;
+  top:-4px;
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 0 3px var(--paper);
+}
+.route-bidirectional .route-line:before {
+  left:-2px;
+  border-right:0;
+  border-left:12px solid var(--red);
+}
+.route-bidirectional .route-line:after {
+  right:-2px;
+  top:-5px;
+  width:0;
+  height:0;
+  border-radius:0;
+  border-top:7px solid transparent;
+  border-bottom:7px solid transparent;
+  border-left:12px solid var(--green);
+  background:transparent;
+  box-shadow:none;
+}
+
+/* Slide 4: endpoint labels and an arrow at the end of the timeline. */
+.slide[data-title="تعریف کنترل نسخه"] .history:not(.history-timeline) {
+  padding-top:4px;
+  margin-top:40px;
+}
+.slide[data-title="تعریف کنترل نسخه"] .history:not(.history-timeline):after {
+  content:"";
+  position:absolute;
+  left:6.2%;
+  top:13px;
+  width:0;
+  height:0;
+  border-top:9px solid transparent;
+  border-bottom:9px solid transparent;
+  border-right:13px solid var(--red);
+}
+.slide[data-title="تعریف کنترل نسخه"] .history-label {
+  position:absolute;
+  top:-22px;
+  z-index:2;
+  color:var(--red);
+  font-size:clamp(13px,1.1vw,15px);
+  font-weight:900;
+}
+.slide[data-title="تعریف کنترل نسخه"] .history-start { right:7%; }
+.slide[data-title="تعریف کنترل نسخه"] .history-end { left:7%; }
+
+/* Preserve adequate room on slides that gained route cues. */
+.slide[data-title="نحوه کار Git"] .pipeline { margin-top:24px; }
+.slide[data-title="همگام‌سازی دو توسعه‌دهنده"] .sync-flow { margin-top:21px; }
+.slide[data-title="GitHub Flow"] .flowline-six { margin-top:16px; }
+.slide[data-title="Issues و مدیریت پروژه"] .board { margin-top:15px; }
+.slide[data-title="Issues و مدیریت پروژه"] .board-col { min-height:170px; }
+.slide[data-title="Issues و مدیریت پروژه"] .note { margin-top:10px; }
+.slide[data-title="سناریوی کامل از Issue تا Merge"] .case-grid { margin-top:15px; gap:12px; }
+.slide[data-title="سناریوی کامل از Issue تا Merge"] .case-card { min-height:136px; padding:16px 18px; }
+.slide[data-title="سناریوی کامل از Issue تا Merge"] .route-cue { margin-top:9px; }
+.slide[data-title="سناریوی کامل از Issue تا Merge"] .case-outcome { margin-top:10px; padding:10px 14px; font-size:13.5px; }
+@media(max-width:720px) {
+  .route-cue { gap:8px; margin:9px 0; padding:0 3px; }
+  .route-cue span { font-size:13px; }
+  .route-line { height:3px; }
+  .slide[data-title="تعریف کنترل نسخه"] .history:not(.history-timeline) { margin-top:26px; }
+}
+@media print {
+  .route-cue { break-inside:avoid; }
+}
