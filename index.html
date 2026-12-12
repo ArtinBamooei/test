@@ -5,7 +5,32 @@
 <div class="artboard"><img class="cover-art" src="./assets/images/git-github-cover-transparent.svg" alt="تصویر سه‌بعدی شفاف از لپ‌تاپ، محیط کدنویسی و نشان‌های Git و GitHub" width="1200" height="760" fetchpriority="high" decoding="async"></div></div><div class="names cover-names" lang="fa" dir="rtl"><bdi class="name" lang="fa" dir="rtl">آرتین بموئی زوج</bdi><bdi class="name" lang="fa" dir="rtl">زهرا پرویزی</bdi></div><div class="footer"><span>مبانی توسعه نرم‌افزار</span><span class="pageno">۰۱</span></div></section>
 <section class="slide" data-title="چرا کنترل نسخه؟"><div class="top"><div class="identity"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 1 2 11l10 10 10-10L12 1zm0 5.2 4.8 4.8-4.8 4.8L7.2 11 12 6.2z"/></svg> مفاهیم پایه</div></div><div class="rule"></div><div class="body"><div class="eyebrow">مسئله‌ای که در هر پروژه رخ می‌دهد</div><h2>وقتی کد تغییر می‌کند،<br>تاریخچه چه می‌شود؟</h2><p class="lead">با رشد پروژه، فقط دانستن وضعیت فعلی کد کافی نیست. باید بتوانیم تغییرها را ثبت کنیم، نسخه‌ها را مقایسه کنیم و مسیر رسیدن به نتیجه را دوباره بررسی کنیم.</p><div class="cards"><article class="card"><h3>ردیابی دقیق</h3><p>می‌توانیم ببینیم چه چیزی، چه زمانی و توسط چه کسی تغییر کرده است.</p></article><article class="card"><h3>مقایسه نسخه‌ها</h3><p>می‌توانیم دو وضعیت از پروژه را کنار هم بگذاریم و تفاوت آن‌ها را ببینیم.</p></article><article class="card"><h3>بازبینی تاریخچه</h3><p>می‌توانیم مسیر تغییرها را بررسی کنیم و دلیل رسیدن پروژه به وضعیت فعلی را بفهمیم.</p></article></div></div><div class="footer"><span>Git × GitHub</span><span class="pageno">۰۲</span></div></section>
 <section class="slide" data-title="نبود کنترل نسخه"><div class="top"><div class="identity"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 1 2 11l10 10 10-10L12 1zm0 5.2 4.8 4.8-4.8 4.8L7.2 11 12 6.2z"/></svg> مفاهیم پایه</div></div><div class="rule"></div><div class="body"><h2>بدون کنترل نسخه،<br><span class="red">مدیریت تغییرات دشوار می‌شود.</span></h2><div class="split"><div class="list"><div class="item"><span class="bullet">۱</span><div><h3>تاریخچه نامشخص</h3><p>پیدا کردن اینکه چه تغییری باعث خطا شده و چه کسی آن را انجام داده، سخت می‌شود.</p></div></div><div class="item"><span class="bullet">۲</span><div><h3>از دست رفتن اطلاعات</h3><p>ممکن است فایلی اشتباهی حذف یا جایگزین شود و نسخه سالم پروژه از دست برود.</p></div></div><div class="item"><span class="bullet">۳</span><div><h3>تداخل در کار گروهی</h3><p>ممکن است تغییرات یک نفر، ناخواسته جای تغییرات نفر دیگر را بگیرد.</p></div></div></div><div class="diagram slide3-diagram"><h3>مدیریت فایل به روش نام‌گذاری دستی</h3><div class="file-flow" role="img" aria-label="مسیر سردرگم‌کننده از پروژه نهایی تا پروژه نهایی واقعی"><div class="file-flow-node"><strong>پروژه نهایی</strong><small>کدام نسخه؟</small></div><span class="file-flow-arrow" aria-hidden="true">←</span><div class="file-flow-node"><strong>پروژه نهایی ۲</strong><small>جدیدتر است؟</small></div><span class="file-flow-arrow" aria-hidden="true">←</span><div class="file-flow-node"><strong>پروژه نهایی واقعی</strong><small>تغییرات کجاست؟</small></div></div><div class="file-flow-endpoints" aria-hidden="true"><span>شروع</span><span>پایان</span></div><div class="callout">بدون کنترل نسخه، تشخیص ترتیب فایل‌ها و پیدا کردن تغییر واقعی دشوار می‌شود.</div></div></div></div><div class="footer"><span>چرا Version Control؟</span><span class="pageno">۰۳</span></div></section>
-<section class="slide" data-title="تعریف کنترل نسخه"><div class="top"><div class="identity"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 1 2 11l10 10 10-10L12 1zm0 5.2 4.8 4.8-4.8 4.8L7.2 11 12 6.2z"/></svg> مفاهیم پایه</div></div><div class="rule"></div><div class="body"><div class="eyebrow">تعریف اصلی</div><h2><span class="en red">Version Control</span> چیست؟</h2><div class="split"><div><p class="lead">کنترل نسخه روشی برای ثبت تغییرات فایل‌های پروژه در طول زمان است. با آن می‌توانیم ببینیم چه چیزی عوض شده، نسخه‌ها را با هم مقایسه کنیم و در صورت نیاز به نسخه قبلی برگردیم.</p><div class="callout">به زبان ساده: به‌جای ساختن پوشه‌های زیادی با نام‌هایی مثل «نسخه نهایی ۲»، تغییرات پروژه در یک تاریخچه منظم ثبت می‌شوند.</div></div><div class="diagram"><h3>تاریخچه یک پروژه در سه مرحله</h3><div class="history"><span class="history-label history-start">شروع</span><span class="history-label history-end">پایان</span><div class="milestone"><b>نسخه ۰۱</b><span>ساختار اولیه</span></div><div class="milestone"><b>نسخه ۰۲</b><span>افزودن قابلیت</span></div><div class="milestone"><b>نسخه ۰۳</b><span>اصلاح و بهبود</span></div></div></div></div></div><div class="footer"><span>تعریف مفهومی</span><span class="pageno">۰۴</span></div></section>
+<section class="slide" data-title="تعریف کنترل نسخه">
+<div class="top"><div class="identity"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 1 2 11l10 10 10-10L12 1zm0 5.2 4.8 4.8-4.8 4.8L7.2 11 12 6.2z"/></svg> مفاهیم پایه</div></div>
+<div class="rule"></div>
+<div class="body">
+  <div class="eyebrow">تعریف اصلی</div>
+  <h2><span class="en red">Version Control</span> چیست؟</h2>
+  <div class="split version-intro">
+    <div class="version-explanation">
+      <p class="lead">کنترل نسخه روشی برای ثبت تغییرات فایل‌های پروژه در طول زمان است. با آن می‌توانیم ببینیم چه چیزی عوض شده، نسخه‌ها را با هم مقایسه کنیم و در صورت نیاز به نسخه قبلی برگردیم.</p>
+      <div class="callout">به زبان ساده: به‌جای ساختن پوشه‌های زیادی با نام‌هایی مثل «نسخه نهایی ۲»، تغییرات پروژه در یک تاریخچه منظم ثبت می‌شوند.</div>
+    </div>
+    <div class="diagram version-diagram">
+      <h3>تاریخچه یک پروژه در سه مرحله</h3>
+      <div class="version-timeline" role="img" aria-label="تاریخچه پروژه از شروع تا پایان: ساختار اولیه، افزودن قابلیت، اصلاح و بهبود">
+        <div class="version-axis"><span class="version-start">شروع</span><span class="version-end">پایان</span></div>
+        <div class="version-steps">
+          <article class="version-step"><span class="version-dot">۰۱</span><strong>نسخه ۰۱</strong><small>ساختار اولیه</small></article>
+          <article class="version-step"><span class="version-dot">۰۲</span><strong>نسخه ۰۲</strong><small>افزودن قابلیت</small></article>
+          <article class="version-step"><span class="version-dot">۰۳</span><strong>نسخه ۰۳</strong><small>اصلاح و بهبود</small></article>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="footer"><span>تعریف مفهومی</span><span class="pageno">۰۴</span></div>
+</section>
 <section class="slide" data-title="انواع سیستم کنترل نسخه"><div class="top"><div class="identity"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 1 2 11l10 10 10-10L12 1zm0 5.2 4.8 4.8-4.8 4.8L7.2 11 12 6.2z"/></svg> مفاهیم پایه</div></div><div class="rule"></div><div class="body"><h2>سه رویکرد برای مدیریت نسخه‌ها</h2><p class="lead">تفاوت این سه روش در این است که تاریخچه پروژه کجا نگهداری می‌شود و اعضای تیم چطور به آن دسترسی دارند.</p><div class="typegrid"><article class="type"><span class="tag" lang="fa" dir="rtl">نوع ۱</span><h3>محلی</h3><p>تاریخچه روی رایانه خود کاربر ذخیره می‌شود. این روش برای کار انفرادی ساده است، اما کار گروهی را سخت‌تر می‌کند.</p></article><article class="type"><span class="tag" lang="fa" dir="rtl">نوع ۲</span><h3>متمرکز</h3><p>یک سرور مرکزی، نسخه اصلی پروژه را نگه می‌دارد. اعضای تیم برای دریافت یا فرستادن تغییرات به آن وصل می‌شوند.</p></article><article class="type"><span class="tag" lang="fa" dir="rtl">نوع ۳</span><h3>توزیع‌شده</h3><p>هر عضو یک نسخه کامل از مخزن و تاریخچه آن را دارد و می‌تواند بسیاری از کارها را روی رایانه خودش انجام دهد.</p></article></div></div><div class="footer"><span>انواع Version Control</span><span class="pageno">۰۵</span></div></section>
 <section class="slide" data-title="تاریخچه Git"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> پیشینه</div></div><div class="rule"></div><div class="body">
 <div class="eyebrow">از یک نیاز واقعی تا یک ابزار جهانی</div><h2>چرا <span class="en red">Git</span> ساخته شد؟</h2>
@@ -22,15 +47,34 @@
 <div class="route-cue" aria-hidden="true"><span>شروع</span><i class="route-line"></i><span>پایان</span></div>
 <div class="callout">با دستور <b class="en">git add</b> تغییرهای موردنظر را برای ثبت آماده می‌کنیم. سپس دستور <b class="en">git commit</b> آن‌ها را در تاریخچه محلی ذخیره می‌کند.</div>
 </div><div class="footer"><span class="pageno">۰۷</span></div></section>
-<section class="slide" data-title="مخزن و Commit"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> مفاهیم اصلی</div></div><div class="rule"></div><div class="body">
-<h2><span class="en red">Repository</span> و <span class="en red">Commit</span> چه هستند؟</h2>
-<div class="split"><div class="list">
-<div class="item"><span class="bullet">۱</span><div><h3>مخزن یا Repository</h3><p>محل نگهداری فایل‌های پروژه و اطلاعات مربوط به تاریخچه آن‌هاست.</p></div></div>
-<div class="item"><span class="bullet">۲</span><div><h3>ثبت یا Commit</h3><p>یک عکس فوری از وضعیت انتخاب‌شده در Staging Area است که در تاریخچه پروژه ذخیره می‌شود.</p></div></div>
-<div class="item"><span class="bullet">۳</span><div><h3>پیام Commit</h3><p>یک توضیح کوتاه درباره دلیل تغییر است؛ مثلاً «اصلاح فرم ورود».</p></div></div>
+<section class="slide" data-title="مخزن و Commit">
+<div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> مفاهیم اصلی</div></div>
+<div class="rule"></div>
+<div class="body slide8-body">
+  <h2><span class="en red">Repository</span> و <span class="en red">Commit</span> چه هستند؟</h2>
+  <div class="split slide8-layout">
+    <div class="list slide8-list">
+      <div class="item"><span class="bullet">۱</span><div><h3>مخزن یا Repository</h3><p>محل نگهداری فایل‌های پروژه و تاریخچه ثبت تغییرهای آن است.</p></div></div>
+      <div class="item"><span class="bullet">۲</span><div><h3>ثبت یا Commit</h3><p>یک تصویر ثبت‌شده از وضعیت فایل‌های انتخاب‌شده در بخش <bdi class="en" dir="ltr">Staging Area</bdi> است؛ این وضعیت در تاریخچه ذخیره می‌شود.</p></div></div>
+      <div class="item"><span class="bullet">۳</span><div><h3>پیام Commit</h3><p>توضیح کوتاهی است که دلیل تغییر را مشخص می‌کند؛ برای نمونه: «اصلاح فرم ورود».</p></div></div>
+    </div>
+    <div class="diagram commit-panel">
+      <div class="commit-panel-heading"><span class="eyebrow">مسیر تغییرات</span><h3>تاریخچه ثبت‌ها</h3><p>هر ثبت، یک نقطه تازه به تاریخچه پروژه اضافه می‌کند.</p></div>
+      <div class="commit-timeline" role="img" aria-label="چهار مرحله تاریخچه پروژه از شروع تا پایان">
+        <div class="commit-axis"><span class="commit-start">شروع</span><span class="commit-end">پایان</span></div>
+        <div class="commit-steps">
+          <article class="commit-step"><span class="commit-index">۰۱</span><strong>شروع پروژه</strong><small>ساختار اولیه</small></article>
+          <article class="commit-step"><span class="commit-index">۰۲</span><strong>قابلیت جدید</strong><small>افزودن امکان</small></article>
+          <article class="commit-step"><span class="commit-index">۰۳</span><strong>اصلاح کد</strong><small>رفع خطا</small></article>
+          <article class="commit-step"><span class="commit-index">۰۴</span><strong>نسخه تازه</strong><small>وضعیت ثبت‌شده</small></article>
+        </div>
+      </div>
+      <div class="commit-caption"><span class="commit-caption-dot"></span> هر نقطه یک <bdi class="en" dir="ltr">Commit</bdi> مستقل در تاریخچه است.</div>
+    </div>
+  </div>
 </div>
-<div class="diagram"><h3>تاریخچه Commitها</h3><svg viewBox="0 0 520 180" role="img" aria-label="زنجیره کامیت‌ها از شروع تا پایان" style="width:100%;height:auto"><defs><marker id="commit-history-arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12Z" fill="#164b3d"/></marker></defs><path d="M55 80H438" stroke="#164b3d" stroke-width="5" stroke-linecap="round" marker-end="url(#commit-history-arrow)"/><g fill="#e4513d" stroke="#fffdf7" stroke-width="7"><circle cx="75" cy="80" r="17"/><circle cx="205" cy="80" r="17"/><circle cx="335" cy="80" r="17"/><circle cx="455" cy="80" r="17"/></g><g fill="#164b3d" font-size="17" font-weight="700" text-anchor="middle"><text x="75" y="130">شروع</text><text x="205" y="130">قابلیت</text><text x="335" y="130">اصلاح</text><text x="455" y="130">نسخه</text><text x="455" y="158" font-size="13">پایان</text></g></svg><p style="font-size:12px">هر Commit یک مرحله تازه به تاریخچه پروژه اضافه می‌کند که بعداً می‌توان آن را دید و بررسی کرد.</p></div></div>
-</div><div class="footer"><span class="pageno">۰۸</span></div></section>
+<div class="footer"><span class="pageno">۰۸</span></div>
+</section>
 <section class="slide" data-title="وضعیت فایل‌ها"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> چرخه تغییرات</div></div><div class="rule"></div><div class="body">
 <h2>هر فایل در چه وضعیتی قرار دارد؟</h2><p class="lead">Git وضعیت فایل‌ها را نشان می‌دهد تا بفهمیم کدام تغییرها هنوز ثبت نشده‌اند و کدام‌ها برای Commit آماده‌اند.</p>
 <div class="cards">
@@ -138,19 +182,46 @@
 <div class="compare-side"><div class="compare-mark hub-mark en">.gitignore</div><h3>فایل‌های خارج از کنترل نسخه</h3><ul><li>فایل‌های موقت و خروجی‌های ساخته‌شده</li><li>پوشه‌های وابستگی مثل <bdi class="en" dir="ltr">node_modules/</bdi></li><li>فایل‌های تنظیمات محلی مثل <bdi class="en" dir="ltr">.env</bdi></li><li>مواردی که نباید وارد مخزن شوند</li></ul></div></div>
 <div class="note"><bdi class="en" dir="ltr">.gitignore</bdi> فایل‌هایی را که هنوز ردیابی نشده‌اند از فهرست Git کنار می‌گذارد؛ اما فایلِ از قبل ردیابی‌شده را خودکار از مخزن خارج نمی‌کند. رمزها و کلیدهای API را هیچ‌وقت در مخزن قرار ندهیم.</div>
 </div><div class="footer"><span class="pageno">۱۸</span></div></section>
-<section class="slide" data-title="مخزن محلی و راه دور"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> همگام‌سازی</div></div><div class="rule"></div><div class="body">
-<h2>ارتباط <span class="en red">Local</span> و <span class="en red">Remote Repository</span></h2>
-<p class="lead">مخزن محلی روی رایانه خودمان قرار دارد. مخزن راه دور روی سایتی مثل GitHub نگهداری می‌شود تا اعضای تیم تغییراتشان را با هم به اشتراک بگذارند.</p>
-<div class="remote-visual">
-<div class="remote-node"><span class="node-icon" aria-hidden="true">▣</span><b>مخزن محلی</b><small>ویرایش و Commit</small></div>
-<div class="remote-arrows"><span>Push ←</span><span>→ Fetch / Pull</span></div>
-<div class="remote-node remote-main"><span class="node-icon" aria-hidden="true">☁</span><b>مخزن راه دور</b><small>میزبانی‌شده در GitHub</small></div>
+<section class="slide" data-title="مخزن محلی و راه دور">
+<div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> همگام‌سازی</div></div>
+<div class="rule"></div>
+<div class="body slide19-body">
+  <div class="eyebrow">دو مخزن، یک پروژه مشترک</div>
+  <h2>ارتباط <span class="en red">Local</span> و <span class="en red">Remote Repository</span></h2>
+  <p class="lead">مخزن محلی روی رایانه شماست؛ مخزن راه دور روی سرویسی مانند GitHub قرار دارد. این دو از طریق ارسال و دریافت تغییرات با هم هماهنگ می‌شوند.</p>
+  <div class="repo-bridge" role="group" aria-label="ارتباط دوطرفه میان مخزن محلی و مخزن راه دور">
+    <article class="repo-node local-node">
+      <span class="repo-icon" aria-hidden="true">▣</span>
+      <span class="repo-label">روی رایانه شما</span>
+      <h3>مخزن محلی</h3>
+      <p>ویرایش فایل‌ها و ثبت تغییرات با <bdi class="en" dir="ltr">Commit</bdi></p>
+    </article>
+    <div class="repo-transfer">
+      <div class="transfer-lane push-lane">
+        <div class="transfer-copy"><span>ارسال تغییرات</span><strong class="en">git push</strong><small>ثبت‌های محلی به مخزن راه دور فرستاده می‌شوند.</small></div>
+        <i class="transfer-arrow" aria-hidden="true">←</i>
+      </div>
+      <div class="transfer-lane fetch-lane">
+        <div class="transfer-copy"><span>دریافت تغییرات</span><strong class="en">git fetch / pull</strong><small>اطلاعات تازه از مخزن راه دور به رایانه می‌رسد.</small></div>
+        <i class="transfer-arrow" aria-hidden="true">→</i>
+      </div>
+    </div>
+    <article class="repo-node remote-node-new">
+      <span class="repo-icon" aria-hidden="true">☁</span>
+      <span class="repo-label">روی سرویس میزبانی</span>
+      <h3>مخزن راه دور</h3>
+      <p>نسخه مشترک پروژه برای دسترسی اعضای تیم</p>
+    </article>
+  </div>
+  <div class="repo-commands">
+    <article class="repo-command"><code>git push</code><p>ارسال Commitهای محلی به مخزن راه دور</p></article>
+    <article class="repo-command"><code>git fetch</code><p>دریافت اطلاعات جدید، بدون ادغام با شاخه فعلی</p></article>
+    <article class="repo-command"><code>git pull</code><p>دریافت و ادغام تغییرات با روش Merge یا Rebase</p></article>
+    <article class="repo-command"><code>git remote -v</code><p>نمایش نشانی مخزن‌های راه دور</p></article>
+  </div>
 </div>
-<div class="route-cue route-bidirectional" aria-hidden="true"><span>مخزن محلی</span><i class="route-line"></i><span>مخزن راه دور</span></div>
-<div class="cmd-grid compact">
-<div class="cmd"><code>git push</code><span>فرستادن ثبت‌های محلی به مخزن راه دور</span></div><div class="cmd"><code>git fetch</code><span>دریافت اطلاعات تازه از مخزن راه دور، بدون ترکیب آن با شاخه فعلی</span></div><div class="cmd"><code>git pull</code><span>دریافت تغییرات و ادغام آن‌ها با شاخه فعلی؛ با Merge یا Rebase، بسته به تنظیمات</span></div><div class="cmd"><code>git remote -v</code><span>نمایش نشانی مخزن‌های راه دور</span></div>
-</div>
-</div><div class="footer"><span class="pageno">۱۹</span></div></section>
+<div class="footer"><span class="pageno">۱۹</span></div>
+</section>
 <section class="slide" data-title="همگام‌سازی دو توسعه‌دهنده"><div class="top"><div class="identity"><span class="en">GIT / GITHUB</span> <span>·</span> کار گروهی</div></div><div class="rule"></div><div class="body">
 <h2>دو توسعه‌دهنده چطور تغییرات را هماهنگ می‌کنند؟</h2><p class="lead">فرض کنیم نفر اول تغییر خود را به مخزن راه دور می‌فرستد. نفر دوم باید تغییر تازه را بگیرد تا پیش از ادامه کار، از آخرین وضعیت پروژه باخبر باشد.</p>
 <div class="sync-flow flowline">
