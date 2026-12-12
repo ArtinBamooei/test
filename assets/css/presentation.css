@@ -1680,3 +1680,332 @@ h1, h2 {
 @media print {
   .route-cue { break-inside:avoid; }
 }
+
+/* Dedicated corrections for user-reviewed slides 4, 8, 14 and 19. */
+.slide[data-title="تعریف کنترل نسخه"] .version-intro {
+  grid-template-columns:minmax(0,.96fr) minmax(0,1.08fr);
+  gap:28px; align-items:center; margin-top:20px;
+}
+.slide[data-title="تعریف کنترل نسخه"] .version-explanation .lead {
+  font-size:clamp(19px,1.7vw,23px); line-height:2; max-width:100%;
+}
+.slide[data-title="تعریف کنترل نسخه"] .version-explanation .callout {
+  margin-top:24px; padding:17px 19px;
+  font-size:clamp(16px,1.4vw,19px); line-height:1.9;
+}
+.slide[data-title="تعریف کنترل نسخه"] .version-diagram {
+  padding:26px 24px 24px; min-height:300px;
+}
+.version-timeline { position:relative; margin-top:32px; padding-top:32px; }
+.version-axis {
+  position:absolute; top:0; right:1%; left:1%;
+  display:flex; align-items:center; justify-content:space-between;
+  direction:rtl; color:var(--red); font-size:clamp(15px,1.2vw,17px); font-weight:900;
+}
+.version-steps {
+  position:relative; display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px; direction:rtl; padding-top:26px;
+}
+.version-steps:before {
+  content:""; position:absolute; top:16px; right:9%; left:9%;
+  height:4px; border-radius:4px; background:var(--red);
+}
+.version-steps:after {
+  content:""; position:absolute; top:8px; left:7.3%; width:0; height:0;
+  border-top:10px solid transparent; border-bottom:10px solid transparent;
+  border-right:14px solid var(--red);
+}
+.version-step {
+  position:relative; min-width:0; min-height:154px; padding:42px 10px 16px;
+  display:flex; flex-direction:column; justify-content:center; align-items:center;
+  gap:9px; text-align:center; background:var(--white); border:1px solid var(--line);
+  box-shadow:0 5px 0 #d9d5c9;
+}
+.version-dot {
+  position:absolute; top:-1px; left:calc(50% - 17px); width:34px; height:34px;
+  display:grid; place-items:center; border:4px solid var(--paper); border-radius:50%;
+  background:var(--green); color:#fff; font-size:13px; font-weight:900;
+  box-shadow:0 0 0 2px var(--red);
+}
+.version-step strong { color:var(--green); font-size:clamp(17px,1.45vw,20px); }
+.version-step small { color:var(--muted); font-size:clamp(14px,1.2vw,16px); line-height:1.7; }
+
+/* Slide 8: Persian-only timeline labels avoid mixed-script suffix shaping and improve the diagram. */
+.slide[data-title="مخزن و Commit"] .slide8-body > h2 { font-size:clamp(36px,3.55vw,49px); }
+.slide[data-title="مخزن و Commit"] .slide8-layout {
+  grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);
+  gap:30px; align-items:center; margin-top:18px;
+}
+.slide[data-title="مخزن و Commit"] .slide8-list { gap:25px; }
+.slide[data-title="مخزن و Commit"] .slide8-list .item h3 {
+  font-size:clamp(22px,1.95vw,27px); margin-bottom:5px;
+}
+.slide[data-title="مخزن و Commit"] .slide8-list .item p {
+  font-size:clamp(17px,1.48vw,20px); line-height:1.9;
+}
+.commit-panel {
+  padding:24px 22px 18px;
+  background:linear-gradient(145deg,#eeece2,#e3e1d5); border-color:#c8c6b8;
+}
+.commit-panel-heading .eyebrow { display:block; margin-bottom:5px; font-size:14px; }
+.commit-panel-heading h3 { font-size:clamp(23px,2.1vw,29px); margin-bottom:7px; }
+.commit-panel-heading p { font-size:clamp(15px,1.25vw,17px); color:var(--muted); }
+.commit-timeline { position:relative; margin-top:28px; padding-top:42px; }
+.commit-axis {
+  position:absolute; top:0; right:1%; left:1%;
+  display:flex; justify-content:space-between; direction:rtl;
+  color:var(--red); font-size:14px; font-weight:900;
+}
+.commit-steps {
+  position:relative; display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px; direction:rtl; padding-top:26px;
+}
+.commit-steps:before {
+  content:""; position:absolute; top:16px; right:7%; left:7%;
+  height:4px; border-radius:4px; background:linear-gradient(90deg,var(--red),var(--green));
+}
+.commit-steps:after {
+  content:""; position:absolute; top:8px; left:5%; width:0; height:0;
+  border-top:10px solid transparent; border-bottom:10px solid transparent;
+  border-right:14px solid var(--red);
+}
+.commit-step {
+  position:relative; min-width:0; min-height:140px; padding:42px 8px 13px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:8px; text-align:center; background:var(--white); border:1px solid #d0ccbf;
+  box-shadow:0 5px 0 #d3d0c3;
+}
+.commit-index {
+  position:absolute; top:-1px; left:calc(50% - 16px); width:32px; height:32px;
+  display:grid; place-items:center; border:4px solid #e8e5d9; border-radius:50%;
+  background:var(--red); color:white; font-size:12px; font-weight:900;
+  box-shadow:0 0 0 2px var(--red);
+}
+.commit-step strong { color:var(--green); font-size:clamp(14px,1.22vw,17px); line-height:1.5; }
+.commit-step small { color:var(--muted); font-size:clamp(12px,1.02vw,14px); line-height:1.6; }
+.commit-caption {
+  display:flex; align-items:center; gap:9px; margin-top:16px;
+  color:#33473d; font-size:clamp(14px,1.12vw,15px);
+}
+.commit-caption-dot { width:9px; height:9px; flex:none; border-radius:50%; background:var(--red); }
+
+/* Slide 14: add vertical rhythm between explanatory items and enlarge supporting copy. */
+.slide[data-title="Merge و تعارض"] .split {
+  grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);
+  gap:32px; align-items:center; margin-top:24px;
+}
+.slide[data-title="Merge و تعارض"] .list { gap:27px; }
+.slide[data-title="Merge و تعارض"] .item { gap:15px; }
+.slide[data-title="Merge و تعارض"] .item h3 {
+  font-size:clamp(23px,2vw,28px); margin-bottom:5px;
+}
+.slide[data-title="Merge و تعارض"] .item p {
+  font-size:clamp(17px,1.48vw,20px); line-height:1.9;
+}
+.slide[data-title="Merge و تعارض"] .diagram { padding:25px; }
+.slide[data-title="Merge و تعارض"] .conflict { gap:17px; }
+.slide[data-title="Merge و تعارض"] .conflict>div { padding:18px; }
+.slide[data-title="Merge و تعارض"] .conflict b { font-size:18px; margin-bottom:11px; }
+.slide[data-title="Merge و تعارض"] .conflict code { font-size:18px; padding:13px; }
+.slide[data-title="Merge و تعارض"] .conflict-explainer {
+  font-size:clamp(16px,1.36vw,18px); line-height:1.9; margin-top:17px;
+}
+
+/* Slide 19: new three-zone architecture showing both directions and the role of each command. */
+.slide[data-title="مخزن محلی و راه دور"] .slide19-body { justify-content:flex-start; }
+.slide[data-title="مخزن محلی و راه دور"] .slide19-body > h2 {
+  font-size:clamp(37px,3.5vw,49px); margin-top:4px;
+}
+.slide[data-title="مخزن محلی و راه دور"] .slide19-body > .lead {
+  max-width:1120px; font-size:clamp(18px,1.55vw,21px);
+  line-height:1.85; margin-top:10px;
+}
+.repo-bridge {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.24fr) minmax(0,1fr);
+  gap:18px; align-items:stretch; direction:rtl; margin:22px 0 18px;
+}
+.repo-node {
+  min-width:0; min-height:190px; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:8px; padding:18px 16px;
+  border:1px solid #c8c6b8; border-top:5px solid var(--green);
+  background:var(--white); text-align:center;
+  box-shadow:0 7px 0 #d9d5c9,0 13px 22px #17241f0b;
+}
+.remote-node-new { border-top-color:var(--red); }
+.repo-icon {
+  width:52px; height:52px; display:grid; place-items:center;
+  border-radius:15px; background:#e6eee6; color:var(--green);
+  font-size:29px; font-weight:900;
+}
+.remote-node-new .repo-icon { background:#f7e6dd; color:var(--red); }
+.repo-label { color:var(--muted); font-size:13px; font-weight:700; }
+.repo-node h3 { color:var(--green); font-size:clamp(21px,1.85vw,25px); }
+.repo-node p { max-width:240px; color:#4d5d53; font-size:clamp(14px,1.16vw,16px); line-height:1.7; }
+.repo-transfer {
+  display:flex; flex-direction:column; justify-content:center; gap:13px;
+  padding:13px; background:#e7e4d9; border:1px solid #d0ccbf;
+}
+.transfer-lane {
+  display:grid; grid-template-columns:minmax(0,1fr) 54px; align-items:center;
+  gap:10px; min-height:76px; padding:12px 14px;
+  background:var(--white); border:1px solid #d5d2c5;
+}
+.push-lane { border-right:4px solid var(--green); }
+.fetch-lane { border-right:4px solid var(--red); }
+.transfer-copy { display:flex; flex-direction:column; gap:3px; min-width:0; }
+.transfer-copy>span { color:var(--muted); font-size:13px; font-weight:800; }
+.transfer-copy strong { color:var(--green); font-size:clamp(17px,1.45vw,20px); }
+.transfer-copy small { color:#526258; font-size:clamp(12px,1vw,14px); line-height:1.5; }
+.transfer-arrow {
+  display:grid; place-items:center; width:48px; height:42px;
+  color:white; background:var(--green); font-size:28px; font-style:normal; font-weight:900;
+}
+.fetch-lane .transfer-arrow { background:var(--red); }
+.repo-commands { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+.repo-command {
+  min-width:0; padding:12px 13px; background:#fffdf7;
+  border:1px solid #d5d2c5; box-shadow:0 4px 0 #d9d5c9;
+}
+.repo-command code {
+  display:block; direction:ltr; text-align:left; color:var(--red);
+  font:800 clamp(14px,1.15vw,16px) ui-monospace,monospace;
+  white-space:nowrap; margin-bottom:6px;
+}
+.repo-command p { color:#526258; font-size:clamp(12.5px,1.03vw,14px); line-height:1.6; }
+
+/* Slides 7, 9, 10, 16, 20, 21, 22, 23, 25 and 28: targeted scaling. */
+.slide[data-title="نحوه کار Git"] h2,
+.slide[data-title="وضعیت فایل‌ها"] h2,
+.slide[data-title="دستورات اصلی Git"] h2,
+.slide[data-title="Git در برابر GitHub"] h2,
+.slide[data-title="همگام‌سازی دو توسعه‌دهنده"] h2,
+.slide[data-title="GitHub Flow"] h2,
+.slide[data-title="Pull Request و Code Review"] h2,
+.slide[data-title="نوشتن Pull Request مناسب"] h2,
+.slide[data-title="Issues و مدیریت پروژه"] h2,
+.slide[data-title="خلاصه مفاهیم"] h2 {
+  font-size:clamp(36px,3.65vw,50px); line-height:1.26;
+}
+.slide[data-title="نحوه کار Git"] .lead,
+.slide[data-title="وضعیت فایل‌ها"] .lead,
+.slide[data-title="Git در برابر GitHub"] .lead,
+.slide[data-title="همگام‌سازی دو توسعه‌دهنده"] .lead,
+.slide[data-title="GitHub Flow"] .lead,
+.slide[data-title="Pull Request و Code Review"] .lead,
+.slide[data-title="نوشتن Pull Request مناسب"] .lead,
+.slide[data-title="Issues و مدیریت پروژه"] .lead,
+.slide[data-title="خلاصه مفاهیم"] .lead {
+  font-size:clamp(18px,1.58vw,22px); line-height:1.85; max-width:1120px;
+}
+.slide[data-title="نحوه کار Git"] .pipeline { gap:12px; margin-top:28px; }
+.slide[data-title="نحوه کار Git"] .pipe { min-height:190px; padding:24px 18px; }
+.slide[data-title="نحوه کار Git"] .pipe strong { font-size:clamp(17px,1.45vw,20px); }
+.slide[data-title="نحوه کار Git"] .pipe p { font-size:clamp(15px,1.24vw,17px); line-height:1.8; }
+.slide[data-title="نحوه کار Git"] .pipe-arrow { font-size:32px; }
+.slide[data-title="وضعیت فایل‌ها"] .cards {
+  grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 18px; margin-top:20px;
+}
+.slide[data-title="وضعیت فایل‌ها"] .card { min-height:145px; padding:17px 21px; }
+.slide[data-title="وضعیت فایل‌ها"] .card h3 { font-size:clamp(20px,1.8vw,24px); }
+.slide[data-title="وضعیت فایل‌ها"] .card p { font-size:clamp(15px,1.33vw,18px); line-height:1.7; }
+.slide[data-title="دستورات اصلی Git"] .cmd-grid { gap:12px 16px; margin-top:20px; }
+.slide[data-title="دستورات اصلی Git"] .cmd {
+  min-height:68px; flex-direction:column; align-items:flex-start;
+  justify-content:center; gap:5px; padding:10px 15px;
+}
+.slide[data-title="دستورات اصلی Git"] .cmd code { font-size:clamp(15px,1.26vw,17px); font-weight:800; }
+.slide[data-title="دستورات اصلی Git"] .cmd span {
+  font-size:clamp(14px,1.13vw,15.5px); text-align:right; line-height:1.55;
+}
+.slide[data-title="Git در برابر GitHub"] .compare {
+  grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; margin-top:22px;
+}
+.slide[data-title="Git در برابر GitHub"] .compare-side { min-height:300px; padding:25px 28px; }
+.slide[data-title="Git در برابر GitHub"] .compare-side li {
+  font-size:clamp(16px,1.38vw,19px); line-height:2; margin:4px 0;
+}
+.slide[data-title="Git در برابر GitHub"] .compare-mark { font-size:35px; }
+.slide[data-title="همگام‌سازی دو توسعه‌دهنده"] .sync-flow { gap:12px; margin-top:28px; }
+.slide[data-title="همگام‌سازی دو توسعه‌دهنده"] .sync-flow .flow-step {
+  min-height:200px; padding:22px 16px;
+}
+.slide[data-title="همگام‌سازی دو توسعه‌دهنده"] .sync-flow .flow-step strong {
+  font-size:clamp(17px,1.45vw,20px);
+}
+.slide[data-title="همگام‌سازی دو توسعه‌دهنده"] .sync-flow .flow-step span {
+  font-size:clamp(15px,1.25vw,17px); line-height:1.8;
+}
+.slide[data-title="GitHub Flow"] .flowline-six { gap:6px; margin-top:28px; }
+.slide[data-title="GitHub Flow"] .flowline-six .flow-step { min-height:175px; padding:16px 8px; }
+.slide[data-title="GitHub Flow"] .flowline-six .flow-step b {
+  width:36px; height:36px; font-size:16px; margin-bottom:12px;
+}
+.slide[data-title="GitHub Flow"] .flowline-six .flow-step strong {
+  font-size:clamp(13.5px,1.18vw,16px); line-height:1.5;
+}
+.slide[data-title="GitHub Flow"] .flowline-six .flow-step span {
+  font-size:clamp(12px,1.02vw,14px); line-height:1.65;
+}
+.slide[data-title="GitHub Flow"] .flowline-six>i { font-size:20px; }
+.slide[data-title="Pull Request و Code Review"] .split,
+.slide[data-title="نوشتن Pull Request مناسب"] .split { gap:27px; margin-top:18px; }
+.slide[data-title="Pull Request و Code Review"] .list,
+.slide[data-title="نوشتن Pull Request مناسب"] .list { gap:21px; }
+.slide[data-title="Pull Request و Code Review"] .item h3,
+.slide[data-title="نوشتن Pull Request مناسب"] .item h3 { font-size:clamp(21px,1.88vw,25px); }
+.slide[data-title="Pull Request و Code Review"] .item p,
+.slide[data-title="نوشتن Pull Request مناسب"] .item p {
+  font-size:clamp(16px,1.38vw,18px); line-height:1.8;
+}
+.slide[data-title="Pull Request و Code Review"] .pr-card,
+.slide[data-title="نوشتن Pull Request مناسب"] .pr-card { padding:0 22px 20px; }
+.slide[data-title="Pull Request و Code Review"] .pr-title,
+.slide[data-title="نوشتن Pull Request مناسب"] .pr-title { font-size:21px; }
+.slide[data-title="Pull Request و Code Review"] .pr-review p,
+.slide[data-title="نوشتن Pull Request مناسب"] .pr-review p { font-size:16px; line-height:1.8; }
+.slide[data-title="Pull Request و Code Review"] .note,
+.slide[data-title="نوشتن Pull Request مناسب"] .note { margin-top:12px; }
+.slide[data-title="Issues و مدیریت پروژه"] .board { gap:16px; margin-top:20px; }
+.slide[data-title="Issues و مدیریت پروژه"] .board-col { min-height:218px; padding:17px; }
+.slide[data-title="Issues و مدیریت پروژه"] .board-col>b { font-size:19px; margin-bottom:14px; }
+.slide[data-title="Issues و مدیریت پروژه"] .task { padding:15px; margin-top:11px; }
+.slide[data-title="Issues و مدیریت پروژه"] .task strong { font-size:16px; line-height:1.6; }
+.slide[data-title="Issues و مدیریت پروژه"] .task span { font-size:14px; }
+.slide[data-title="Issues و مدیریت پروژه"] .note { margin-top:12px; }
+.slide[data-title="خلاصه مفاهیم"] .cards { gap:18px; margin-top:24px; }
+.slide[data-title="خلاصه مفاهیم"] .card { min-height:245px; padding:24px 22px; }
+.slide[data-title="خلاصه مفاهیم"] .card .num { font-size:16px; }
+.slide[data-title="خلاصه مفاهیم"] .card h3 { font-size:clamp(22px,1.9vw,26px); }
+.slide[data-title="خلاصه مفاهیم"] .card p { font-size:clamp(16px,1.38vw,18px); line-height:1.82; }
+
+@media(max-width:720px) {
+  .slide[data-title="تعریف کنترل نسخه"] .version-intro,
+  .slide[data-title="مخزن و Commit"] .slide8-layout,
+  .repo-bridge { grid-template-columns:1fr; }
+  .version-steps { gap:6px; }
+  .version-step { min-height:125px; padding:40px 5px 12px; }
+  .version-step strong { font-size:14px; }
+  .version-step small { font-size:12px; }
+  .commit-steps { gap:5px; }
+  .commit-step { min-height:120px; padding:38px 4px 10px; }
+  .commit-step strong { font-size:12px; }
+  .commit-step small { font-size:10px; }
+  .repo-bridge { gap:12px; }
+  .repo-node { min-height:145px; }
+  .repo-commands { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .slide[data-title="وضعیت فایل‌ها"] .cards { grid-template-columns:1fr; }
+  .slide[data-title="Git در برابر GitHub"] .compare { grid-template-columns:1fr; }
+  .slide[data-title="GitHub Flow"] .flowline-six { gap:5px; }
+}
+@media print {
+  .slide[data-title="تعریف کنترل نسخه"] .version-intro { grid-template-columns:minmax(0,.96fr) minmax(0,1.08fr) !important; }
+  .slide[data-title="مخزن و Commit"] .slide8-layout { grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) !important; }
+  .slide[data-title="مخزن محلی و راه دور"] .repo-bridge { grid-template-columns:minmax(0,1fr) minmax(0,1.24fr) minmax(0,1fr) !important; }
+  .slide[data-title="Git در برابر GitHub"] .compare { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .slide[data-title="وضعیت فایل‌ها"] .cards { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .slide[data-title="مخزن محلی و راه دور"] .repo-node,
+  .slide[data-title="مخزن محلی و راه دور"] .repo-transfer,
+  .slide[data-title="مخزن محلی و راه دور"] .repo-command,
+  .slide[data-title="مخزن و Commit"] .commit-step,
+  .slide[data-title="تعریف کنترل نسخه"] .version-step { break-inside:avoid; }
+}
