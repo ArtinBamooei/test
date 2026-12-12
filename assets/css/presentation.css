@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap');
 :root{--paper:#f1eee5;--ink:#17241f;--muted:#66736b;--green:#164b3d;--green2:#315c4d;--red:#e4513d;--line:#c9c7b9;--white:#fffdf7;--shadow:rgba(30,47,38,.16)}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Vazirmatn,Tahoma,sans-serif;background:#d9d5ca;color:var(--ink)}body{overflow-x:hidden}.deck{min-height:100vh;display:grid;place-items:center;padding:30px 16px 86px}
 .slide{width:min(1240px,96vw);aspect-ratio:16/9;position:relative;overflow:hidden;background:var(--paper);border:1px solid #17241f24;box-shadow:0 24px 70px #18261f33;padding:5.2% 6%;display:none;flex-direction:column;isolation:isolate}.slide.active{display:flex}
