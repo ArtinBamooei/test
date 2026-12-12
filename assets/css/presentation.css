@@ -722,3 +722,285 @@ h1, h2 {
     font-size: 16pt;
   }
 }
+
+
+/* 2026 presentation repair pass: Persian typography, RTL isolation and slide balance */
+.en,
+.paren,
+.slide code,
+.slide .pr-meta,
+.slide .ref a {
+  direction:ltr !important;
+  unicode-bidi:isolate !important;
+  writing-mode:horizontal-tb;
+}
+.slide .en,
+.slide bdi.en { white-space:nowrap; }
+.slide .bismillah {
+  font-family:"Noto Naskh Arabic","Amiri","Vazirmatn",serif;
+  direction:rtl;
+  unicode-bidi:isolate;
+  font-feature-settings:"kern" 1,"liga" 1;
+  letter-spacing:0;
+  line-height:1.75;
+}
+.slide.cover .cover-names .name {
+  font-family:"Vazirmatn",Tahoma,sans-serif;
+  direction:rtl;
+  unicode-bidi:isolate;
+  white-space:nowrap;
+  font-feature-settings:"kern" 1,"liga" 1;
+}
+.slide .pageno {
+  direction:rtl;
+  unicode-bidi:isolate;
+  font-family:"Vazirmatn",Tahoma,sans-serif;
+  font-size:14px;
+}
+
+/* SVG labels must remain dark on the light diagram canvas. */
+.slide[data-title="مخزن و Commit"] svg text,
+.slide[data-title="Branching"] svg text {
+  fill:#17241f !important;
+  font-family:"Vazirmatn",Tahoma,sans-serif;
+}
+
+/* Align the three Git areas to identical dimensions. */
+.slide[data-title="نحوه کار Git"] .pipeline {
+  align-items:stretch;
+  gap:10px;
+  margin-top:30px;
+}
+.slide[data-title="نحوه کار Git"] .pipe {
+  min-height:190px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+.slide[data-title="نحوه کار Git"] .pipe-no {
+  font:800 17px "Vazirmatn",Tahoma,sans-serif;
+  margin-bottom:14px;
+}
+.slide[data-title="نحوه کار Git"] .pipe-arrow { align-self:center; }
+
+/* Bullets sit next to the RTL text, not at the far edge of the card. */
+.slide .compare-side ul {
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+.slide .compare-side li {
+  position:relative;
+  padding-right:18px;
+  text-align:right;
+}
+.slide .compare-side li::before {
+  content:"";
+  position:absolute;
+  right:1px;
+  top:.92em;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--red);
+}
+.slide[data-title="Git در برابر GitHub"] .compare {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:22px;
+  margin-top:20px;
+}
+.slide[data-title="Git در برابر GitHub"] .compare-side {
+  padding:24px 28px;
+}
+
+/* Keep terminal prompts on the left of LTR commands, independent of page direction. */
+.slide .terminal-lines>div {
+  direction:ltr;
+  grid-template-columns:22px minmax(0,1fr) 140px;
+}
+.slide .terminal-lines em { text-align:left; }
+.slide .terminal-lines code { text-align:left; }
+.slide .terminal-lines small {
+  direction:rtl;
+  text-align:right;
+}
+.slide[data-title="مثال عملی ثبت تغییر"] .terminal-lines>div {
+  grid-template-columns:22px minmax(0,1fr) 112px;
+}
+.slide[data-title="مثال عملی ثبت تغییر"] .terminal-lines code {
+  white-space:nowrap;
+  overflow-wrap:normal;
+}
+
+/* Keep the long branch command intact and readable. */
+.slide[data-title="ساخت و مدیریت Branch"] .cmd-grid.compact .cmd code {
+  white-space:nowrap;
+  overflow-wrap:normal;
+  font-size:clamp(10px,.92vw,12px);
+  letter-spacing:-.035em;
+}
+
+/* Compact note/callout spacing on slides that previously touched the footer. */
+.slide[data-title="مثال عملی ثبت تغییر"] .callout,
+.slide[data-title="Branching"] .callout,
+.slide[data-title="ساخت و مدیریت Branch"] .note,
+.slide[data-title="حل مرحله‌به‌مرحله تعارض"] .callout,
+.slide[data-title="Pull Request و Code Review"] .note,
+.slide[data-title="نوشتن Pull Request مناسب"] .note {
+  margin-top:9px;
+  padding:8px 12px;
+  line-height:1.62;
+  font-size:clamp(12px,1vw,14px);
+}
+.slide[data-title="مثال عملی ثبت تغییر"] .split,
+.slide[data-title="Branching"] .split,
+.slide[data-title="ساخت و مدیریت Branch"] .split,
+.slide[data-title="حل مرحله‌به‌مرحله تعارض"] .split,
+.slide[data-title="Pull Request و Code Review"] .split,
+.slide[data-title="نوشتن Pull Request مناسب"] .split {
+  gap:18px;
+}
+.slide[data-title="مثال عملی ثبت تغییر"] .terminal { margin-top:10px; }
+.slide[data-title="مثال عملی ثبت تغییر"] .terminal-lines { gap:6px; padding:10px 14px; }
+.slide[data-title="Branching"] .diagram { padding:15px; }
+.slide[data-title="ساخت و مدیریت Branch"] .diagram { padding:13px; }
+.slide[data-title="حل مرحله‌به‌مرحله تعارض"] .diagram { padding:14px; }
+.slide[data-title="Pull Request و Code Review"] .pr-card,
+.slide[data-title="نوشتن Pull Request مناسب"] .pr-card { padding-bottom:12px; }
+.slide[data-title="Pull Request و Code Review"] .pr-review,
+.slide[data-title="نوشتن Pull Request مناسب"] .pr-review { margin-top:10px; padding:10px; }
+
+/* Vertically balance slides whose original lower half was underused. */
+.slide[data-title="انواع سیستم کنترل نسخه"] .body,
+.slide[data-title="نحوه کار Git"] .body,
+.slide[data-title="امکانات GitHub"] .body,
+.slide[data-title="README و gitignore"] .body,
+.slide[data-title="GitHub Flow"] .body,
+.slide[data-title="Issues و مدیریت پروژه"] .body {
+  justify-content:center;
+}
+.slide[data-title="انواع سیستم کنترل نسخه"] .typegrid { min-height:280px; }
+.slide[data-title="امکانات GitHub"] .cards {
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+  margin-top:24px;
+}
+.slide[data-title="امکانات GitHub"] .card {
+  min-height:170px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.slide[data-title="README و gitignore"] .compare-side { min-height:300px; }
+.slide[data-title="GitHub Flow"] .flowline { margin-top:30px; }
+.slide[data-title="Issues و مدیریت پروژه"] .board { margin-top:28px; }
+.slide[data-title="Issues و مدیریت پروژه"] .board-col { min-height:220px; }
+
+/* Synchronization scenario and case-study cards are distinct from the GitHub Flow overview. */
+.slide[data-title="همگام‌سازی دو توسعه‌دهنده"] .sync-flow {
+  gap:14px;
+  margin-top:28px;
+}
+.slide[data-title="همگام‌سازی دو توسعه‌دهنده"] .sync-flow .flow-step {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-height:180px;
+  padding:20px 14px;
+}
+.slide[data-title="همگام‌سازی دو توسعه‌دهنده"] .callout {
+  margin-top:20px;
+}
+.case-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+  margin-top:22px;
+}
+.case-card {
+  min-height:150px;
+  padding:20px 22px;
+  background:var(--white);
+  border:1px solid var(--line);
+  border-right:4px solid var(--green);
+  box-shadow:0 5px 0 #d9d5c9;
+}
+.case-card .case-no {
+  display:block;
+  color:var(--red);
+  font-size:13px;
+  font-weight:800;
+  margin-bottom:8px;
+}
+.case-card h3 { color:var(--green); margin-bottom:7px; }
+.case-card p { font-size:clamp(13px,1.15vw,15px); line-height:1.7; }
+.case-outcome {
+  display:flex;
+  align-items:center;
+  gap:16px;
+  margin-top:18px;
+  padding:14px 18px;
+  background:#e5e1d5;
+  border-right:4px solid var(--red);
+  color:#33473d;
+  font-size:14px;
+  line-height:1.7;
+}
+.case-outcome strong { color:var(--green); white-space:nowrap; }
+
+/* Practical final slide: four concrete actions instead of a second generic conclusion. */
+.quickstart {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px 18px;
+  margin-top:22px;
+}
+.quick-step {
+  display:grid;
+  grid-template-columns:42px minmax(0,1fr);
+  gap:13px;
+  align-items:start;
+  padding:17px 18px;
+  background:var(--white);
+  border:1px solid var(--line);
+  box-shadow:0 4px 0 #d9d5c9;
+}
+.quick-step>b {
+  width:36px;
+  height:36px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:var(--green);
+  color:white;
+  font-size:16px;
+}
+.quick-step h3 { color:var(--green); margin-bottom:5px; }
+.quick-step p { font-size:clamp(13px,1.12vw,15px); line-height:1.7; }
+.closing-line {
+  margin-top:18px;
+  padding:12px 16px;
+  text-align:center;
+  color:#773b30;
+  background:#f7e6dd;
+  border-right:3px solid var(--red);
+  font-weight:800;
+  font-size:15px;
+}
+.slide[data-title="نتیجه‌گیری"] .body { justify-content:center; }
+.slide[data-title="نتیجه‌گیری"] .quickstart { margin-top:24px; }
+
+/* Small-screen layouts retain the same reading order without horizontal overflow. */
+@media(max-width:720px) {
+  .slide[data-title="Git در برابر GitHub"] .compare,
+  .case-grid,
+  .quickstart { grid-template-columns:1fr; }
+  .case-outcome { align-items:flex-start; flex-direction:column; gap:5px; }
+  .slide[data-title="همگام‌سازی دو توسعه‌دهنده"] .sync-flow { flex-direction:column; }
+  .slide[data-title="همگام‌سازی دو توسعه‌دهنده"] .sync-flow>i { transform:rotate(-90deg); }
+}
+@media print {
+  .slide[data-title="Git در برابر GitHub"] .compare { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .case-grid,.quickstart { break-inside:avoid; }
+}
