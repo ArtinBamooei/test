@@ -164,13 +164,20 @@
           doc.body.style.width = '1536px';
           if (doc.fonts) {
             await Promise.all([
-              doc.fonts.load('700 30px "Noto Naskh Arabic"', 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ'),
-              doc.fonts.load('800 22px Vazirmatn', 'آرتین بموئی زوج زهرا پرویزی'),
+              doc.fonts.load('700 34px "Noto Naskh Arabic"', 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ'),
+              doc.fonts.load('800 26px Vazirmatn', 'آرتین بموئی زوج زهرا پرویزی'),
               doc.fonts.load('800 68px Vazirmatn'),
-              doc.fonts.load('800 46px Vazirmatn'),
-              doc.fonts.load('400 19px Vazirmatn')
+              doc.fonts.load('800 50px Vazirmatn'),
+              doc.fonts.load('400 22px Vazirmatn')
             ]);
             await doc.fonts.ready;
+            if (!doc.fonts.check('700 34px "Noto Naskh Arabic"', 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ')) {
+              throw new Error('فونت عربی اسلاید اول بارگذاری نشده است.');
+            }
+            if (!doc.fonts.check('800 26px Vazirmatn', 'آرتین بموئی زوج زهرا پرویزی')) {
+              throw new Error('فونت فارسی اسلاید اول بارگذاری نشده است.');
+            }
+            await new Promise(resolve => setTimeout(resolve, 250));
           }
         }
       },
