@@ -1618,8 +1618,7 @@ h1, h2 {
 }
 .route-bidirectional .route-line:before {
   left:-2px;
-  border-right:0;
-  border-left:12px solid var(--red);
+  border-right:12px solid var(--red);
 }
 .route-bidirectional .route-line:after {
   right:-2px;
