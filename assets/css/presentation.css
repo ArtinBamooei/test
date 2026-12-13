@@ -2009,3 +2009,69 @@ h1, h2 {
   .slide[data-title="مخزن و Commit"] .commit-step,
   .slide[data-title="تعریف کنترل نسخه"] .version-step { break-inside:avoid; }
 }
+
+
+/* Final Q&A slide */
+.closing-question {
+  align-items:center;
+  justify-content:center;
+  background:
+    radial-gradient(circle at 50% 48%, #ffffffb8 0, #ffffff00 34%),
+    var(--paper);
+}
+.closing-question:before {
+  opacity:.26;
+  mask-image:radial-gradient(ellipse at center,#000 0%,transparent 76%);
+}
+.closing-question:after {
+  left:auto;
+  right:-10%;
+  bottom:-38%;
+  width:48%;
+  border-color:#e4513d22;
+  box-shadow:0 0 0 26px #e4513d08,0 0 0 52px #e4513d05;
+}
+.closing-brand {
+  position:absolute;
+  top:7%;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:var(--green);
+  font:800 13px Arial,sans-serif;
+  letter-spacing:.12em;
+}
+.closing-cross { color:var(--red); font-size:17px; }
+.closing-center {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  transform:translateY(-2%);
+}
+.closing-kicker {
+  color:var(--muted);
+  font-size:clamp(13px,1.35vw,18px);
+  font-weight:700;
+  letter-spacing:.01em;
+}
+.closing-question-mark {
+  color:var(--green);
+  font-family:Vazirmatn,Tahoma,sans-serif;
+  font-size:clamp(180px,25vw,340px);
+  font-weight:900;
+  line-height:.95;
+  text-shadow:9px 10px 0 #e4513d18,0 20px 36px #17241f16;
+}
+.closing-question .footer {
+  position:absolute;
+  left:6%;
+  right:6%;
+  bottom:5.2%;
+  width:auto;
+}
+@media(max-width:720px) {
+  .closing-question-mark { font-size:clamp(150px,34vw,250px); }
+  .closing-brand { top:6%; }
+}
