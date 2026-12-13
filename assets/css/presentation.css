@@ -2075,3 +2075,21 @@ h1, h2 {
   .closing-question-mark { font-size:clamp(150px,34vw,250px); }
   .closing-brand { top:6%; }
 }
+
+
+/* Short thank-you line below the question mark */
+.closing-thanks {
+  margin-top:22px;
+  color:var(--green);
+  font-family:Vazirmatn,Tahoma,sans-serif;
+  font-size:clamp(16px,1.55vw,21px);
+  font-weight:700;
+  line-height:1.9;
+  direction:rtl;
+  unicode-bidi:plaintext;
+  text-align:center;
+  letter-spacing:0;
+}
+@media(max-width:720px) {
+  .closing-thanks { margin-top:18px; font-size:16px; }
+}
