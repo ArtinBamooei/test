@@ -2075,3 +2075,19 @@ h1, h2 {
   .closing-question-mark { font-size:clamp(150px,34vw,250px); }
   .closing-brand { top:6%; }
 }
+
+
+/* Persian shaping fix for the final Q&A slide */
+.closing-kicker {
+  font-family:"Noto Naskh Arabic",Tahoma,sans-serif;
+  direction:rtl;
+  unicode-bidi:plaintext;
+  text-align:center;
+  font-size:clamp(17px,1.65vw,22px);
+  line-height:1.9;
+  letter-spacing:0;
+  word-spacing:0;
+}
+.closing-question .footer {
+  direction:ltr;
+}
