@@ -29,8 +29,8 @@
     exportFiletag.textContent = kind === 'pptx' ? 'PPTX' : 'PDF';
     exportTitle.textContent = kind === 'pptx' ? 'در حال ساخت پاورپوینت' : 'در حال ساخت PDF تصویری';
     exportMessage.textContent = kind === 'pptx'
-      ? '۳۰ اسلاید با همان ظاهر نسخه وب، به تصویر باکیفیت تبدیل می‌شوند.'
-      : 'تمام ۳۰ اسلاید با نسبت تصویر ۱۶:۹ در فایل PDF قرار می‌گیرند.';
+      ? '۳۱ اسلاید با همان ظاهر نسخه وب، به تصویر باکیفیت تبدیل می‌شوند.'
+      : 'تمام ۳۱ اسلاید با نسبت تصویر ۱۶:۹ در فایل PDF قرار می‌گیرند.';
     closeButton.hidden = true;
     exportProgress.style.background = '';
     overlay.classList.add('is-open');
